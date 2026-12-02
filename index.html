@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Raian Rashid Mayel, CSE student at BUET and full-stack developer.">
 <title>Raian Rashid Mayel</title>
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#12100e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Raian Rashid Mayel">
 <meta property="og:description" content="CSE student at BUET and full-stack developer. Builder of LiveNiro, DineNiro and ShopNiro.">
@@ -21,15 +21,19 @@
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); }
 /* Midnight and brass: Bodoni Moda for display, Manrope for reading. Dark by default, ivory light theme on request. */
 :root {
-  --bg: #0d0d0f;
-  --surface: #141417;
-  --ink: #f1ede5;
-  --soft: #c8c2b6;
-  --muted: #8d877c;
-  --line: #26252a;
-  --accent: #c9a46a;
-  --accent-ink: #0d0d0f;
-  --accent-soft: rgba(201, 164, 106, .1);
+  --bg: #12100e;
+  --band: #171411;
+  --surface: #1d1915;
+  --ink: #ece5d8;
+  --soft: #cbc2b2;
+  --muted: #9d9383;
+  --line: #2e2923;
+  --accent: #cba86b;
+  --accent-ink: #12100e;
+  --accent-soft: rgba(203, 168, 107, .1);
+  --glow: rgba(203, 168, 107, .24);
+  --grain: .085;
+  --vignette: rgba(0, 0, 0, .5);
   --live: #3fb950;
   --live-ink: #06140b;
   --live-soft: rgba(63, 185, 80, .12);
@@ -40,21 +44,30 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f6f4ef; --surface: #fffdf9; --ink: #16151a; --soft: #3f3c37; --muted: #6f6a61; --line: #e2ddd3; --accent: #8a6a32; --accent-ink: #fffdf9; --accent-soft: rgba(138, 106, 50, .09); --live: #1a7f37; --live-ink: #ffffff; --live-soft: rgba(26, 127, 55, .1);
+  --bg: #f3ede3; --band: #eee6d8; --surface: #fbf8f2; --ink: #1d1a15; --soft: #463f37; --muted: #655c50; --line: #dcd1bf; --accent: #765622; --accent-ink: #fbf8f2; --accent-soft: rgba(118, 86, 34, .09); --glow: rgba(196, 146, 62, .26); --grain: .26; --vignette: rgba(110, 80, 35, .14); --live: #1a7f37; --live-ink: #ffffff; --live-soft: rgba(26, 127, 55, .1);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: radial-gradient(120% 90% at 50% 20%, transparent 55%, var(--vignette)) fixed, var(--bg); }
 body {
   margin: 0;
-  background: var(--bg);
+  position: relative;
+  background:
+    radial-gradient(1100px 760px at 8% -10%, var(--glow), transparent 68%),
+    radial-gradient(900px 700px at 105% 18%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%),
+    radial-gradient(1000px 800px at -10% 62%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px; opacity: var(--grain); mix-blend-mode: screen; }
+:root[data-theme="light"] body::before { mix-blend-mode: multiply; }
+:root[data-theme="light"] .card { box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 18px 36px -26px rgba(70, 50, 20, .28); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
@@ -101,13 +114,14 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
 
 /* sections */
 section { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
+#work, #skills { background: color-mix(in srgb, var(--band) 82%, transparent); }
 .sh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; margin-bottom: clamp(36px, 5vw, 56px); align-items: end; }
 .sh h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; }
 .sh p { color: var(--muted); max-width: 52ch; }
 
 /* work */
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.card { position: relative; display: flex; flex-direction: column; padding: clamp(26px, 3vw, 38px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; transition: border-color .2s, transform .2s; }
+.card { position: relative; display: flex; flex-direction: column; padding: clamp(26px, 3vw, 38px); background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 100%, var(--accent) 3%), var(--surface)); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent) inset, 0 24px 48px -28px rgba(0, 0, 0, .45); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: var(--accent); }
 .card .kind { color: var(--accent); font-size: 14px; font-weight: 500; }
 .card h3 { font-size: clamp(30px, 3vw, 40px); line-height: 1.05; margin: 10px 0 16px; }
@@ -171,7 +185,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* project walkthrough */
 html.locked { overflow: hidden; }
 .proj { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: min(880px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
-.proj::backdrop { background: rgba(5, 5, 7, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.proj::backdrop { background: rgba(14, 11, 8, .74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .proj[open] { animation: rise .28s cubic-bezier(.2, .8, .2, 1); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .proj[open] { animation: none; } }
