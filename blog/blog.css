@@ -117,6 +117,26 @@ p, h1, h2, h3, ul, ol, figure { margin: 0; }
 .dia .zone { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--line); }
 .dia .ln { fill: none; stroke: var(--muted); stroke-width: 1.25; }
 .dia .head-fill { fill: var(--muted); }
+.dia .head-acc { fill: var(--accent); }
+.dia .T { fill: var(--ink); font-size: 15px; font-weight: 650; }
+.dia .big { fill: var(--ink); font-family: var(--display); font-size: 22px; }
+.dia .a { fill: var(--accent); font-size: 12px; font-weight: 650; }
+.dia .bar { fill: var(--accent); fill-opacity: .8; }
+.dia .bar2 { fill: var(--muted); fill-opacity: .55; }
+.dia .grid { stroke: var(--line); stroke-width: 1; }
+.dia .axis { stroke: var(--muted); stroke-width: 1; }
+.dia .lnacc { fill: none; stroke: var(--accent); stroke-width: 2; }
+.dia .dash { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.dia .fillacc { fill: var(--accent); }
+.dia .fillsoft { fill: var(--accent-soft); stroke: none; }
+.dia .ink { fill: var(--ink); }
+.dia .surf { fill: var(--surface); stroke: var(--line); }
+.prose figcaption b { color: var(--ink); font-weight: 650; }
+.prose .lede { font-size: 19px; line-height: 1.6; color: var(--ink); }
+.prose .stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.prose .stat div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.prose .stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.1; color: var(--ink); }
+.prose .stat span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 
 /* end of post */
 .team { margin-top: 56px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 80%, transparent); font-size: 15px; color: var(--soft); }
