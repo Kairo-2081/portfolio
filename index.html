@@ -154,12 +154,12 @@ body { font-size: 16px; line-height: 1.65; }
 
 /* featured recognition */
 .grp { margin: 44px 0 6px; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 18; }
-.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
-.feat article { position: relative; padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%), color-mix(in srgb, var(--surface) 80%, transparent); overflow: hidden; }
-.feat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.feat h3 { margin-top: 18px; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.05; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 28; }
-.feat-rank { margin-top: 8px; font-size: 15px; color: var(--accent); font-weight: 500; }
-.feat article > p:last-child { margin-top: 10px; font-size: 14.5px; color: var(--soft); line-height: 1.6; }
+.wins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+.wins article { position: relative; padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%), color-mix(in srgb, var(--surface) 80%, transparent); overflow: hidden; }
+.win-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wins h3 { margin-top: 18px; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.05; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 28; }
+.win-rank { margin-top: 8px; font-size: 15px; color: var(--accent); font-weight: 500; }
+.wins article > p:last-child { margin-top: 10px; font-size: 14.5px; color: var(--soft); line-height: 1.6; }
 
 /* contact panel */
 .reach { padding: 34px 34px 30px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(90% 120% at 0% 0%, var(--accent-soft), transparent 55%), color-mix(in srgb, var(--surface) 80%, transparent); }
@@ -173,7 +173,7 @@ body { font-size: 16px; line-height: 1.65; }
   .cv > li, .stack div { grid-template-columns: 1fr; gap: 6px; }
   .cv-when { flex-direction: row; align-items: center; gap: 12px; padding-top: 0; }
   .cv h3 { font-size: 21px; }
-  .feat { grid-template-columns: 1fr; }
+  .wins { grid-template-columns: 1fr; }
   .reach { padding: 24px 20px; }
   .stack dt { padding-top: 0; }
 }
@@ -529,17 +529,17 @@ html.locked { overflow: hidden; }
 
   <section class="blk" id="recognition">
     <h2>Recognition</h2>
-    <div class="feat">
+    <div class="wins">
       <article>
-        <p class="feat-top"><span>BUET ME Mechathon</span><span>2026</span></p>
+        <p class="win-top"><span>BUET ME Mechathon</span><span>2026</span></p>
         <h3>Grand Finalist</h3>
-        <p class="feat-rank">Top 8 of 25 teams</p>
+        <p class="win-rank">Top 8 of 25 teams</p>
         <p>Tackled NASA's space debris removal problem.</p>
       </article>
       <article>
-        <p class="feat-top"><span>BUET CSE Hackathon</span><span>2025</span></p>
+        <p class="win-top"><span>BUET CSE Hackathon</span><span>2025</span></p>
         <h3>Grand Finalist</h3>
-        <p class="feat-rank">Top 8 of 20 teams</p>
+        <p class="win-rank">Top 8 of 20 teams</p>
         <p>Built a cross-university student networking platform.</p>
       </article>
     </div>
@@ -630,29 +630,29 @@ html.locked { overflow: hidden; }
    "what": "Bounce Classic"
   },
   "paras": [
-   "Most student projects never get seen running. Recruiters don't clone a repo, install a toolchain or double-click a .bat file, so a game or desktop app lives and dies as two screenshots.",
-   "LiveNiro is a GitHub Action that fixes that. On every push it builds the project, runs it on a virtual screen, plays it with a short input script and puts a recording of the real thing at the top of the README. No server and no hosting bill."
+   "Most student projects never get seen running. Recruiters don't clone a repo, install a toolchain or double-click a .bat file, so a game or desktop app lives and dies as [[two screenshots]].",
+   "LiveNiro is a {{GitHub Action}} that fixes that. On every push it builds the project, runs it on a virtual screen, plays it with a short input script and puts [[a recording of the real thing]] at the top of the README. No server and no hosting bill."
   ],
   "features": [
    [
     "Zero-config stacks.",
-    "C and C++, Java, Python, Rust, Go, .NET, Electron, Tauri, Flutter, Godot and iGraphics are detected and built automatically."
+    "C and C++, Java, Python, Rust, Go, .NET, Electron, Tauri, Flutter, Godot and iGraphics are [[detected and built automatically]]."
    ],
    [
     "Web apps and databases.",
-    "Starts the server and any Postgres, MySQL, MongoDB or Redis it needs, then tours every page."
+    "Starts the server and any Postgres, MySQL, MongoDB or Redis it needs, then [[tours every page]]."
    ],
    [
     "Plays, not just opens.",
-    "Clicks, types and holds keys while it records, so the demo shows real use."
+    "Clicks, types and holds keys while it records, so the demo shows [[real use]]."
    ],
    [
     "Run live.",
-    "A self-hosted launcher lets visitors use the app in their browser, one container per visitor."
+    "A self-hosted launcher lets visitors use the app in their browser, [[one container per visitor]]."
    ],
    [
     "Stays current.",
-    "Re-records on every push and rewrites only its own block in the README."
+    "Re-records on [[every push]] and rewrites only its own block in the README."
    ]
   ],
   "steps": [
@@ -693,29 +693,29 @@ html.locked { overflow: hidden; }
    "label": "Open live app"
   },
   "paras": [
-   "DineNiro runs a restaurant's whole service in one place. A host seats a party, a waiter sends the order to the kitchen display, the chef cooks it through, the cashier splits the bill and the owner sees the night in reports that match the till.",
-   "Each restaurant gets its own workspace and team, and a platform admin approves it before it can trade. The rules that matter most, no double-booked tables, no data shared between restaurants and stock that always adds up, are enforced by PostgreSQL, not only by the screens."
+   "DineNiro runs a restaurant's whole service in one place. A host seats a party, a waiter sends the order to the kitchen display, the chef cooks it through, the cashier splits the bill and the owner sees the night in [[reports that match the till]].",
+   "Each restaurant gets its own workspace and team, and a platform admin approves it before it can trade. The rules that matter most, no double-booked tables, no data shared between restaurants and stock that always adds up, are enforced by {{PostgreSQL}}, not only by the screens."
   ],
   "features": [
    [
     "Six staff roles, one service.",
-    "Owners, managers, waiters, hosts, cashiers and chefs each see only the screens they use, on the same live data."
+    "Owners, managers, waiters, hosts, cashiers and chefs each see [[only the screens they use]], on the same live data."
    ],
    [
     "Runs anywhere.",
-    "In the browser on any tablet, phone or till PC, installable as a full-screen app, with receipts laid out for 80 mm thermal printers."
+    "In the browser on any tablet, phone or till PC, installable as a full-screen app, with receipts laid out for [[80 mm thermal printers]]."
    ],
    [
     "Local payments.",
-    "Cash with change, card, bKash and Nagad, split as many ways as the table wants, at each restaurant's own VAT and service charge."
+    "Cash with change, card, [[bKash and Nagad]], split as many ways as the table wants, at each restaurant's own VAT and service charge."
    ],
    [
     "Rules in the database.",
-    "19 tables, 30 check constraints and an exclusion constraint; the API works through 67 database functions."
+    "19 tables, 30 check constraints and an exclusion constraint; the API works through [[67 database functions]]."
    ],
    [
     "Verified.",
-    "38 tests run the real server against a real PostgreSQL database, including a whole dinner service."
+    "[[38 tests]] run the real server against a real {{PostgreSQL}} database, including a whole dinner service."
    ]
   ],
   "steps": [
@@ -762,29 +762,29 @@ html.locked { overflow: hidden; }
    "label": "Open live marketplace"
   },
   "paras": [
-   "A multi-vendor marketplace for Bangladesh that brings shoppers, sellers, admins and delivery riders into one order journey: product discovery, seller approval, local payments, order updates and last-mile delivery.",
-   "It runs as a web app, an Android app built with Capacitor and an Electron desktop app, in English and Bangla, with a Gemini assistant that helps shoppers find products."
+   "A multi-vendor marketplace for Bangladesh that brings shoppers, sellers, admins and delivery riders into one order journey: product discovery, seller approval, local payments, order updates and [[last-mile delivery]].",
+   "It runs as a web app, an Android app built with {{Capacitor}} and an {{Electron}} desktop app, in [[English and Bangla]], with a Gemini assistant that helps shoppers find products."
   ],
   "features": [
    [
     "Four roles, one order journey.",
-    "Customers, sellers, riders and admins each get their own workspace on the same data."
+    "Customers, sellers, riders and admins each get [[their own workspace]] on the same data."
    ],
    [
     "Local payments.",
-    "Cash on delivery, bKash and SSLCOMMERZ, with refunds and a nightly reconciliation against the gateway."
+    "Cash on delivery, [[bKash and SSLCOMMERZ]], with refunds and a nightly reconciliation against the gateway."
    ],
    [
     "Trust built in.",
-    "Admins approve sellers and riders, and each delivery is confirmed with a code the rider reads out and the customer enters."
+    "Admins approve sellers and riders, and each delivery is confirmed with [[a code the rider reads out]] and the customer enters."
    ],
    [
     "Data.",
-    "40 PostgreSQL tables and 55 foreign keys, kept by 12 forward-only migrations."
+    "40 {{PostgreSQL}} tables and [[55 foreign keys]], kept by 12 forward-only migrations."
    ],
    [
     "Verified.",
-    "20 API route modules, a Node test suite, Playwright browser tests, and axe and Lighthouse accessibility checks."
+    "20 API route modules, a Node test suite, {{Playwright}} browser tests, and axe and Lighthouse accessibility checks."
    ]
   ],
   "steps": [
@@ -829,29 +829,29 @@ html.locked { overflow: hidden; }
    "type": "none"
   },
   "paras": [
-   "A multi-vendor marketplace where customers buy, sellers run their own stores and admins keep the platform honest, all on one PostgreSQL schema.",
-   "Customers browse products from many sellers and check out in one order; sellers manage their catalogue and move orders along; admins approve merchants, curate categories and watch the marketplace. The rules that matter live in PostgreSQL itself, so the API cannot step around them."
+   "A multi-vendor marketplace where customers buy, sellers run their own stores and admins keep the platform honest, all on one {{PostgreSQL}} schema.",
+   "Customers browse products from many sellers and check out in one order; sellers manage their catalogue and move orders along; admins approve merchants, curate categories and watch the marketplace. The rules that matter live in {{PostgreSQL}} itself, so [[the API cannot step around them]]."
   ],
   "features": [
    [
     "Three roles, one data set.",
-    "Customers, sellers and admins each get a workspace on the same tables."
+    "Customers, sellers and admins each get a workspace on [[the same tables]]."
    ],
    [
     "Rules in the database.",
-    "13 tables, 58 SQL functions, 8 triggers and a stored procedure keep stock, seller status and order history consistent."
+    "13 tables, [[58 SQL functions]], 8 triggers and a stored procedure keep stock, seller status and order history consistent."
    ],
    [
     "Safe checkout.",
-    "One transaction locks the cart and products, checks stock, creates the order, takes the stock and empties the cart."
+    "[[One transaction]] locks the cart and products, checks stock, creates the order, takes the stock and empties the cart."
    ],
    [
     "Trust built in.",
-    "Admins approve merchants before they can list, and a database trigger blocks suspended or rejected sellers."
+    "Admins approve merchants before they can list, and a [[database trigger]] blocks suspended or rejected sellers."
    ],
    [
     "Sessions you can revoke.",
-    "HttpOnly, SameSite=Strict JWT cookies whose IDs are stored, so logging out invalidates them on the server."
+    "HttpOnly, SameSite=Strict JWT cookies whose IDs are stored, so logging out [[invalidates them on the server]]."
    ]
   ],
   "steps": [
@@ -892,29 +892,29 @@ html.locked { overflow: hidden; }
    "label": "Open live site"
   },
   "paras": [
-   "CSB 2.0 brings what BUET students used to chase across Facebook groups, notice boards and hall corridors into one place: official notices, lost and found, lending, a marketplace, complaints, blood donors and more.",
-   "Only students with a university email can join, everyone sees only their own campus, and administrators moderate what gets reported. Built with Team Redemption by forking and heavily optimizing an existing codebase, it opens at BUET first."
+   "CSB 2.0 brings what BUET students used to chase across Facebook groups, notice boards and hall corridors into [[one place]]: official notices, lost and found, lending, a marketplace, complaints, blood donors and more.",
+   "Only students with a [[university email]] can join, everyone sees only their own campus, and administrators moderate what gets reported. Built with [[Team Redemption]] by forking and heavily optimizing an existing codebase, it opens at BUET first."
   ],
   "features": [
    [
     "Ten services, one sign-in.",
-    "Notices, lost and found, lend and borrow, marketplace, complaints, bicycles, blood donation, animal welfare, faculty suggestions and a student directory."
+    "Notices, lost and found, lend and borrow, marketplace, complaints, bicycles, blood donation, animal welfare, faculty suggestions and a [[student directory]]."
    ],
    [
     "Campus only.",
-    "Sign-up needs an @buet.ac.bd address, and every list shows posts from your own university only."
+    "Sign-up needs an [[@buet.ac.bd]] address, and every list shows posts from your own university only."
    ],
    [
     "The database decides.",
-    "All 56 data functions live in schema.sql as PL/pgSQL, and the database checks campus, ownership and role."
+    "All [[56 data functions]] live in schema.sql as {{PL/pgSQL}}, and the database checks campus, ownership and role."
    ],
    [
     "Moderation built in.",
-    "Three reports hide a post until an admin decides, and every step is logged."
+    "[[Three reports]] hide a post until an admin decides, and every step is logged."
    ],
    [
     "Campus assistant.",
-    "An optional Groq-powered helper that searches your campus and drafts posts for you to check; phone numbers and emails never leave the server."
+    "An optional helper, powered by {{Groq}}, that searches your campus and drafts posts for you to check; phone numbers and emails [[never leave the server]]."
    ]
   ],
   "steps": [
@@ -961,29 +961,29 @@ html.locked { overflow: hidden; }
    "what": "BookVerse"
   },
   "paras": [
-   "A JavaFX desktop app that runs a small library end to end: catalogue, members, issuing, returns, fines and a community chat.",
-   "Everything is saved to plain-text files, so there is nothing to install but Java. Try the demo library on the welcome screen opens 36 books and 12 members, with loans, overdue books and fines, without an account."
+   "A {{JavaFX}} desktop app that runs a small library [[end to end]]: catalogue, members, issuing, returns, fines and a community chat.",
+   "Everything is saved to plain-text files, so there is nothing to install but {{Java}}. Try the demo library on the welcome screen opens [[36 books and 12 members]], with loans, overdue books and fines, without an account."
   ],
   "features": [
    [
     "Borrowing rules.",
-    "At most three books per member, and no new issue while the total due is above 1000 TK."
+    "At most [[three books per member]], and no new issue while the total due is above 1000 TK."
    ],
    [
     "Fines.",
-    "60 TK per overdue day; the fine freezes on return and can be paid in part or in full."
+    "[[60 TK per overdue day]]; the fine freezes on return and can be paid in part or in full."
    ],
    [
     "Community chat.",
-    "A socket chat server with one handler thread per client."
+    "A socket chat server with [[one handler thread per client]]."
    ],
    [
     "No database.",
-    "Three plain-text files hold the catalogue, members and accounts."
+    "Three [[plain-text files]] hold the catalogue, members and accounts."
    ],
    [
     "Built with.",
-    "Java 21, JavaFX 21 and Gradle 8.13, under the MIT licence."
+    "{{Java 21}}, {{JavaFX 21}} and {{Gradle 8.13}}, under the MIT licence."
    ]
   ],
   "steps": [
@@ -1030,25 +1030,25 @@ html.locked { overflow: hidden; }
    "what": "Bounce Classic"
   },
   "paras": [
-   "A ball platformer in C++ in the spirit of the classic phone Bounce: 80 levels in eight worlds of rings, rubber, water, pumps, thorns and moving spikes.",
-   "Roll and jump the red ball through each level, pass through every ring to open the exit, and roll into it. Pumps make the ball big so it floats and jumps higher, deflators shrink it again, and thorns and moving spikes pop it. Built on a modernized iGraphics framework with OpenGL."
+   "A ball platformer in {{C++}} in the spirit of the classic phone Bounce: [[80 levels]] in eight worlds of rings, rubber, water, pumps, thorns and moving spikes.",
+   "Roll and jump the red ball through each level, [[pass through every ring]] to open the exit, and roll into it. Pumps make the ball big so it floats and jumps higher, deflators shrink it again, and thorns and moving spikes pop it. Built on a modernized {{iGraphics}} framework with {{OpenGL}}."
   ],
   "features": [
    [
     "80 levels.",
-    "Eight worlds of ten; levels 1 to 11 follow the layouts of the original phone game."
+    "Eight worlds of ten; [[levels 1 to 11]] follow the layouts of the original phone game."
    ],
    [
     "Balls and checkpoints.",
-    "Three balls to start, extra-ball bubbles add more, and checkpoints save your place."
+    "Three balls to start, extra-ball bubbles add more, and [[checkpoints save your place]]."
    ],
    [
     "Saves.",
-    "Progress, the game to continue, the leaderboard and settings are kept between sessions."
+    "Progress, the game to continue, the leaderboard and settings are [[kept between sessions]]."
    ],
    [
     "Runs on.",
-    "Linux and Windows, in a 1280 by 720 window."
+    "[[Linux and Windows]], in a 1280 by 720 window."
    ]
   ],
   "steps": [
@@ -1170,6 +1170,18 @@ html.locked { overflow: hidden; }
     }
   }
 
+  // [[text]] marks a key detail (brass), {{text}} a technology (green)
+  function rich(node, s) {
+    var re = /\[\[(.+?)\]\]|\{\{(.+?)\}\}/g, last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > last) node.appendChild(document.createTextNode(s.slice(last, m.index)));
+      node.appendChild(el("span", m[1] ? "hl" : "hl g", m[1] || m[2]));
+      last = re.lastIndex;
+    }
+    if (last < s.length) node.appendChild(document.createTextNode(s.slice(last)));
+    return node;
+  }
+
   function fill(slug) {
     var p = DATA[slug];
     dlg.setAttribute("data-slug", slug);
@@ -1178,9 +1190,9 @@ html.locked { overflow: hidden; }
     document.getElementById("p-tag").textContent = p.tag;
     document.getElementById("p-gh").href = p.github;
     var paras = document.getElementById("p-paras"); paras.textContent = "";
-    p.paras.forEach(function (t) { paras.appendChild(el("p", null, t)); });
+    p.paras.forEach(function (t) { paras.appendChild(rich(el("p"), t)); });
     var feat = document.getElementById("p-feat"); feat.textContent = "";
-    p.features.forEach(function (f) { var li = el("li"); li.appendChild(el("b", null, f[0])); li.appendChild(document.createTextNode(" " + f[1])); feat.appendChild(li); });
+    p.features.forEach(function (f) { var li = el("li"); li.appendChild(el("b", null, f[0])); li.appendChild(document.createTextNode(" ")); rich(li, f[1]); feat.appendChild(li); });
     stepsEl.textContent = "";
     var first = null;
     p.steps.forEach(function (st, i) {
