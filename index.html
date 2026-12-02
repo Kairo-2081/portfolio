@@ -386,7 +386,7 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       <article class="row">
         <span class="num dim">01</span>
         <div><h3><a class="go" href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a></h3><span class="sub dim">Open-source GitHub Action</span><span class="when dim">Nov 2026 — Present</span></div>
-        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/liveniro.jpg" aria-label="LiveNiro recordings of a C++ game, a website, a console program and a desktop app, each built and run on a GitHub runner"><source src="assets/work/liveniro.mp4" type="video/mp4"></video><p class="dim">Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p><div class="tags dim"><span>GitHub Actions</span><span>Bash</span><span>MIT</span></div></div>
+        <div class="desc"><p class="dim">Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p><div class="tags dim"><span>GitHub Actions</span><span>Bash</span><span>MIT</span></div></div>
         <span class="arr" aria-hidden="true">↗</span>
       </article>
       <article class="row">
@@ -416,13 +416,13 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       <article class="row">
         <span class="num dim">06</span>
         <div><h3><a class="go" href="https://github.com/Kairo-2081/LibraryManager">BookVerse</a></h3><span class="sub dim">Library management</span><span class="when dim">2025</span></div>
-        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/bookverse.jpg" aria-label="BookVerse welcome screen, demo library, dashboard, inventory and members, recorded by LiveNiro"><source src="assets/work/bookverse.mp4" type="video/mp4"></video><p class="dim">Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><div class="tags dim"><span>JavaFX</span><span>Gradle</span></div></div>
+        <div class="desc"><p class="dim">Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><div class="tags dim"><span>JavaFX</span><span>Gradle</span></div></div>
         <span class="arr" aria-hidden="true">↗</span>
       </article>
       <article class="row">
         <span class="num dim">07</span>
         <div><h3><a class="go" href="https://github.com/Kairo-2081/Bounce-Classic">Bounce Classic</a></h3><span class="sub dim">Retro game recreation</span><span class="when dim">2025</span></div>
-        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/bounce-classic.jpg" aria-label="Bounce Classic being played, recorded by LiveNiro"><source src="assets/work/bounce-classic.mp4" type="video/mp4"></video><p class="dim">A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><div class="tags dim"><span>C++</span><span>iGraphics</span><span>OpenGL</span></div></div>
+        <div class="desc"><p class="dim">A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><div class="tags dim"><span>C++</span><span>iGraphics</span><span>OpenGL</span></div></div>
         <span class="arr" aria-hidden="true">↗</span>
       </article>
     </div>
@@ -504,18 +504,6 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       navigator.clipboard.writeText(t).then(function () { msg("Copied"); }, pick);
     } else { pick(); }
   });
-
-  var vids = document.querySelectorAll("video.shot");
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!still && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
-        else { e.target.pause(); }
-      });
-    }, { threshold: 0.25 });
-    vids.forEach(function (v) { io.observe(v); });
-  }
 
   var topbtn = document.getElementById("topbtn");
   topbtn.addEventListener("click", function () {

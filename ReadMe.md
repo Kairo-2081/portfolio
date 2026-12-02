@@ -27,7 +27,7 @@ selected work, teaching and contact, in light and dark.
 
 | | |
 | --- | --- |
-| **What it is** | A one-page personal portfolio: the page is `index.html`, and the project media lives in `assets/work/` |
+| **What it is** | A one-page personal portfolio: the page is `index.html`, and the DineNiro banner lives in `assets/work/` |
 | **Sections** | About, Skills, Work, Teaching, Contact |
 | **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each linking to its repository |
 | **Theme** | Follows the system light or dark setting through `prefers-color-scheme` |
@@ -113,10 +113,9 @@ flowchart LR
     J --> C[Clock, Asia/Dhaka, every 30 s]
     J --> M[Copy email button]
     J --> U[Back to top button]
-    J --> V[Play project videos while on screen]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--muted`, `--rule`), so the dark theme is a second set of values for the same names. There is no framework and no build. The Work videos are short MP4s converted from LiveNiro's GIF recordings; they play only while visible and stay still when the system asks for reduced motion.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--muted`, `--rule`), so the dark theme is a second set of values for the same names. There is no framework and no build.
 
 ## Run locally
 
