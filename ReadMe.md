@@ -14,6 +14,7 @@ Dark by default, with a light theme one click away.
 ![Build](https://img.shields.io/badge/build%20step-none-555555)
 ![Theme](https://img.shields.io/badge/theme-dark%20%2B%20light-c9a46a)
 ![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222?logo=github)
+![License](https://img.shields.io/badge/license-MIT-c9a46a)
 
 [Screens](#screens) · [Sections](#sections) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Deploy](#deploy-on-github-pages)
 
@@ -129,10 +130,10 @@ flowchart LR
     J --> W[Project walkthrough panel]
     W --> P[Project data in a JSON block]
     W --> V[Media in assets/, loaded per step]
-    W --> S[Run live status from shields.io]
+    W --> S[Run live status: the launcher first, shields.io as fallback]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the button reads the status shields.io reports for the server's health check: green when online, grey and disabled when offline, and a green outline if the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the visitor's own browser asks the launcher's `/healthz` on the host PC, whatever device it runs on, and falls back to shields.io if that fails. It checks when the panel opens, every 30 seconds while it stays open, when the tab comes back into view, and once more when the button is pressed, so a visitor is never sent to a PC that has just gone off. Green means online, grey and disabled means offline, and a green outline means the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
 
 ## Run locally
 
@@ -140,10 +141,96 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 
 ## Deploy on GitHub Pages
 
-1. Push this folder to a repository named `portfolio` (or `RM-81.github.io` for the root URL).
+1. Push this folder to a repository named `portfolio` (or `<account>.github.io` for the root URL).
 2. In the repository, go to Settings → Pages.
 3. Set the source to the `main` branch and the `/ (root)` folder, then save.
 4. The site goes live at `https://<account>.github.io/portfolio/` within a minute or two (the root address if the repository is named `<account>.github.io`).
+
+## Use it for your own portfolio
+
+The code is MIT licensed, so you can copy the whole site and make it yours. The text, photo, logos and recordings in it are about me, so replace all of them.
+
+### 1. Copy it
+
+Fork this repository, or download it and push it to a new repository of your own. Then follow [Deploy on GitHub Pages](#deploy-on-github-pages).
+
+### 2. Replace the content in `index.html`
+
+Everything lives in one file. Work through it top to bottom:
+
+| Where | What to change |
+| --- | --- |
+| `<head>` | `<title>`, the `description` and `og:` tags |
+| Top bar, `.mark` | The short name shown top left (mine is "Kairo") |
+| Intro, `section.intro` | Your photo (`assets/portrait.jpg`, square, about 320 px), name, role, the bio paragraphs, the Email, GitHub and LinkedIn links, and the three numbers in `dl.stats` |
+| Clock | The `timeZone` in the script (mine is `Asia/Dhaka`) |
+| Work, `ul.work` | One `<li>` per project; see [Projects](#3-add-your-projects) |
+| Experience, Education | One `<li>` per entry in each `ol.cv`: dates on the left, title, organisation and a paragraph on the right. Add `<span class="cur"><i></i>Current</span>` under the dates for a current role |
+| Recognition | Your two biggest results as the cards in `.wins`, the rest as rows in `ul.aw`, and older ones inside `details.more` |
+| Stack | One `<li>` per tool; see [Stack icons](#stack-icons) |
+| Contact and footer | Your email address (it appears twice in the Contact section), links, name and city |
+
+### 3. Add your projects
+
+Each project needs a card in the Work list and an entry in the `project-data` JSON block near the end of the file. The two are joined by a short slug, here `myapp`.
+
+**The card:**
+
+```html
+<li><a class="w" href="https://github.com/you/myapp" data-open="myapp" aria-haspopup="dialog">
+  <span class="w-img"><img src="assets/projects/myapp/home.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/myapp.mp4" aria-hidden="true" tabindex="-1"></video></span>
+  <span class="w-body">…name, year, one line and tags; copy them from an existing card…</span>
+</a></li>
+```
+
+**The walkthrough entry:**
+
+```json
+"myapp": {
+  "kind": "Web app",
+  "title": "MyApp",
+  "tag": "One short line under the title.",
+  "github": "https://github.com/you/myapp",
+  "live": { "type": "web", "url": "https://myapp.example.com", "label": "Open live app" },
+  "paras": ["What it is and who it's for. Mark a key detail like [[this]] and a technology like {{PostgreSQL}}."],
+  "features": [["Feature name.", "One sentence on what it does."]],
+  "steps": [
+    ["assets/projects/myapp/home", "image", "Home", "What this screen shows."],
+    ["assets/projects/myapp/tour", "video", "A tour", "What the recording shows."]
+  ]
+}
+```
+
+- **`live.type`:** `web` for a hosted app, `none` if it isn't deployed, and `runlive` if a [LiveNiro](https://github.com/Kairo-2081/LiveNiro) launcher serves it. For `runlive`, also give `what`, the app's name shown in the status line, and set `HEALTH` in the script to your launcher's `/healthz` address.
+- **`steps`:** each step is a path without an extension. `image` loads `.jpg`. `video` loads `.mp4`, with the `.jpg` of the same name as its poster frame.
+- **Highlights:** in `paras` and in the second half of each feature, `[[text]]` turns gold and `{{text}}` turns green.
+
+**The hover clip.** Make one short, silent clip per project from any recording:
+
+```sh
+ffmpeg -t 30 -i recording.mp4 -vf "setpts=PTS/3,scale=640:400:force_original_aspect_ratio=increase,crop=640:400:0:0,fps=24" \
+  -an -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p -movflags +faststart assets/previews/myapp.mp4
+```
+
+This keeps the first 30 seconds at 3× speed, so the clip runs about 10 seconds. If a project has no recording, leave out the `<video>` and the card shows its screenshot.
+
+### Stack icons
+
+The icons are an inline SVG sprite at the top of the Stack section, one `<symbol id="i-name">` per tool. Paths come from [Simple Icons](https://simpleicons.org) (CC0). A list item looks like this:
+
+```html
+<li style="--c:#3178C6"><svg aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li>
+```
+
+`--c` is the brand colour shown on hover. Leave it out for black or white brands.
+
+### 4. Make it look like yours
+
+The colours are CSS variables at the top of the `<style>` block: one set for dark (`:root`) and one for light (`:root[data-theme="light"]`). Change `--accent` to recolour every gold detail. The fonts are in `fonts/` and named in `--font` and `--display`.
+
+### 5. Remove my files
+
+Delete `assets/portrait.jpg` and everything in `assets/projects/`, `assets/liveniro/`, `assets/previews/` and `assets/logos/` that you didn't replace, and the screenshots in `.github/assets/readme/`.
 
 ## Project layout
 
@@ -156,10 +243,15 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 ├── assets/logos/       small project logos used in chips and the Work list
 ├── assets/previews/    7–13 second clips that play in the Work thumbnails
 ├── assets/liveniro/    LiveNiro walkthrough recordings (MP4) and poster frames
-├── assets/projects/    walkthrough media for the other six projects
+├── assets/projects/    walkthrough media for the other five projects
+├── LICENSE             MIT
 └── README.md
 ```
 
 ## Status
 
 Live content as of the last commit. The projects listed under Work are kept in sync with the repositories they link to.
+
+## License
+
+The code is under the [MIT License](LICENSE). The fonts in `fonts/` are under the SIL Open Font License (`fonts/OFL.txt`), and the Stack icons come from Simple Icons under CC0.
