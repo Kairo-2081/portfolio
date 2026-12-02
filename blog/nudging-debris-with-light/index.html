@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="My part of the design: slowing a spinning rocket stage from a distance, and what one simulation says it would take.">
+<title>Nudging debris with light: laser ablation and de-tumbling · Raian Rashid Mayel</title>
+<meta name="theme-color" content="#12100e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nudging debris with light: laser ablation and de-tumbling · Raian Rashid Mayel">
+<meta property="og:description" content="My part of the design: slowing a spinning rocket stage from a distance, and what one simulation says it would take.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try { var t = localStorage.getItem("theme"); if (t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="col">
+    <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
+    <nav aria-label="Sections">
+      <a href="../../#work">Work</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+<article class="post">
+  <p class="kicker">CASCADE · Part 4 of 5</p>
+  <h1>Nudging debris with light: laser ablation and de-tumbling</h1>
+  <p class="dek">My part of the design: slowing a spinning rocket stage from a distance, and what one simulation says it would take.</p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>8 min read</span></p>
+  <div class="prose">
+<p>This was my part of the capture problem. The grapple band in Part 2 works on slow tumblers. Plenty of debris spins too fast to match, or is made of material that eddy currents can't brake. For those objects, the only safe tool is one that works from a distance, and the best candidate we found is a laser.</p>
+
+<h2>Light pressure won't do it. Ablation will.</h2>
+<p>The obvious idea is to push debris with the momentum of light. The numbers kill it. A beam carries momentum equal to its power divided by the speed of light, so a full kilowatt pushes with about <strong>3.3 micronewtons</strong>. That's useless for moving a tonne of aluminium, even over years. (Our own competition speech used this photon-momentum explanation. It was wrong, and the deck had it right.)</p>
+<p>What works is <strong>ablation</strong>. Short, intense pulses vaporise a very thin layer of the surface. The plasma plume shoots away from the surface and pushes the object the other way. Per joule of laser energy, that gives far more push than light pressure, by orders of magnitude. The ratio is called the <em>impulse coupling coefficient</em>.</p>
+
+<h2>Two jobs for one laser</h2>
+<ul>
+  <li><strong>Lowering small debris.</strong> Fragments too small to be worth a drone get repeated bursts from a mothership laser. Each burst takes a little orbital speed off. The lower point of the orbit drops until atmospheric drag finishes the job and the fragment burns up. No contact is needed, and one laser can work through many targets.</li>
+  <li><strong>De-tumbling large debris before capture.</strong> If you aim the pulses at the right side of a spinning object, each plume pushes against the spin, which slows it down. Once it's slow enough, a chaser drone can approach safely.</li>
+</ul>
+<p>Our final deck only used the first job. In this post I make the case for the second.</p>
+
+<h2>Does de-tumbling work on a real rocket stage?</h2>
+<p>The best evidence I found is Dennis Baral's 2025 Master's thesis at Hochschule Darmstadt, done with the German Aerospace Center (DLR). He rebuilt a laser–matter simulation with GPU ray tracing and ran it on a realistic target. The results below are his, not ours:</p>
+<div class="wide"><table>
+  <thead><tr><th>Quantity</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Target</td><td>Ariane 42P H10 upper stage, 1,200 kg, one turn every 36 s (10° a second)</td></tr>
+    <tr><td>Time to stop the spin completely</td><td>About 171 days in the default case; 121 to 238 days depending on how well aluminium converts laser energy into push</td></tr>
+    <tr><td>Laser energy delivered</td><td>About 168 MJ in total</td></tr>
+    <tr><td>Mean laser power</td><td>About 57 W, assuming the laser is 20% efficient</td></tr>
+    <tr><td>Steering the spot while it turns</td><td>About 25% more spin removed per revolution</td></tr>
+    <tr><td>Deepest ablation</td><td>1.5 cm, against tank walls 3 mm thick or less</td></tr>
+  </tbody>
+</table></div>
+
+<p>Three things stand out. First, the power is modest. 57 W on average is well within reach of a mothership. Second, it's slow, and slow is acceptable: a fleet that stays in orbit can afford months per target in a way a single-target mission can't. Third, the danger is overdoing it. Fire at the same spot for long enough and you drill through the tank wall. That would create exactly the debris you're trying to remove, so the beam has to keep moving away from spots that are already worn thin.</p>
+
+<p>There's a side effect too. The ablation also pushes the whole object sideways, adding up to about 0.83 m/s in his simulation. That helps if it points toward deorbit. The laser platform also has to follow the target so it doesn't drift out of range.</p>
+
+<h2>How I fit it into CASCADE</h2>
+<ul>
+  <li><strong>Where the laser lives:</strong> on the Power and Supply mothership, or on a dedicated laser drone fed from it, because that's where continuous power is. That ties into the mothership layer I designed (Part 1).</li>
+  <li><strong>When it's used:</strong> fragments below capture size get lowered. Fast or non-conductive tumblers get despun first, then handed to a chaser once they're below the spin rate the chaser can match.</li>
+  <li><strong>Where it fits in triage:</strong> a target's spin rate and material, measured by the scanner drone, decide whether it goes straight to a chaser or to the laser first.</li>
+</ul>
+
+<h2>What's still unknown</h2>
+<p>Baral is clear about the limits. Measurements of how strongly lasers push on aluminium vary widely. The simulated object spins about one axis, while real debris often tumbles about several. Beam jitter, debris thrown off by ablation landing elsewhere, and heat building up in the target weren't modelled. Nobody has de-tumbled debris with a laser in orbit yet. The next step is lab measurements on real materials, then a demonstration in orbit.</p>
+
+<p>What I took from this part: the physics was the easy part. Making it work in a real mission comes down to timing, power and not making the problem worse.</p>
+
+  </div>
+  <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
+  <section class="sources"><h2>Sources</h2><ol><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li></ol></section>
+  <nav class="pager" aria-label="Series"><a href="../debris-as-fuel/"><span>Previous</span><b>Debris as fuel: tethers, Neumann Drives and the energy bill</b></a><a class="next" href="../what-six-hours-got-wrong/"><span>Next</span><b>What a six-hour design got wrong</b></a></nav>
+</article>
+</main>
+
+<footer><div class="col"><span>© 2026 Raian Rashid Mayel</span><span>Dhaka, Bangladesh</span></div></footer>
+<script src="../../blog/blog.js"></script>
+</body>
+</html>
