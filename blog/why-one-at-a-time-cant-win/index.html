@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="The brief we were handed at MechaThon 2026, and the NASA number that changed how we approached it.">
+<meta name="description" content="How much is up there, why it keeps growing, why one-target missions run dry, and the NASA result that reframed our design.">
 <title>Why removing debris one piece at a time can&#x27;t win · Raian Rashid Mayel</title>
 <meta name="theme-color" content="#12100e">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why removing debris one piece at a time can&#x27;t win · Raian Rashid Mayel">
-<meta property="og:description" content="The brief we were handed at MechaThon 2026, and the NASA number that changed how we approached it.">
+<meta property="og:description" content="How much is up there, why it keeps growing, why one-target missions run dry, and the NASA result that reframed our design.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,37 +35,161 @@
 <article class="post">
   <p class="kicker">CASCADE · Part 1 of 5</p>
   <h1>Why removing debris one piece at a time can&#x27;t win</h1>
-  <p class="dek">The brief we were handed at MechaThon 2026, and the NASA number that changed how we approached it.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
+  <p class="dek">How much is up there, why it keeps growing, why one-target missions run dry, and the NASA result that reframed our design.</p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>9 min read</span></p>
   <div class="prose">
-<p>In April 2026 the four of us sat in the Mechanical Engineering building at BUET with six hours, a laptop and one brief: break the one-to-one ratio in active debris removal. Every cleanup spacecraft flown so far spends nearly all its propellant catching one or two targets. Ours had to do better than that.</p>
+<p class="lede">At 11 a.m. on 3 April 2026 the problem statement for MechaThon reached our inboxes. The four of us were in a room on the fourth floor of BUET's Mechanical Engineering building, with six hours to answer it. It came down to one line: <strong>break the one-to-one ratio in active debris removal.</strong></p>
 
-<p>This series covers what we designed, which parts held up and which didn't. We made the grand final with it, top 8 of 25 teams. This first post is about the problem, and about the one number that changed how we framed it.</p>
+<p>Every cleanup spacecraft flown so far has spent nearly all of its propellant catching one or two targets. The brief asked us to design something that doesn't run out after its first catch. This series is what we built in response: the design that got us into the grand final (top 8 of 25 teams), the physics behind each part, and the places where we were wrong and only found out later.</p>
 
-<h2>The problem in numbers</h2>
+<p>This first part is about the problem. That sounds like the boring part, but it isn't. Most of our good decisions came from reading the numbers carefully, and most of our bad ones came from not doing that.</p>
 
-<p>ESA's space surveillance figures are the most up to date public count, so we use them throughout this series. Tracking networks follow about <strong>40,000 objects</strong>. Most of those are dead satellites, spent rocket stages and fragments, not working spacecraft. ESA's statistical model puts about <strong>1.5 million objects larger than 1 cm</strong> in orbit and around <strong>230 million between 1 mm and 1 cm</strong>. Everything in orbit together, working satellites included, weighs more than <strong>14,000 tonnes</strong>.</p>
+<h2>Where the debris lives</h2>
 
-<p>At around 7.8 km/s in low Earth orbit (LEO), a 1 cm fragment carries enough energy to disable a satellite. The worst case is Kessler syndrome. Collisions make fragments, the fragments cause more collisions, and some orbital bands become unusable. ESA reports that this is already happening slowly: fragmentation adds debris faster than the atmosphere removes it, even if nobody launched anything new.</p>
+<p><strong>Low Earth orbit (LEO)</strong> is the band from about 200 to 2,000 km above the ground. It's where the International Space Station flies, where Earth-imaging and weather satellites sit, and where the large internet constellations are being built. It's crowded because it's useful: close enough for sharp pictures and fast signals, and cheap enough to reach.</p>
 
-<h2>What had been tried</h2>
+<p>Things in LEO move fast. At 500 km a satellite travels at about <strong>7.6 km/s</strong> and goes round the planet in about <strong>95 minutes</strong>. Two objects in different orbits don't meet at those speeds; they cross at a combined speed. NASA's Orbital Debris Program Office gives <strong>about 10 km/s</strong> as a typical collision speed in LEO, and up to 15 km/s.</p>
 
-<p>The brief gave us two missions as a baseline:</p>
-<ul>
-  <li><strong>RemoveDEBRIS (2018)</strong> released its own test targets, caught one in a net and harpooned a target panel, then used a drag sail to bring itself down.</li>
-  <li><strong>ELSA-D (2021)</strong> repeatedly released and re-caught a client satellite with a magnetic docking plate. The client had been built with that plate, so it was a cooperative target.</li>
-</ul>
-<p>Both proved that capture works. Neither could do it at scale. A chaser that burns its propellant matching one tumbling object's orbit and spin is a one-shot spacecraft.</p>
+<p>Gravity keeps things in orbit, and very little pulls them out. The only natural cleaner is the thin top of the atmosphere, which slowly drags objects down. That works within years at the bottom of LEO. ESA notes that above about 800 km, drag is so weak that objects generally stay up for many decades.</p>
 
-<h2>The number that reframed it</h2>
+<h2>How much is up there</h2>
 
-<p>The most useful thing we found that day wasn't about capture hardware. It was a NASA Orbital Debris Program Office result: if launches keep to current mitigation rules, removing <strong>about five large objects a year</strong> keeps the LEO debris population roughly stable for the next 200 years. Those five are the objects with the highest mass multiplied by collision probability: spent rocket bodies and dead satellites weighing a tonne or more.</p>
+<p>ESA's Space Debris Office publishes the most up-to-date public count. These are its figures as of November 2026:</p>
 
-<p>That changes the problem. You don't sweep up 230 million specks. You remove a few heavy objects every year, without relaunching a new spacecraft for each one. The real bottleneck is endurance: how many targets one system can handle before it needs Earth.</p>
+<div class="stat">
+  <div><b>47,450</b><span>objects tracked and catalogued by surveillance networks</span></div>
+  <div><b>~15,800</b><span>of them still working satellites</span></div>
+  <div><b>17,600 t</b><span>total mass of everything in Earth orbit</span></div>
+  <div><b>660+</b><span>break-ups, explosions and collisions so far</span></div>
+</div>
+
+<p>Tracking only sees the big pieces. Radar and telescopes reliably follow objects down to roughly 5–10 cm in LEO. Below that, ESA uses a statistical model called MASTER, and the numbers grow very quickly as size drops:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Estimated objects in orbit by size, on a log scale: 68,450 larger than 10 cm, 1.5 million between 1 and 10 cm, 230 million between 1 mm and 1 cm">
+  <text class="T" x="24" y="30">Each step down in size multiplies the count by 20 to 150</text>
+  <text class="q" x="24" y="50">Estimated objects in Earth orbit, log scale (ESA MASTER-8)</text>
+  <line class="grid" x1="200" y1="70" x2="200" y2="250"/><line class="grid" x1="296" y1="70" x2="296" y2="250"/><line class="grid" x1="392" y1="70" x2="392" y2="250"/><line class="grid" x1="488" y1="70" x2="488" y2="250"/><line class="grid" x1="584" y1="70" x2="584" y2="250"/><line class="grid" x1="680" y1="70" x2="680" y2="250"/>
+  <text class="q" x="200" y="270" text-anchor="middle">10k</text><text class="q" x="296" y="270" text-anchor="middle">100k</text><text class="q" x="392" y="270" text-anchor="middle">1M</text><text class="q" x="488" y="270" text-anchor="middle">10M</text><text class="q" x="584" y="270" text-anchor="middle">100M</text><text class="q" x="680" y="270" text-anchor="middle">1B</text>
+  <text class="t" x="24" y="98">Tracked</text><text class="q" x="24" y="114">catalogued today</text>
+  <rect class="bar2" x="200" y="86" width="65" height="26" rx="4"/><text class="s" x="273" y="104">47,450</text>
+  <text class="t" x="24" y="146">Larger than 10 cm</text><text class="q" x="24" y="162">can destroy a satellite</text>
+  <rect class="bar" x="200" y="134" width="80" height="26" rx="4"/><text class="s" x="288" y="152">68,450</text>
+  <text class="t" x="24" y="194">1 cm to 10 cm</text><text class="q" x="24" y="210">too small to track</text>
+  <rect class="bar" x="200" y="182" width="209" height="26" rx="4"/><text class="s" x="417" y="200">1.5 million</text>
+  <text class="t" x="24" y="240">1 mm to 1 cm</text><text class="q" x="24" y="256">erodes and pits</text>
+  <rect class="bar" x="200" y="228" width="419" height="22" rx="4"/><text class="s" x="627" y="244">230 million</text>
+</svg>
+<figcaption><b>Figure 1.</b> Most of the danger can't be seen. The scale is logarithmic: each gridline is ten times the one before it. Source: ESA Space Debris Office, November 2026.</figcaption>
+</figure>
+
+<p>"Too small to track" doesn't mean harmless. A 1 cm aluminium sphere weighs about 1.4 g. At 10 km/s it carries about <strong>70 kJ</strong>, roughly the energy of 17 g of TNT, delivered to a spot smaller than a coin. That's my own back-of-envelope arithmetic, but it explains why the size classes need different responses:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Size</th><th>Count (ESA)</th><th>What it does</th><th>Can we track it?</th><th>Realistic response</th></tr></thead>
+  <tbody>
+    <tr><td>Larger than 10 cm</td><td>68,450</td><td>Destroys a satellite and creates a fragment cloud</td><td>Mostly</td><td>Avoid it; remove the biggest ones</td></tr>
+    <tr><td>1–10 cm</td><td>1.5 million</td><td>Disables or breaks a satellite</td><td>No</td><td>Too small to shield against, too many to chase</td></tr>
+    <tr><td>1 mm–1 cm</td><td>230 million</td><td>Pits, erodes, can puncture</td><td>No</td><td>Shielding; stop creating more</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Why it keeps growing: Kessler syndrome</h2>
+
+<p>In 1978 NASA scientist Donald Kessler described a feedback loop. Each collision between large objects creates thousands of fragments. Some of those fragments hit other large objects, which creates more fragments. Above a certain density, collisions produce debris faster than the atmosphere removes it, and the population grows even if nobody launches anything else.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 330" role="img" aria-label="Kessler loop: launches and break-ups add objects; collisions turn large objects into fragments that cause more collisions; atmospheric drag is the only outflow and is weak above 800 km">
+  <defs><marker id="k-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="k-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Collisions feed themselves; drag is the only way out</text>
+  <rect class="box" x="24" y="64" width="176" height="72" rx="8"/><text class="t" x="38" y="90">Inflow</text><text class="s" x="38" y="110">New launches,</text><text class="s" x="38" y="126">explosions, break-ups</text>
+  <rect class="hot" x="272" y="64" width="176" height="72" rx="8"/><text class="t" x="286" y="90">Objects in orbit</text><text class="s" x="286" y="110">Large intact bodies</text><text class="s" x="286" y="126">+ fragments</text>
+  <rect class="box" x="520" y="64" width="176" height="72" rx="8"/><text class="t" x="534" y="90">Outflow</text><text class="s" x="534" y="110">Atmospheric drag; weak</text><text class="s" x="534" y="126">above about 800 km</text>
+  <rect class="box" x="272" y="224" width="176" height="72" rx="8"/><text class="t" x="286" y="250">Collisions</text><text class="s" x="286" y="270">One large-on-large hit</text><text class="s" x="286" y="286">makes thousands of pieces</text>
+  <path class="ln" d="M200 100H272" marker-end="url(#k-ah)"/>
+  <path class="ln" d="M448 100H520" marker-end="url(#k-ah)"/>
+  <path class="lnacc" d="M330 136V224" marker-end="url(#k-ac)"/>
+  <path class="lnacc" d="M390 224V136" marker-end="url(#k-ac)"/>
+  <text class="a" x="320" y="184" text-anchor="end">more targets,</text><text class="a" x="320" y="200" text-anchor="end">more hits</text>
+  <text class="a" x="400" y="184">fragments</text><text class="a" x="400" y="200">added</text>
+  <text class="q" x="24" y="196">Above a critical density, the</text><text class="q" x="24" y="212">orange loop outruns drag.</text>
+</svg>
+<figcaption><b>Figure 2.</b> The Kessler loop. Mitigation rules shrink the inflow; only removal shrinks the stock of large objects that drives the loop.</figcaption>
+</figure>
+
+<p>ESA's 2025 environment report says this is already happening slowly: even with no further launches, the amount of debris would keep growing, because fragmentation adds objects faster than they re-enter. That changes the question. "Stop making debris" is necessary, but it isn't enough. Someone has to take large objects out.</p>
+
+<h2>What has been tried: two missions, three catches</h2>
+
+<p>The brief gave us two missions as the state of the art. Both succeeded. Both also show why one-at-a-time removal can't keep up.</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Mission</th><th>Flew</th><th>Capture method</th><th>What it caught</th><th>Targets</th></tr></thead>
+  <tbody>
+    <tr><td>RemoveDEBRIS (Surrey Space Centre, SSTL, Airbus and partners)</td><td>Launched April 2018, deployed from the ISS at about 405 km</td><td>Net (September 2018); tethered harpoon at 20 m/s (February 2019); then a drag sail</td><td>A CubeSat it released itself; a target panel on its own 1.5 m boom</td><td>Its own</td></tr>
+    <tr><td>ELSA-d (Astroscale)</td><td>Launched March 2021</td><td>Magnetic docking plate (first capture 25 August 2021)</td><td>A small client satellite launched with it, carrying a matching plate</td><td>Its own</td></tr>
+  </tbody>
+</table></div>
+
+<p>These were demonstrations, so every target was cooperative. It was released by the chaser itself, its position was known exactly, and in ELSA-d's case it was built to be caught. Real debris is none of those things. It tumbles, it was never designed to be grabbed, and it's usually in a different orbit from the next piece you want.</p>
+
+<p>That last point is the one that matters for propellant. Orbits are expensive to change, and some changes cost far more than others:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 250" role="img" aria-label="Delta-v for orbit changes at 500 km: raising orbit by 100 km about 55 m/s, a 1 degree plane change about 133 m/s, a 5 degree plane change about 664 m/s">
+  <text class="T" x="24" y="30">Changing orbital plane is what drains a chaser</text>
+  <text class="q" x="24" y="50">Velocity change needed at 500 km altitude, metres per second (my calculation)</text>
+  <line class="grid" x1="240" y1="66" x2="240" y2="214"/><line class="grid" x1="360" y1="66" x2="360" y2="214"/><line class="grid" x1="480" y1="66" x2="480" y2="214"/><line class="grid" x1="600" y1="66" x2="600" y2="214"/>
+  <text class="q" x="240" y="232" text-anchor="middle">0</text><text class="q" x="360" y="232" text-anchor="middle">200</text><text class="q" x="480" y="232" text-anchor="middle">400</text><text class="q" x="600" y="232" text-anchor="middle">600</text>
+  <text class="t" x="24" y="92">Raise orbit 100 km</text><text class="q" x="24" y="108">two-burn Hohmann transfer</text>
+  <rect class="bar2" x="240" y="80" width="33" height="24" rx="4"/><text class="s" x="281" y="97">55</text>
+  <text class="t" x="24" y="142">Tilt orbit 1°</text><text class="q" x="24" y="158">plane change</text>
+  <rect class="bar" x="240" y="130" width="80" height="24" rx="4"/><text class="s" x="328" y="147">133</text>
+  <text class="t" x="24" y="192">Tilt orbit 5°</text><text class="q" x="24" y="208">plane change</text>
+  <rect class="bar" x="240" y="180" width="398" height="24" rx="4"/><text class="s" x="646" y="197">664</text>
+</svg>
+<figcaption><b>Figure 3.</b> Moving up or down is cheap. Tilting the orbit to reach a target in another plane is not, because you have to redirect almost the whole 7.6 km/s. Calculated from Δv = 2v·sin(Δi/2) and the Hohmann transfer equations.</figcaption>
+</figure>
+
+<p>A small chaser might carry a few hundred metres per second of Δv in total. One plane change of a few degrees uses all of it. That's the one-to-one ratio in a single number. The brief named five areas to improve, and each one is a way around that budget:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Brief's parameter</th><th>Why it matters</th><th>What CASCADE does</th></tr></thead>
+  <tbody>
+    <tr><td>In-orbit servicing and refuelling</td><td>Refill instead of retire</td><td>A Power and Supply mothership that refuels drones in orbit</td></tr>
+    <tr><td>Advanced propulsion</td><td>Each kilogram of propellant goes further</td><td>Metal plasma thrusters burning aluminium cut from debris (Part 3)</td></tr>
+    <tr><td>Energy capacity</td><td>Power for thrusters, lasers and sensors</td><td>Reactor plus solar on motherships; tether generators on drones</td></tr>
+    <tr><td>Versatile capture</td><td>Real debris has no handles</td><td>A wrap-around grapple band plus lasers for what can't be grabbed (Parts 2 and 4)</td></tr>
+    <tr><td>Kinematic tracking</td><td>Don't waste fuel on the wrong target</td><td>Radar, scanner drones and a single shared triage database</td></tr>
+  </tbody>
+</table></div>
+
+<h2>The number that reframed the problem</h2>
+
+<p>The most useful thing we found that day wasn't a capture technology. It was a set of results from NASA's Orbital Debris Program Office, summarised by J.-C. Liou. Using NASA's long-term environment model, his team simulated 200 years of LEO under different policies. Good compliance with today's disposal rules slows the growth but doesn't stop it. Adding <strong>active removal of about five large objects a year</strong> keeps the population roughly level.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 290" role="img" aria-label="Schematic after NASA modelling: object count over 200 years rises with mitigation only, rises more slowly with two removals a year, and stays roughly flat with five removals a year">
+  <text class="T" x="24" y="30">Five removals a year roughly holds the line</text>
+  <text class="q" x="24" y="50">Schematic of LEO object count over 200 years, after Liou (NASA ODPO). Shape only, not data.</text>
+  <line class="axis" x1="80" y1="250" x2="680" y2="250"/><line class="axis" x1="80" y1="70" x2="80" y2="250"/>
+  <text class="q" x="80" y="270" text-anchor="middle">today</text><text class="q" x="680" y="270" text-anchor="middle">+200 years</text>
+  <text class="q" x="72" y="80" text-anchor="end">more</text><text class="q" x="72" y="246" text-anchor="end">fewer</text>
+  <path class="ln" d="M80 190 C 240 182, 420 150, 680 92"/>
+  <path class="dash" d="M80 190 C 260 186, 440 168, 680 140"/>
+  <path class="lnacc" d="M80 190 C 260 192, 460 190, 680 186"/>
+  <text class="s" x="560" y="94" text-anchor="end">Mitigation only</text>
+  <text class="s" x="600" y="134" text-anchor="end">+ 2 removals a year</text>
+  <text class="a" x="600" y="210" text-anchor="end">+ 5 removals a year</text>
+</svg>
+<figcaption><b>Figure 4.</b> What NASA's modelling shows, drawn as a shape rather than data. The targets that count are the ones with the highest mass × collision probability: spent rocket stages and dead satellites of a tonne or more.</figcaption>
+</figure>
+
+<p>That changes the job. You don't need to clear 230 million specks. You need to remove a handful of the heaviest, most dangerous objects every year, and keep doing it for decades without launching a new spacecraft each time. The bottleneck is endurance: how many targets one system can handle before it needs anything from Earth.</p>
 
 <h2>Our answer: CASCADE</h2>
 
-<p>We called the design <strong>CASCADE</strong>: Constellated, Autonomous, Self-sustaining Chain for Active Debris Elimination. The idea is a fleet instead of one hero spacecraft. Heavy power and processing live on a few motherships, and small, cheap drones do the flying.</p>
+<p>We called the design <strong>CASCADE</strong>: Constellated, Autonomous, Self-sustaining Chain for Active Debris Elimination. It's a fleet instead of one hero spacecraft. Heavy power and processing stay on a few motherships, and small drones do the flying.</p>
 
 <figure>
 <svg class="dia" viewBox="0 0 760 460" role="img" aria-label="CASCADE architecture: three motherships support drones that sort, capture and recycle debris">
@@ -118,43 +242,99 @@
   <text class="q" x="680" y="256" text-anchor="end">debris in,</text>
   <text class="q" x="680" y="274" text-anchor="end">fuel rods out</text>
 </svg>
-<figcaption>Every tracked object is sorted before any propellant is spent on it. Only valuable debris is captured, and it comes back to the fleet as fuel and parts.</figcaption>
+<figcaption><b>Figure 5.</b> The whole system on one page. Every tracked object is sorted before any propellant is spent on it, and valuable debris returns to the fleet as fuel and parts.</figcaption>
 </figure>
 
-<h3>Three kinds of mothership</h3>
-<p>I designed this layer. The motherships stay in orbit and never do the capturing themselves.</p>
-<ul>
-  <li><strong>Power and Supply</strong> holds the fleet's energy and propellant and refuels drones and the other motherships. Its main power is a fission reactor with solar arrays as a supplement. LEO spends a large share of every orbit in Earth's shadow, and lasers and plasma thrusters need power that doesn't drop out in eclipse.</li>
-  <li><strong>Drone Carrier</strong> is the pit lane. It launches, recovers and repairs the drones and coordinates where they go next.</li>
-  <li><strong>Recycling</strong> receives captured debris and turns usable aluminium into thruster fuel rods and structural parts. Part 5 covers how it works and what we got wrong there.</li>
-</ul>
+<h3>Three motherships instead of one</h3>
+<p>I designed this layer. The question I started from: what does a drone need that it can't carry itself? The answer was three different things, each heavy, and each one makes the others harder to engineer if you combine them.</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Mothership</th><th>Job</th><th>What it carries</th><th>Why it's separate</th></tr></thead>
+  <tbody>
+    <tr><td>Power and Supply</td><td>Energy and propellant for the whole fleet</td><td>Fission reactor, large solar arrays, radiators, propellant stock, spare harpoons and tethers</td><td>A reactor needs shielding and big radiators; keeping drones and people-facing work away from it simplifies both</td></tr>
+    <tr><td>Drone Carrier</td><td>The pit lane: launch, recovery, repair, coordination</td><td>Docking bays, battery and capacitor chargers, spare parts</td><td>Dozens of docking events a week; it should be easy to approach and nothing else should get in the way</td></tr>
+    <tr><td>Recycling</td><td>Turn captured debris into fuel, parts and shielding</td><td>Solar furnace, casting, metal 3D printing, sintering, storage</td><td>Cutting and melting scrap throws off fragments and heat; it belongs on its own platform (Part 5)</td></tr>
+  </tbody>
+</table></div>
+
+<p>Why a reactor at all? Because LEO keeps passing through Earth's shadow. At 500 km, the shadow can cover up to about <strong>38%</strong> of every 95-minute orbit (my geometry, for an orbit in line with the Sun). Lasers and plasma thrusters need power that doesn't drop to zero for 35 minutes at a time.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Eclipse geometry: at 500 km altitude Earth's shadow can cover up to about 38 percent of each orbit">
+  <text class="T" x="24" y="30">Up to 38% of each orbit at 500 km is in shadow</text>
+  <defs><marker id="e-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="fillsoft" x="360" y="102" width="336" height="156"/>
+  <text class="q" x="690" y="94" text-anchor="end">Earth's shadow</text>
+  <circle cx="360" cy="180" r="98" class="ln"/>
+  <circle cx="360" cy="180" r="78" class="surf"/>
+  <text class="t" x="360" y="184" text-anchor="middle">Earth</text>
+  <path class="lnacc" d="M419 102 A98 98 0 0 1 419 258"/>
+  <text class="a" x="472" y="172">in shadow:</text><text class="a" x="472" y="188">up to ~36 min of 95</text>
+  <path class="ln" d="M40 150H170" marker-end="url(#e-ah)"/><path class="ln" d="M40 180H170" marker-end="url(#e-ah)"/><path class="ln" d="M40 210H170" marker-end="url(#e-ah)"/>
+  <text class="q" x="40" y="136">sunlight</text>
+  <text class="s" x="250" y="84" text-anchor="middle">orbit at 500 km</text>
+</svg>
+<figcaption><b>Figure 6.</b> Not to scale. Shadow fraction = 2·arcsin(R / (R + h)) / 360°, about 0.38 at 500 km when the orbit is lined up with the Sun. Solar arrays alone mean batteries big enough to carry every eclipse.</figcaption>
+</figure>
+
+<p>That's also the trade-off I'm least sure of. A reactor solves eclipses, but launch approval for one is slow and politically hard. We dealt with that by building the fleet in generations, below.</p>
 
 <h3>Triage before action</h3>
-<p>Previous missions treated every target as worth catching. We sort first. Ground radar history, the motherships' own radar sweeps and close passes by scanner drones all feed one tracking database, and each object goes into one of three streams:</p>
+<p>Previous missions treated their one target as worth anything. CASCADE sorts first. Ground radar history, the motherships' own radar sweeps and close passes by scanner drones feed one tracking database. Scientists, not software, sign off each capture or destroy decision.</p>
+
 <figure>
 <img src="../images/detection-flow.jpg" alt="Flowchart: ground station, scanner drone and mothership radar feed a unified debris catalogue; scientists assess value and risk and route each object to capture, further scanning or destruction." width="828" height="638" loading="lazy">
-<figcaption>Our detection flow from the final. AI does the routing, but a human signs off every capture or destroy decision.</figcaption>
+<figcaption><b>Figure 7.</b> Our detection flow from the final round. Software proposes the routing, and a human approves every capture or destroy call.</figcaption>
 </figure>
+
+<div class="wide"><table>
+  <thead><tr><th>Stream</th><th>Typical object</th><th>Tool sent</th><th>Cost to the fleet</th></tr></thead>
+  <tbody>
+    <tr><td>Valuable</td><td>Intact rocket stage or dead satellite, metal-rich, maybe with propellant left</td><td>Chaser drone: capture, despin, strip, deliver</td><td>Highest per target, but partly paid back in fuel and metal</td></tr>
+    <tr><td>Worthless, small</td><td>Fragments too small to be worth a drone</td><td>Laser from a mothership (Part 4)</td><td>Electricity only; many targets per laser</td></tr>
+    <tr><td>Worthless, large</td><td>Composite or degraded junk</td><td>Chaser pushes it onto a controlled reentry path</td><td>Propellant for one deorbit push</td></tr>
+    <tr><td>Unknown</td><td>Pieces of a break-up whose material and spin aren't known</td><td>Scanner drone: LIDAR, infrared, spectrometer</td><td>A cheap fly-by before committing a chaser</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Not all at once: three generations</h2>
+
+<p>A nuclear-powered constellation isn't something you launch in one go, and nobody should trust a design whose biggest pieces exist today only as prototypes. So in the final round we presented CASCADE as three generations. Each one has to work before the next is built.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 260" role="img" aria-label="Rollout timeline: Generation 1 2030 to 2035 solar only; Generation 2 2035 to 2040 adds nuclear and lasers; Generation 3 2040 onward full constellation">
+  <text class="T" x="24" y="30">Each generation pays for and proves the next</text>
+  <line class="axis" x1="24" y1="70" x2="696" y2="70"/>
+  <text class="q" x="24" y="60">2030</text><text class="q" x="248" y="60" text-anchor="middle">2035</text><text class="q" x="472" y="60" text-anchor="middle">2040</text><text class="q" x="696" y="60" text-anchor="end">2050+</text>
+  <rect class="hot" x="24" y="86" width="216" height="150" rx="8"/>
+  <text class="t" x="38" y="112">Gen 1: seed</text>
+  <text class="s" x="38" y="132">Solar only</text><text class="s" x="38" y="150">1 Drone Carrier + 1 Recycling</text><text class="s" x="38" y="168">10 chaser drones</text><text class="s" x="38" y="186">Prove capture + recycling</text><text class="q" x="38" y="214">Paid by government</text><text class="q" x="38" y="230">risk-reduction contracts</text>
+  <rect class="box" x="252" y="86" width="216" height="150" rx="8"/>
+  <text class="t" x="266" y="112">Gen 2: growth</text>
+  <text class="s" x="266" y="132">Nuclear modules dock on</text><text class="s" x="266" y="150">Scanner drones, full triage</text><text class="s" x="266" y="168">Lasers for small debris</text><text class="s" x="266" y="186">Printed replacement parts</text><text class="q" x="266" y="214">Adds parts and fuel</text><text class="q" x="266" y="230">sales, if a market exists</text>
+  <rect class="box" x="480" y="86" width="216" height="150" rx="8"/>
+  <text class="t" x="494" y="112">Gen 3: full cascade</text>
+  <text class="s" x="494" y="132">Full constellation</text><text class="s" x="494" y="150">Drones built partly from</text><text class="s" x="494" y="168">recycled debris</text><text class="s" x="494" y="186">Fewer Earth launches</text><text class="q" x="494" y="214">The most speculative</text><text class="q" x="494" y="230">stage of the plan</text>
+</svg>
+<figcaption><b>Figure 8.</b> The rollout we presented. Generation 1 aims at the rate NASA's modelling calls for, about five large objects a year. It doesn't promise more than that.</figcaption>
+</figure>
+
+<p>Going solar-only first was the most important call in the plan, even though it makes Generation 1 weaker on paper. It means the first fleet can launch under today's rules, and the reactor question waits until there's a working system to attach it to.</p>
+
+<h2>What I'd tell myself at 11 a.m.</h2>
+
 <ul>
-  <li><strong>Valuable</strong>: large, metal-rich objects or objects with propellant left in their tanks. A chaser drone captures these (Parts 2 and 3).</li>
-  <li><strong>Worthless</strong>: small fragments go to the laser (Part 4); large junk is pushed onto a controlled reentry path.</li>
-  <li><strong>Unknown</strong>: a scanner drone gets close enough to measure material, mass and spin before anyone commits fuel.</li>
+  <li><strong>Find the target rate before designing hardware.</strong> "Five large objects a year" decided more of our design than any single technology did.</li>
+  <li><strong>Count the Δv.</strong> Plane changes, not distance, are what limit a chaser.</li>
+  <li><strong>Separate the heavy things.</strong> Power, docking and processing each grow better on their own platform.</li>
+  <li><strong>Plan the order you build in.</strong> A design that can only work once it's complete won't get built.</li>
 </ul>
 
-<h2>Why not launch the whole fleet at once</h2>
-<p>A nuclear-powered constellation is not something you launch in one go, and getting a reactor approved for launch is hard. So the final version rolled out in generations:</p>
-<ul>
-  <li><strong>Generation 1 (2030–35):</strong> solar only. One Drone Carrier, one Recycling mothership and ten chaser drones, aimed at the heaviest, highest-risk objects at the rate NASA's modelling calls for.</li>
-  <li><strong>Generation 2 (2035–40):</strong> nuclear modules dock on, scanner drones handle full triage, and lasers start clearing small debris.</li>
-  <li><strong>Generation 3 (2040 on):</strong> a full constellation that builds new drone parts from recycled debris instead of launching them.</li>
-</ul>
-<p>Each generation has to prove itself before the next one is built. That fits a design whose biggest pieces exist today only as prototypes.</p>
-
-<p>Next, the hardest engineering question in the design: how do you grab a dead, tumbling, brittle rocket stage without breaking it into more debris?</p>
+<p>Next: the hardest single problem in the design. How do you grab a dead, tumbling, possibly brittle rocket stage without breaking it into more debris?</p>
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA Space Debris Office, Space environment statistics</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025">ESA, Space Environment Report 2025</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025">ESA, Space Environment Report 2025</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/About_space_debris">ESA, About space debris</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li><li><a href="https://ntrs.nasa.gov/api/citations/20110011986/downloads/20110011986.pdf">J.-C. Liou, An active debris removal parametric study for LEO environment remediation, NASA ODPO</a></li><li><a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/88B966915E7A3BD6F0B047A38FF713D2/S0001924019001362a.pdf/removedebris-an-in-orbit-demonstration-of-technologies-for-the-removal-of-space-debris.pdf">G. S. Aglietti et al., RemoveDEBRIS: An in-orbit demonstration of technologies for the removal of space debris, The Aeronautical Journal (2020)</a></li><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://www.astroscale.com/news/astroscales-elsa-d-successfully-demonstrates-repeated-magnetic-capture">Astroscale, ELSA-d successfully demonstrates repeated magnetic capture (August 2021)</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a class="next" href="../grabbing-something-spinning/"><span>Next</span><b>Grabbing something that&#x27;s spinning</b></a></nav>
 </article>
 </main>
