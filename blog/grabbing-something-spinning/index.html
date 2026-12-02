@@ -19,6 +19,15 @@
 <link rel="stylesheet" href="../../blog/blog.css">
 </head>
 <body>
+<svg class="pl-defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="pl-bar" x1="0" x2="1" y1="0" y2="0"><stop class="s-acc-deep" offset="0"/><stop class="s-acc" offset="1"/></linearGradient>
+<linearGradient id="pl-bar2" x1="0" x2="1" y1="0" y2="0"><stop class="s-mut-deep" offset="0"/><stop class="s-mut" offset="1"/></linearGradient>
+<linearGradient id="pl-box" x1="0" x2="0" y1="0" y2="1"><stop class="s-box-top" offset="0"/><stop class="s-box-bot" offset="1"/></linearGradient>
+<linearGradient id="pl-hot" x1="0" x2="0" y1="0" y2="1"><stop class="s-hot-top" offset="0"/><stop class="s-hot-bot" offset="1"/></linearGradient>
+<radialGradient id="pl-body" cx="35%" cy="30%" r="75%"><stop class="s-body-in" offset="0"/><stop class="s-body-out" offset="1"/></radialGradient>
+<linearGradient id="pl-shadow" x1="0" x2="1" y1="0" y2="0"><stop class="s-sh-a" offset="0"/><stop class="s-sh-b" offset="1"/></linearGradient>
+<filter id="pl-glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
 <header class="bar" id="bar">
   <div class="col">
     <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
@@ -194,11 +203,33 @@
 
 <h2>Two ways in</h2>
 
-<p>The band is one tool, but a chaser approaches a quiet target and a spinning one differently.</p>
+<p>The band is one tool, but a chaser approaches a quiet target and a spinning one differently. In the competition this flow was a screenshot with a labelling error; here it's redrawn with the fix.</p>
 
 <figure>
-<img style="max-width:460px;margin:0 auto" src="../images/egb-mission-flow.jpg" alt="Flowchart: a drone approaches debris and checks if it is rotating. If yes, it matches RPM, attaches the EGB tape and unspools a 1 to 3 km tether to reduce spin. If no, it fires the tether directly and reels itself in. Both paths then harvest electricity, extract resources, and send debris to recycling or reentry." width="700" height="1111" loading="lazy">
-<figcaption><b>Figure 6.</b> Our submitted capture flow. One correction: where it says "eddy-current adhesion", read "wrap plus electroadhesion".</figcaption>
+<svg class="dia" viewBox="0 0 720 560" role="img" aria-label="Capture flow: measure spin; if rotating, match spin, wrap the grapple band and unspool a weighted tether; if stable, fire a tethered pad and reel in; then the tether generates power while dragging the stack down, the drone strips useful material, and the debris goes to recycling or reentry while the drone moves on">
+  <defs><marker id="f-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="f-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="34">Two ways in, one way out</text>
+  <rect class="box" x="236" y="54" width="248" height="56" rx="8"/><text class="t" x="250" y="78">Measure the target</text><text class="s" x="250" y="98">Spin rate, axis, material, mass</text>
+  <polygon class="hot" points="360,130 448,164 360,198 272,164"/><text class="t" x="360" y="160" text-anchor="middle">Spinning above</text><text class="t" x="360" y="176" text-anchor="middle">threshold?</text>
+  <text class="a" x="200" y="156" text-anchor="end">yes</text><text class="q" x="520" y="156">no</text>
+  <rect class="box" x="24" y="218" width="208" height="56" rx="8"/><text class="t" x="38" y="242">Match its spin</text><text class="s" x="38" y="262">Target looks still from the drone</text>
+  <rect class="box" x="24" y="292" width="208" height="56" rx="8"/><text class="t" x="38" y="316">Wrap the grapple band</text><text class="s" x="38" y="336">Coils brake, wrap holds</text>
+  <rect class="box" x="24" y="366" width="208" height="56" rx="8"/><text class="t" x="38" y="390">Unspool weighted tether</text><text class="s" x="38" y="410">1–3 km arm slows the spin</text>
+  <rect class="box" x="488" y="218" width="208" height="56" rx="8"/><text class="t" x="502" y="242">Fire a tethered pad</text><text class="s" x="502" y="262">Blunt, non-penetrating</text>
+  <rect class="box" x="488" y="292" width="208" height="56" rx="8"/><text class="t" x="502" y="316">Reel the drone in</text><text class="s" x="502" y="336">A motor, not thrusters</text>
+  <rect class="hot" x="236" y="366" width="248" height="56" rx="8"/><text class="t" x="250" y="390">Tether generates power</text><text class="s" x="250" y="410">and drags the stack down (Part 3)</text>
+  <rect class="box" x="236" y="440" width="248" height="56" rx="8"/><text class="t" x="250" y="464">Strip what's useful</text><text class="s" x="250" y="484">Aluminium for fuel rods; else own fuel</text>
+  <rect class="box" x="24" y="482" width="190" height="56" rx="8"/><text class="t" x="38" y="506">Valuable</text><text class="s" x="38" y="526">To the Recycling ship</text>
+  <rect class="box" x="506" y="482" width="190" height="56" rx="8"/><text class="t" x="520" y="506">Junk</text><text class="s" x="520" y="526">Controlled reentry</text>
+  <path class="ln" d="M360 110V130" marker-end="url(#f-ah)"/>
+  <path class="lnacc" d="M272 164H128V218" marker-end="url(#f-ac)"/><path class="ln" d="M448 164H592V218" marker-end="url(#f-ah)"/>
+  <path class="lnacc" d="M128 274V292" marker-end="url(#f-ac)"/><path class="lnacc" d="M128 348V366" marker-end="url(#f-ac)"/><path class="ln" d="M592 274V292" marker-end="url(#f-ah)"/>
+  <path class="lnacc" d="M232 394H236" marker-end="url(#f-ac)"/><path class="ln" d="M592 348V394H484" marker-end="url(#f-ah)"/>
+  <path class="ln" d="M360 422V440" marker-end="url(#f-ah)"/>
+  <path class="ln" d="M236 468H119V482" marker-end="url(#f-ah)"/><path class="ln" d="M484 468H601V482" marker-end="url(#f-ah)"/>
+  <text class="q" x="360" y="520" text-anchor="middle">then the drone moves on</text><text class="q" x="360" y="536" text-anchor="middle">to its next target</text>
+</svg>
+<figcaption><b>Figure 6.</b> Our capture flow, redrawn and corrected: the coils brake, and the wrap holds.</figcaption>
 </figure>
 
 <h3>Stable debris: let the tether do the travelling</h3>
@@ -221,9 +252,9 @@
   <text class="q" x="24" y="50">Spin rate of a 28,000 kg·m² stage, starting at 10°/s, with a 20 kg end-weight (my calculation)</text>
   <line class="grid" x1="260" y1="66" x2="260" y2="226"/><line class="grid" x1="420" y1="66" x2="420" y2="226"/><line class="grid" x1="580" y1="66" x2="580" y2="226"/>
   <text class="q" x="260" y="244" text-anchor="middle">0°/s</text><text class="q" x="420" y="244" text-anchor="middle">5°/s</text><text class="q" x="580" y="244" text-anchor="middle">10°/s</text>
-  <text class="t" x="24" y="96">No tether</text><rect class="bar2" x="260" y="82" width="320" height="24" rx="4"/><text class="s" x="588" y="99">10°/s</text>
-  <text class="t" x="24" y="146">Weight at 100 m</text><text class="q" x="24" y="162">inertia × 8</text><rect class="bar" x="260" y="132" width="39" height="24" rx="4"/><text class="s" x="307" y="149">1.2°/s</text>
-  <text class="t" x="24" y="196">Weight at 1 km</text><text class="q" x="24" y="212">inertia × 715</text><rect class="bar" x="260" y="182" width="2" height="24" rx="1"/><text class="s" x="270" y="199">0.014°/s, about one turn per 7 hours</text>
+  <text class="t" x="24" y="96">No tether</text><rect class="bar2" x="260" y="82" width="320" height="24" rx="4"/><text class="v" x="588" y="99">10°/s</text>
+  <text class="t" x="24" y="146">Weight at 100 m</text><text class="q" x="24" y="162">inertia × 8</text><rect class="bar" x="260" y="132" width="39" height="24" rx="4"/><text class="v" x="307" y="149">1.2°/s</text>
+  <text class="t" x="24" y="196">Weight at 1 km</text><text class="q" x="24" y="212">inertia × 715</text><rect class="bar" x="260" y="182" width="2" height="24" rx="1"/><text class="v" x="270" y="199">0.014°/s, about one turn per 7 hours</text>
 </svg>
 <figcaption><b>Figure 7.</b> Illustrative numbers from ω·I/(I + m·r²). They ignore the tether's own mass and the forces while it pays out, so treat them as the shape of the effect, not a design.</figcaption>
 </figure>

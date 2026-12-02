@@ -19,6 +19,15 @@
 <link rel="stylesheet" href="../../blog/blog.css">
 </head>
 <body>
+<svg class="pl-defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="pl-bar" x1="0" x2="1" y1="0" y2="0"><stop class="s-acc-deep" offset="0"/><stop class="s-acc" offset="1"/></linearGradient>
+<linearGradient id="pl-bar2" x1="0" x2="1" y1="0" y2="0"><stop class="s-mut-deep" offset="0"/><stop class="s-mut" offset="1"/></linearGradient>
+<linearGradient id="pl-box" x1="0" x2="0" y1="0" y2="1"><stop class="s-box-top" offset="0"/><stop class="s-box-bot" offset="1"/></linearGradient>
+<linearGradient id="pl-hot" x1="0" x2="0" y1="0" y2="1"><stop class="s-hot-top" offset="0"/><stop class="s-hot-bot" offset="1"/></linearGradient>
+<radialGradient id="pl-body" cx="35%" cy="30%" r="75%"><stop class="s-body-in" offset="0"/><stop class="s-body-out" offset="1"/></radialGradient>
+<linearGradient id="pl-shadow" x1="0" x2="1" y1="0" y2="0"><stop class="s-sh-a" offset="0"/><stop class="s-sh-b" offset="1"/></linearGradient>
+<filter id="pl-glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
 <header class="bar" id="bar">
   <div class="col">
     <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
@@ -72,13 +81,13 @@
   <line class="grid" x1="200" y1="70" x2="200" y2="250"/><line class="grid" x1="296" y1="70" x2="296" y2="250"/><line class="grid" x1="392" y1="70" x2="392" y2="250"/><line class="grid" x1="488" y1="70" x2="488" y2="250"/><line class="grid" x1="584" y1="70" x2="584" y2="250"/><line class="grid" x1="680" y1="70" x2="680" y2="250"/>
   <text class="q" x="200" y="270" text-anchor="middle">10k</text><text class="q" x="296" y="270" text-anchor="middle">100k</text><text class="q" x="392" y="270" text-anchor="middle">1M</text><text class="q" x="488" y="270" text-anchor="middle">10M</text><text class="q" x="584" y="270" text-anchor="middle">100M</text><text class="q" x="680" y="270" text-anchor="middle">1B</text>
   <text class="t" x="24" y="98">Tracked</text><text class="q" x="24" y="114">catalogued today</text>
-  <rect class="bar2" x="200" y="86" width="65" height="26" rx="4"/><text class="s" x="273" y="104">47,450</text>
+  <rect class="bar2" x="200" y="86" width="65" height="26" rx="4"/><text class="v" x="273" y="104">47,450</text>
   <text class="t" x="24" y="146">Larger than 10 cm</text><text class="q" x="24" y="162">can destroy a satellite</text>
-  <rect class="bar" x="200" y="134" width="80" height="26" rx="4"/><text class="s" x="288" y="152">68,450</text>
+  <rect class="bar" x="200" y="134" width="80" height="26" rx="4"/><text class="v" x="288" y="152">68,450</text>
   <text class="t" x="24" y="194">1 cm to 10 cm</text><text class="q" x="24" y="210">too small to track</text>
-  <rect class="bar" x="200" y="182" width="209" height="26" rx="4"/><text class="s" x="417" y="200">1.5 million</text>
+  <rect class="bar" x="200" y="182" width="209" height="26" rx="4"/><text class="v" x="417" y="200">1.5 million</text>
   <text class="t" x="24" y="240">1 mm to 1 cm</text><text class="q" x="24" y="256">erodes and pits</text>
-  <rect class="bar" x="200" y="228" width="419" height="22" rx="4"/><text class="s" x="627" y="244">230 million</text>
+  <rect class="bar" x="200" y="228" width="419" height="22" rx="4"/><text class="v" x="627" y="244">230 million</text>
 </svg>
 <figcaption><b>Figure 1.</b> Most of the danger can't be seen. The scale is logarithmic: each gridline is ten times the one before it. Source: ESA Space Debris Office, November 2026.</figcaption>
 </figure>
@@ -142,11 +151,11 @@
   <line class="grid" x1="240" y1="66" x2="240" y2="214"/><line class="grid" x1="360" y1="66" x2="360" y2="214"/><line class="grid" x1="480" y1="66" x2="480" y2="214"/><line class="grid" x1="600" y1="66" x2="600" y2="214"/>
   <text class="q" x="240" y="232" text-anchor="middle">0</text><text class="q" x="360" y="232" text-anchor="middle">200</text><text class="q" x="480" y="232" text-anchor="middle">400</text><text class="q" x="600" y="232" text-anchor="middle">600</text>
   <text class="t" x="24" y="92">Raise orbit 100 km</text><text class="q" x="24" y="108">two-burn Hohmann transfer</text>
-  <rect class="bar2" x="240" y="80" width="33" height="24" rx="4"/><text class="s" x="281" y="97">55</text>
+  <rect class="bar2" x="240" y="80" width="33" height="24" rx="4"/><text class="v" x="281" y="97">55</text>
   <text class="t" x="24" y="142">Tilt orbit 1°</text><text class="q" x="24" y="158">plane change</text>
-  <rect class="bar" x="240" y="130" width="80" height="24" rx="4"/><text class="s" x="328" y="147">133</text>
+  <rect class="bar" x="240" y="130" width="80" height="24" rx="4"/><text class="v" x="328" y="147">133</text>
   <text class="t" x="24" y="192">Tilt orbit 5°</text><text class="q" x="24" y="208">plane change</text>
-  <rect class="bar" x="240" y="180" width="398" height="24" rx="4"/><text class="s" x="646" y="197">664</text>
+  <rect class="bar" x="240" y="180" width="398" height="24" rx="4"/><text class="v" x="646" y="197">664</text>
 </svg>
 <figcaption><b>Figure 3.</b> Moving up or down is cheap. Tilting the orbit to reach a target in another plane is not, because you have to redirect almost the whole 7.6 km/s. Calculated from Δv = 2v·sin(Δi/2) and the Hohmann transfer equations.</figcaption>
 </figure>
@@ -283,8 +292,22 @@
 <p>Previous missions treated their one target as worth anything. CASCADE sorts first. Ground radar history, the motherships' own radar sweeps and close passes by scanner drones feed one tracking database. Scientists, not software, sign off each capture or destroy decision.</p>
 
 <figure>
-<img src="../images/detection-flow.jpg" alt="Flowchart: ground station, scanner drone and mothership radar feed a unified debris catalogue; scientists assess value and risk and route each object to capture, further scanning or destruction." width="828" height="638" loading="lazy">
-<figcaption><b>Figure 7.</b> Our detection flow from the final round. Software proposes the routing, and a human approves every capture or destroy call.</figcaption>
+<svg class="dia" viewBox="0 0 720 440" role="img" aria-label="Detection flow: ground stations, scanner drones and mothership radar feed one debris catalogue; scientists assess value and risk; each object is routed to capture, further scanning, or de-orbit">
+  <defs><marker id="d-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="d-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="34">Three sensors feed one catalogue; people make the call</text>
+  <rect class="box" x="24" y="58" width="208" height="76" rx="8"/><text class="t" x="38" y="84">Ground stations</text><text class="s" x="38" y="104">Decades of tracking history</text><text class="s" x="38" y="120">plus live radar passes</text>
+  <rect class="box" x="256" y="58" width="208" height="76" rx="8"/><text class="t" x="270" y="84">Scanner drones</text><text class="s" x="270" y="104">Close fly-bys: LIDAR, infrared,</text><text class="s" x="270" y="120">spectrometer, spin rate</text>
+  <rect class="box" x="488" y="58" width="208" height="76" rx="8"/><text class="t" x="502" y="84">Mothership radar</text><text class="s" x="502" y="104">Active sweeps catch new</text><text class="s" x="502" y="120">debris and orbit changes</text>
+  <rect class="hot" x="236" y="172" width="248" height="58" rx="8"/><text class="t" x="250" y="196">One shared catalogue</text><text class="s" x="250" y="216">Orbit, size, material, spin per object</text>
+  <rect class="box" x="236" y="262" width="248" height="58" rx="8"/><text class="t" x="250" y="286">Scientists approve</text><text class="s" x="250" y="306">Software proposes; humans decide</text>
+  <rect class="hot" x="24" y="356" width="208" height="64" rx="8"/><text class="t" x="38" y="382">Valuable</text><text class="s" x="38" y="402">Send a chaser to capture</text>
+  <rect class="box" x="256" y="356" width="208" height="64" rx="8"/><text class="t" x="270" y="382">Unknown</text><text class="s" x="270" y="402">Back to a scanner drone</text>
+  <rect class="box" x="488" y="356" width="208" height="64" rx="8"/><text class="t" x="502" y="382">Worthless</text><text class="s" x="502" y="402">Laser, or controlled reentry</text>
+  <path class="ln" d="M128 134V152H312V172" marker-end="url(#d-ah)"/><path class="ln" d="M360 134V172" marker-end="url(#d-ah)"/><path class="ln" d="M592 134V152H408V172" marker-end="url(#d-ah)"/>
+  <path class="ln" d="M360 230V262" marker-end="url(#d-ah)"/>
+  <path class="lnacc" d="M360 320V338H128V356" marker-end="url(#d-ac)"/><path class="ln" d="M360 320V356" marker-end="url(#d-ah)"/><path class="ln" d="M360 338H592V356" marker-end="url(#d-ah)"/>
+</svg>
+<figcaption><b>Figure 7.</b> How objects are found and sorted, redrawn from our final-round slide. Only valuable objects cost a chaser any propellant.</figcaption>
 </figure>
 
 <div class="wide"><table>
