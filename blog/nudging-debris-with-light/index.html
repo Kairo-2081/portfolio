@@ -45,7 +45,7 @@
   <p class="kicker">CASCADE · Part 4 of 5</p>
   <h1>Nudging debris with light: laser ablation and de-tumbling</h1>
   <p class="dek">My part of the design: why ablation beats light pressure, what it takes to stop a 1,200 kg rocket stage spinning, and the risk of drilling through it.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>6 min read</span></p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>15 min read</span></p>
   <div class="prose">
 <p class="lede">This was my part of the capture problem. The grapple band in Part 2 works on slow tumblers made of metal. A lot of debris is neither: it spins too fast to match, or it's made of carbon fibre that eddy currents can't brake. For those objects, the only safe tool is one that works from a distance. The best candidate I found is a laser.</p>
 
@@ -68,7 +68,7 @@
   <path class="ln" d="M478 135H600" marker-end="url(#a-ah)"/><text class="t" x="490" y="124">recoil</text>
   <text class="s" x="490" y="160">push is along the surface</text><text class="s" x="490" y="176">normal, not along the beam</text>
 </svg>
-<figcaption><b>Figure 1.</b> Ablation recoil. The push points along the surface normal, away from the irradiated face, which is what lets a laser apply torque to a spinning body (Figure 3).</figcaption>
+<figcaption><b>Figure 1.</b> Ablation recoil. The push points along the surface normal, away from the irradiated face, which is what lets a laser apply torque to a spinning body (Figure 4).</figcaption>
 </figure>
 
 <p>How much push you get per joule of laser energy is called the <strong>impulse coupling coefficient</strong>, usually written <em>c<sub>m</sub></em> and quoted in micronewton-seconds per joule. For light pressure alone it's 1/c, about 0.0033 µN·s/J. Measured values for ablation are thousands of times higher:</p>
@@ -87,6 +87,57 @@
 </figure>
 
 <p>The measurements also show a problem that comes back later: they <strong>disagree with each other</strong>. The same 1064 nm laser on similar metals gives different coefficients in different labs. The thesis this post leans on points out that there's still no standard method for measuring it.</p>
+
+<h2>A thirty-year-old idea</h2>
+
+<p>Using lasers on debris isn't new, and knowing its history helped me decide where the laser should go. The first serious study was NASA's <strong>Project ORION</strong>, run from Marshall Space Flight Center in the mid-1990s and published in 1996–97. Physicist Claude Phipps and colleagues proposed a <strong>ground-based</strong> pulsed laser of about 20–30 kW average power. It would sit on a high mountain near the equator and use adaptive optics to correct for the atmosphere. Each pass would ablate a little of a passing fragment's surface and lower its orbit. Their estimate was that such a laser could clear the dangerous 1–20 cm fragments in about two years of continuous operation.</p>
+
+<p>Since then, thinking has split into two families:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 320" role="img" aria-label="Two laser architectures: a ground-based laser fires through the atmosphere at fragments hundreds of kilometres away during brief passes; a rendezvous laser flies tens of metres from one target and works on it for weeks">
+  <defs><marker id="lz-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="34">Far and brief, or close and patient</text>
+  <rect class="box" x="24" y="56" width="328" height="246" rx="10"/>
+  <text class="t" x="40" y="82">Ground-based (ORION-style)</text>
+  <path class="surf" d="M40 270 Q188 236 336 270 L336 286 L40 286 Z"/>
+  <rect class="fillsoft" x="40" y="196" width="296" height="48"/><text class="q" x="48" y="214">atmosphere: turbulence,</text><text class="q" x="48" y="230">needs adaptive optics</text>
+  <rect class="hot" x="170" y="250" width="30" height="18" rx="3"/>
+  <path class="lnacc" d="M185 250 L282 108" marker-end="url(#lz-ac)"/><circle class="fillacc" cx="288" cy="100" r="4"/>
+  <text class="s" x="252" y="172">hundreds of km</text>
+  <text class="s" x="40" y="112">Tens of kW; many small</text><text class="s" x="40" y="128">fragments; minutes per pass</text>
+  <rect class="box" x="368" y="56" width="328" height="246" rx="10"/>
+  <text class="t" x="384" y="82">Rendezvous (in orbit)</text>
+  <rect class="surf" x="560" y="170" width="110" height="48" rx="14"/><text class="q" x="615" y="198" text-anchor="middle">target</text>
+  <rect class="hot" x="400" y="180" width="34" height="28" rx="4"/><text class="q" x="417" y="226" text-anchor="middle">servicer</text>
+  <path class="lnacc" d="M434 194 L552 194" marker-end="url(#lz-ac)"/><text class="s" x="493" y="184" text-anchor="middle">~80 m</text>
+  <text class="s" x="384" y="112">Tens of watts average; one</text><text class="s" x="384" y="128">target; weeks to months;</text><text class="s" x="384" y="144">no atmosphere in the way</text>
+  <text class="a" x="384" y="270">CASCADE's choice</text>
+</svg>
+<figcaption><b>Figure 3.</b> The two families of laser debris removal. Our motherships and laser drones are the rendezvous type.</figcaption>
+</figure>
+
+<div class="wide"><table>
+  <thead><tr><th></th><th>Ground-based laser</th><th>Rendezvous laser</th></tr></thead>
+  <tbody>
+    <tr><td>Distance to target</td><td>Hundreds of kilometres</td><td>Tens of metres (80 m focus in Baral's study)</td></tr>
+    <tr><td>Power</td><td>Tens of kilowatts (ORION: 20–30 kW)</td><td>Tens to hundreds of watts</td></tr>
+    <tr><td>Time on target</td><td>Minutes per pass</td><td>Continuous, for weeks or months</td></tr>
+    <tr><td>Best at</td><td>Many small fragments</td><td>One large object, including de-tumbling</td></tr>
+    <tr><td>Hard parts</td><td>Atmospheric distortion; a powerful ground laser that can hit satellites raises obvious security concerns</td><td>Getting there; keeping station; heat and pointing on a small spacecraft</td></tr>
+  </tbody>
+</table></div>
+
+<p>A rendezvous laser fits CASCADE better for a simple reason: we already have spacecraft that fly up close to debris. Wada and colleagues, working on a small-satellite version, estimate that lowering a debris satellite of about 100 kg needs on the order of 100 W of average laser power when the laser can stay close for a long time. That's a scale a small spacecraft can supply.</p>
+
+<h2>Why short pulses, and why 1064 nm?</h2>
+
+<p>Two design choices in the study are worth understanding, because they come up in every laser-removal paper.</p>
+
+<ul>
+  <li><strong>Nanosecond pulses.</strong> A continuous beam mostly heats a surface, and heat soaks into the metal and radiates away. A pulse of a few nanoseconds delivers its energy faster than heat can spread, so a thin surface layer jumps straight to vapour and plasma. That's what produces the recoil.</li>
+  <li><strong>1064 nm.</strong> This is the wavelength of the neodymium-doped YAG laser, one of the most mature high-power pulsed lasers. It's what most coupling experiments use, including the DLR and Wada measurements, so models of it are the best calibrated. Ground-based concepts like ORION also looked at shorter wavelengths, around 530 nm, which travel through the atmosphere differently. In orbit, with no air in the way, the mature laser wins.</li>
+</ul>
 
 <h2>Two jobs for one laser</h2>
 
@@ -116,8 +167,26 @@
   <text class="t" x="500" y="80">Torque = recoil × lever arm</text><text class="s" x="500" y="100">Against the spin: it slows</text>
   <text class="t" x="500" y="148">Windows open and close</text><text class="s" x="500" y="168">As the body turns, good faces</text><text class="s" x="500" y="186">rotate away. Moving the spot</text><text class="s" x="500" y="204">recovers some of that time:</text><text class="s" x="500" y="222">about 25% more slowing per</text><text class="s" x="500" y="240">turn in the simulation</text>
 </svg>
-<figcaption><b>Figure 3.</b> Simplified, top-down. The same push that slows the spin also nudges the whole object sideways (see "side effects" below).</figcaption>
+<figcaption><b>Figure 4.</b> Simplified, top-down. The same push that slows the spin also nudges the whole object sideways (see "side effects" below).</figcaption>
 </figure>
+
+<h2>What happens in one pulse</h2>
+
+<p>It helps to see the numbers at the scale of a single shot. Using the thesis's laser settings and the coupling values measured in the lab (my arithmetic):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Step</th><th>Value</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td>Pulse energy</td><td>0.5 J in 10 ns</td><td>A peak power of 50 MW for an instant, from a modest average</td></tr>
+    <tr><td>Spot at focus</td><td>~1.6 mm radius, about 0.08 cm²</td><td>Concentrates the energy</td></tr>
+    <tr><td>Fluence on target</td><td>~6 J/cm²</td><td>Above the ~3 J/cm² where Wada's group saw impulse start on aluminium alloy, inside the 5–50 J/cm² band where coupling levelled off at about 20 µN·s/J</td></tr>
+    <tr><td>Push per pulse</td><td>~10 µN·s</td><td>20 µN·s/J × 0.5 J</td></tr>
+    <tr><td>Pulses per day</td><td>~2 million</td><td>50 per second, firing about 45% of the time</td></tr>
+    <tr><td>Push per day</td><td>~20 N·s</td><td>Tiny per shot, large in total</td></tr>
+  </tbody>
+</table></div>
+
+<p>As a sanity check, compare that with what the despin has to remove. The stage starts with about 4,900 kg·m²/s of angular momentum, and the thesis aims the spot about 3.5 m from the centre of mass. Removing all of it at that lever arm takes on the order of <strong>1,400 N·s</strong> of perfectly aimed push. At 20 N·s a day, that's about 70 days of ideal firing. The simulation needed 171 days. The gap is exactly what you'd expect: as the body turns, the surface tilts away from the beam, the effective fluence drops, and some of each push goes sideways instead of against the spin. My back-of-envelope and the thesis agree on the order of magnitude, and the thesis explains the difference.</p>
 
 <h2>Does it work on a real rocket stage?</h2>
 
@@ -158,7 +227,7 @@
   <text class="s" x="382" y="272" text-anchor="middle">121 d</text><text class="a" x="507" y="272" text-anchor="middle">171 d default</text><text class="s" x="660" y="272" text-anchor="middle">238 d</text>
   <line class="grid" x1="382" y1="230" x2="382" y2="258"/><line class="grid" x1="507" y1="230" x2="507" y2="258"/><line class="grid" x1="675" y1="230" x2="675" y2="258"/>
 </svg>
-<figcaption><b>Figure 4.</b> The shape of the despin, drawn from the thesis's endpoints, not its plotted data. The shaded band is the spread across different models of how strongly aluminium couples to the laser.</figcaption>
+<figcaption><b>Figure 5.</b> The shape of the despin, drawn from the thesis's endpoints, not its plotted data. The shaded band is the spread across different models of how strongly aluminium couples to the laser.</figcaption>
 </figure>
 
 <h3>How sensitive is that?</h3>
@@ -176,7 +245,7 @@
   <text class="t" x="24" y="196">Default fit × 1.2</text><rect class="bar2" x="240" y="182" width="328" height="22" rx="4"/><text class="v" x="576" y="198">205</text>
   <text class="t" x="24" y="232">Polished aluminium</text><rect class="bar2" x="240" y="218" width="381" height="22" rx="4"/><text class="v" x="629" y="234">238</text>
 </svg>
-<figcaption><b>Figure 5.</b> A factor of two between the best and worst case. The two scaled fits are labelled as in the thesis table, which doesn't spell out which way the scaling acts on despin time, so I haven't read more into them.</figcaption>
+<figcaption><b>Figure 6.</b> A factor of two between the best and worst case. The two scaled fits are labelled as in the thesis table, which doesn't spell out which way the scaling acts on despin time, so I haven't read more into them.</figcaption>
 </figure>
 
 <h3>The danger: drilling through what you're trying to save</h3>
@@ -192,7 +261,7 @@
   <text class="t" x="24" y="124">Thickest wall</text><rect class="bar2" x="240" y="110" width="75" height="24" rx="4"/><text class="v" x="323" y="127">3</text>
   <text class="t" x="24" y="160">Thinnest wall</text><rect class="bar2" x="240" y="146" width="25" height="24" rx="4"/><text class="v" x="273" y="163">&lt; 1</text>
 </svg>
-<figcaption><b>Figure 6.</b> Punching a hole in a tank would make exactly the fragments the mission exists to prevent. The fix is to keep moving the spot away from faces that are already thin.</figcaption>
+<figcaption><b>Figure 7.</b> Punching a hole in a tank would make exactly the fragments the mission exists to prevent. The fix is to keep moving the spot away from faces that are already thin.</figcaption>
 </figure>
 
 <h3>Side effects</h3>
@@ -200,6 +269,31 @@
   <li><strong>Drift.</strong> The same pushes add a net sideways velocity, about <strong>0.83 m/s</strong> over the full despin in the simulation. Pointed the right way, that helps lower the orbit. The laser platform has to keep station either way, or the target drifts out of range.</li>
   <li><strong>Heat.</strong> Of the ~168 MJ delivered, about 29 MJ stays in the target as heat. Whether that's a problem depends on heat flow and radiative cooling, which the thesis leaves for future work.</li>
 </ul>
+
+<h3>Sizing the laser servicer</h3>
+
+<p>Baral's results are about the laser. My job was the spacecraft carrying it, so I worked backwards from his numbers to a rough servicer (my arithmetic, using his figures where they exist):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Quantity</th><th>Value</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>Laser light while firing</td><td>25 W</td><td>0.5 J pulses × 50 per second (thesis)</td></tr>
+    <tr><td>Average laser light over the despin</td><td>~11 W</td><td>168 MJ ÷ 171 days (thesis)</td></tr>
+    <tr><td>Share of time the laser can fire</td><td>~45%</td><td>11 ÷ 25: useful faces are only in view part of each turn</td></tr>
+    <tr><td>Average electrical power for the laser</td><td>~57 W</td><td>At 20% laser efficiency (thesis)</td></tr>
+    <tr><td>Solar panel needed, in sunlight</td><td>~0.14 m²</td><td>57 W ÷ (30% cells × 1,361 W/m²)</td></tr>
+    <tr><td>Panel needed, averaged over eclipses</td><td>~0.22 m²</td><td>Up to 38% of each orbit in shadow at 500 km (Part 1)</td></tr>
+    <tr><td>Station-keeping distance</td><td>~80 m</td><td>The simulated focus length</td></tr>
+  </tbody>
+</table></div>
+
+<p>About a fifth of a square metre of solar panel for the laser, plus batteries to ride through eclipses, plus the rest of the spacecraft. That's small-satellite territory. It's why I'm comfortable putting the laser on a dedicated drone fed by the Power and Supply mothership rather than on the mothership itself. Waste heat is the part I can't size from the thesis. A laser that's 20% efficient turns most of its 57 W into heat that the drone has to radiate away.</p>
+
+<h3>The heat nobody puts on the slide</h3>
+
+<p>A 20%-efficient laser drawing 57 W turns about <strong>46 W into heat</strong> inside the drone. In vacuum the only way to lose heat is to radiate it, at a rate set by the radiator's temperature to the fourth power (the Stefan–Boltzmann law). For a radiator with emissivity 0.85 running at 300 K, that takes about <strong>0.12 m²</strong> of radiating surface (my arithmetic). Run it at 320 K and it drops to about 0.09 m². That's manageable, but it's the same size as the solar panel feeding the laser, and it has to face cold space rather than the Sun or the target.</p>
+
+<p>The target heats up too. Of the 168 MJ delivered over the despin, about 29 MJ stays in the stage, averaging only about 2 W over 171 days. That's negligible for a 1,200 kg body as a whole, but it's concentrated in small spots on thin sheet. Whether those spots stay below the temperatures where aluminium weakens is one of the open questions the thesis flags for future work.</p>
 
 <h2>How I fit it into CASCADE</h2>
 
@@ -216,7 +310,7 @@
   <rect class="box" x="496" y="262" width="200" height="52" rx="8"/><text class="t" x="510" y="286">Hand to a chaser</text><text class="s" x="510" y="304">once spin can be matched</text>
   <path class="ln" d="M360 106V134H124V160" marker-end="url(#r-ah)"/><path class="ln" d="M360 106V160" marker-end="url(#r-ah)"/><path class="ln" d="M360 106V134H596V160" marker-end="url(#r-ah)"/><path class="ln" d="M596 232V262" marker-end="url(#r-ah)"/>
 </svg>
-<figcaption><b>Figure 7.</b> Where the laser enters triage. The scanner drone's spin and material readings choose between a direct capture and a laser despin first.</figcaption>
+<figcaption><b>Figure 8.</b> Where the laser enters triage. The scanner drone's spin and material readings choose between a direct capture and a laser despin first.</figcaption>
 </figure>
 
 <ul>
@@ -224,6 +318,31 @@
   <li><strong>When it's used.</strong> Fragments below capture size get lowered. Fast or non-conductive tumblers get despun first, then handed to a chaser once they're slow enough to match.</li>
   <li><strong>Why months are acceptable.</strong> A one-target mission can't wait half a year for a despin. A fleet that lives in orbit can. One laser works on one stage while chasers handle easier targets elsewhere. The endurance argument from Part 1 is what makes slow tools useful.</li>
 </ul>
+
+<h2>Comparing the contactless options</h2>
+
+<p>Lasers are one of three ways to push or slow debris without touching it. Each one has a niche:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Method</th><th>How it pushes</th><th>Works on</th><th>Range</th><th>Main catch</th></tr></thead>
+  <tbody>
+    <tr><td>Eddy-current braking (Part 2)</td><td>Induced currents oppose spin</td><td>Conductive metal only</td><td>A few metres</td><td>Only slows spin; useless on composites</td></tr>
+    <tr><td>Laser ablation</td><td>Recoil from vaporised surface</td><td>Any surface that ablates</td><td>Tens of metres in orbit; hundreds of km from the ground</td><td>Slow; risk of burning through thin walls</td></tr>
+    <tr><td>Ion beam shepherd</td><td>Momentum of a directed ion beam</td><td>Any surface</td><td>About 10–20 m</td><td>The shepherd must thrust the other way the whole time</td></tr>
+  </tbody>
+</table></div>
+
+<p>CASCADE uses two of the three. Eddy braking comes along with the grapple band because it's nearly free once the coils are there. The laser covers everything the band can't. The ion beam shepherd is the strongest option we left out, and I'd look at it again for targets that only need lowering, not recycling.</p>
+
+<h2>What I'd test first</h2>
+
+<p>If I had a lab and a year, this is the order I'd go in. Each step removes the biggest remaining uncertainty for the least money:</p>
+<ol>
+  <li><strong>Coupling on real debris materials.</strong> Measure impulse per joule on aged, coated and anodised aluminium samples, not just clean metal. The despin time scales directly with this number, and it's the single biggest spread in the thesis results.</li>
+  <li><strong>Depth control.</strong> Run a steered-spot pattern on thin sheet and confirm the wall survives. This is the safety case for the whole idea.</li>
+  <li><strong>Torsion-pendulum despin.</strong> Hang a sheet-metal model on a thin wire in a vacuum chamber, set it turning, and slow it with pulses. This is a tabletop version of the thesis's simulation and checks it end to end.</li>
+  <li><strong>Multi-axis tumbling in simulation.</strong> Extend the model to targets wobbling about more than one axis, like Envisat, before trusting it on real debris.</li>
+</ol>
 
 <h2>What's still unknown</h2>
 
@@ -245,7 +364,7 @@
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li><li><a href="https://mdpi.com/2226-4310/10/11/947">D. Keil, S. Scharring et al., Modification of space debris trajectories through lasers, Aerospace 10, 947 (2023)</a></li><li><a href="https://link.springer.com/article/10.1007/s00339-022-05983-2">S. Wada et al., Laser ablation induced impulse study for removal of space debris mission using small satellite, Applied Physics A 128, 932 (2022)</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li><li><a href="https://mdpi.com/2226-4310/10/11/947">D. Keil, S. Scharring et al., Modification of space debris trajectories through lasers, Aerospace 10, 947 (2023)</a></li><li><a href="https://link.springer.com/article/10.1007/s00339-022-05983-2">S. Wada et al., Laser ablation induced impulse study for removal of space debris mission using small satellite, Applied Physics A 128, 932 (2022)</a></li><li><a href="https://space.nss.org/wp-content/uploads/1996-ORION-Clearing-Near-Earth-Space-Debris-Using-Pulsed-Laser-Phipps.pdf">C. R. Phipps et al., ORION: clearing near-Earth space debris using a 20-kW, 530-nm, Earth-based, repetitively pulsed laser, Laser and Particle Beams 14(1), 1996</a></li><li><a href="https://arxiv.org/abs/1102.1289">C. Bombardelli and J. Peláez, Ion Beam Shepherd for contactless space debris removal, Journal of Guidance, Control, and Dynamics 34(3), 2011</a></li><li><a href="https://boris-portal.unibe.ch/handle/20.500.12422/154494">D. Kucharski, G. Kirchner et al., Attitude and spin period of space debris Envisat measured by satellite laser ranging, IEEE TGRS (2014)</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../debris-as-fuel/"><span>Previous</span><b>Debris as fuel: tethers, Neumann Drives and the energy bill</b></a><a class="next" href="../what-six-hours-got-wrong/"><span>Next</span><b>What a six-hour design got wrong</b></a></nav>
 </article>
 </main>

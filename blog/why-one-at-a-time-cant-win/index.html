@@ -45,7 +45,7 @@
   <p class="kicker">CASCADE · Part 1 of 5</p>
   <h1>Why removing debris one piece at a time can&#x27;t win</h1>
   <p class="dek">How much is up there, why it keeps growing, why one-target missions run dry, and the NASA result that reframed our design.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>9 min read</span></p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>17 min read</span></p>
   <div class="prose">
 <p class="lede">At 11 a.m. on 3 April 2026 the problem statement for MechaThon reached our inboxes. The four of us were in a room on the fourth floor of BUET's Mechanical Engineering building, with six hours to answer it. It came down to one line: <strong>break the one-to-one ratio in active debris removal.</strong></p>
 
@@ -128,6 +128,59 @@
 
 <p>ESA's 2025 environment report says this is already happening slowly: even with no further launches, the amount of debris would keep growing, because fragmentation adds objects faster than they re-enter. That changes the question. "Stop making debris" is necessary, but it isn't enough. Someone has to take large objects out.</p>
 
+<h2>Four events that made it urgent</h2>
+
+<p>Kessler's paper was a warning. The next four decades turned it into evidence. Most of today's fragment population can be traced to a handful of events, and each one taught the field something different:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 330" role="img" aria-label="Timeline: 1978 Kessler paper; 2007 Fengyun-1C anti-satellite test with about 3,000 catalogued fragments; 2009 Iridium 33 and Cosmos 2251 collision with about 1,900; 2021 Kosmos 1408 test with over 1,500 and the ISS crew sheltering; 2023 ClearSpace-1's original target hit by debris">
+  <defs><marker id="ev-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="34">One test or one accident can add thousands of pieces</text>
+  <text class="q" x="24" y="56">Trackable fragments created, as reported by NASA and the US government</text>
+  <line class="axis" x1="40" y1="250" x2="690" y2="250"/>
+  <circle class="fillacc" cx="60" cy="250" r="5"/><text class="v" x="60" y="282" text-anchor="middle">1978</text><text class="s" x="60" y="302" text-anchor="middle">Kessler's paper</text><text class="q" x="60" y="318" text-anchor="middle">the warning</text>
+  <rect class="bar" x="226" y="98" width="44" height="152" rx="3"/><text class="v" x="248" y="88" text-anchor="middle">3,037</text>
+  <text class="v" x="248" y="282" text-anchor="middle">2007</text><text class="s" x="248" y="302" text-anchor="middle">Fengyun-1C</text><text class="q" x="248" y="318" text-anchor="middle">ASAT test, ~850 km</text>
+  <rect class="bar" x="370" y="155" width="44" height="95" rx="3"/><text class="v" x="392" y="145" text-anchor="middle">1,875</text>
+  <text class="v" x="392" y="282" text-anchor="middle">2009</text><text class="s" x="392" y="302" text-anchor="middle">Iridium–Cosmos</text><text class="q" x="392" y="318" text-anchor="middle">accidental, ~790 km</text>
+  <rect class="bar" x="514" y="174" width="44" height="76" rx="3"/><text class="v" x="536" y="164" text-anchor="middle">1,500+</text>
+  <text class="v" x="536" y="282" text-anchor="middle">2021</text><text class="s" x="536" y="302" text-anchor="middle">Kosmos 1408</text><text class="q" x="536" y="318" text-anchor="middle">ASAT test, ~480 km</text>
+  <circle class="fillacc" cx="650" cy="250" r="5"/><text class="v" x="650" y="282" text-anchor="middle">2023</text><text class="s" x="650" y="302" text-anchor="middle">VESPA hit</text><text class="q" x="650" y="318" text-anchor="middle">target struck</text>
+</svg>
+<figcaption><b>Figure 3.</b> Fengyun-1C and Iridium–Cosmos counts are NASA's catalogued totals as of 2010 (Iridium 33 and Cosmos 2251 combined). Kosmos 1408 is the US State Department's count of trackable pieces. Bar heights are to scale with each other.</figcaption>
+</figure>
+
+<div class="wide"><table>
+  <thead><tr><th>Event</th><th>What happened</th><th>What it taught</th></tr></thead>
+  <tbody>
+    <tr><td>Fengyun-1C, January 2007</td><td>China destroyed its own weather satellite with a ground-launched missile, creating the worst fragmentation on record</td><td>One deliberate act can add thousands of trackable objects in a single day</td></tr>
+    <tr><td>Iridium 33 and Cosmos 2251, February 2009</td><td>A working communications satellite and a dead Russian one collided over Siberia</td><td>Kessler's prediction is not hypothetical: two large objects can meet by accident</td></tr>
+    <tr><td>Kosmos 1408, November 2021</td><td>Russia destroyed a 1982 intelligence satellite; the ISS crew sheltered in their docked capsules</td><td>The risk reaches crewed spaceflight</td></tr>
+    <tr><td>VESPA, 2023</td><td>The payload adapter chosen as ClearSpace-1's first target was struck by debris</td><td>The targets of cleanup missions are themselves being hit</td></tr>
+  </tbody>
+</table></div>
+
+<p>NASA's analysis of the first two events is sobering. By 2013, the Fengyun-1C, Iridium 33 and Cosmos 2251 fragments made up about <strong>half of all catalogued objects below 1,000 km</strong>, and they will be with us for decades. Two of the three events weren't accidents. That matters for removal: you can't plan a fleet around how many collisions to expect if the worst events are decisions.</p>
+
+<h2>Why rocket stages first</h2>
+
+<p>If you can only remove a few objects a year, which ones? The NASA studies are clear: rank by <strong>mass × collision probability</strong>. Mass matters because a collision's fragment count grows with the mass involved. Probability matters because an object in a crowded band at a busy inclination meets more traffic. Spent upper stages come out on top. They're large, heavy (the H-IIA stage ADRAS-J inspected is about 3 tonnes) and often parked in exactly the most crowded altitudes. A study presented at ESA's 2025 debris conference reached the same conclusion: massive rocket upper stages should be removed first.</p>
+
+<p>There's a practical bonus for CASCADE. Rocket stages are mostly aluminium structure with simple shapes: cylinders with an attachment ring at one end. That makes them the easiest large objects to wrap, the most useful to recycle, and the best-understood targets for a first generation of chasers.</p>
+
+<p>It also changes what a "dangerous object" looks like in practice. The everyday defence is <strong>collision avoidance</strong>: operators get warnings of close approaches and fire thrusters to dodge. The first acknowledged manoeuvre to avoid Fengyun-1C debris came in June 2007, when NASA moved its Terra satellite. Avoidance protects working satellites, but it does nothing about two dead objects heading for each other. Neither one can move. That's the collision only removal can prevent.</p>
+
+<h2>The rules today: mitigation, not removal</h2>
+
+<p>Space agencies responded mainly with <em>mitigation</em> rules, which aim to stop new debris rather than remove old debris:</p>
+<ul>
+  <li><strong>The 25-year guideline.</strong> For decades the norm, first proposed by NASA, was that a satellite should come down within 25 years of its mission ending. It was a guideline, not a law.</li>
+  <li><strong>The FCC's five-year rule.</strong> In September 2022 the US Federal Communications Commission shortened that to <strong>five years</strong> for satellites ending their missions in or passing through LEO. It applies to satellites licensed in the US or seeking access to the US market, with a two-year transition period.</li>
+  <li><strong>Zero Debris.</strong> ESA has gone further, pushing a "zero debris" approach that aims to leave nothing behind at all after a mission.</li>
+</ul>
+
+<p>These rules matter, but they share a limit. They act on satellites launched <em>after</em> the rule. The dead rocket stages and satellites already up there are covered by none of them, and they're the objects with the most mass and the highest collision risk. Mitigation slows the inflow in Figure 2. Only removal shrinks the stock.</p>
+
 <h2>What has been tried: two missions, three catches</h2>
 
 <p>The brief gave us two missions as the state of the art. Both succeeded. Both also show why one-at-a-time removal can't keep up.</p>
@@ -157,7 +210,7 @@
   <text class="t" x="24" y="192">Tilt orbit 5°</text><text class="q" x="24" y="208">plane change</text>
   <rect class="bar" x="240" y="180" width="398" height="24" rx="4"/><text class="v" x="646" y="197">664</text>
 </svg>
-<figcaption><b>Figure 3.</b> Moving up or down is cheap. Tilting the orbit to reach a target in another plane is not, because you have to redirect almost the whole 7.6 km/s. Calculated from Δv = 2v·sin(Δi/2) and the Hohmann transfer equations.</figcaption>
+<figcaption><b>Figure 4.</b> Moving up or down is cheap. Tilting the orbit to reach a target in another plane is not, because you have to redirect almost the whole 7.6 km/s. Calculated from Δv = 2v·sin(Δi/2) and the Hohmann transfer equations.</figcaption>
 </figure>
 
 <p>A small chaser might carry a few hundred metres per second of Δv in total. One plane change of a few degrees uses all of it. That's the one-to-one ratio in a single number. The brief named five areas to improve, and each one is a way around that budget:</p>
@@ -191,10 +244,42 @@
   <text class="s" x="600" y="134" text-anchor="end">+ 2 removals a year</text>
   <text class="a" x="600" y="210" text-anchor="end">+ 5 removals a year</text>
 </svg>
-<figcaption><b>Figure 4.</b> What NASA's modelling shows, drawn as a shape rather than data. The targets that count are the ones with the highest mass × collision probability: spent rocket stages and dead satellites of a tonne or more.</figcaption>
+<figcaption><b>Figure 5.</b> What NASA's modelling shows, drawn as a shape rather than data. The targets that count are the ones with the highest mass × collision probability: spent rocket stages and dead satellites of a tonne or more.</figcaption>
 </figure>
 
 <p>That changes the job. You don't need to clear 230 million specks. You need to remove a handful of the heaviest, most dangerous objects every year, and keep doing it for decades without launching a new spacecraft each time. The bottleneck is endurance: how many targets one system can handle before it needs anything from Earth.</p>
+
+<h2>Who's trying removal right now</h2>
+
+<p>Since RemoveDEBRIS and ELSA-d, two missions have moved closest to removing real, uncooperative debris. Both are worth knowing in detail, because both still remove one target each:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Mission</th><th>Target</th><th>Status</th><th>Capture</th></tr></thead>
+  <tbody>
+    <tr><td>ADRAS-J (Astroscale, for JAXA)</td><td>A Japanese H-IIA upper stage from 2009: about 11 m long, 4 m wide, roughly 3 tonnes</td><td>Launched February 2024; flew around the stage and reached about 15 m in November 2024</td><td>None yet; a follow-on, ADRAS-J2, is planned to capture and deorbit it</td></tr>
+    <tr><td>ClearSpace-1 (ESA, with OHB and ClearSpace)</td><td>ESA's own PROBA-1 satellite, 95 kg, launched 2001</td><td>Prime contract of €102 million awarded to OHB in November 2026; launch planned around 2029–2030</td><td>Four robotic arms close around the target</td></tr>
+  </tbody>
+</table></div>
+
+<p>ADRAS-J's approach is the most realistic test of what a chaser must do. Starting from hundreds of kilometres away, it navigated using camera angles alone, switched to matching what it saw against a 3D model of the stage, held station at 50 m, flew around the stage, and then moved to about 15 m below the attachment ring where a future mission would grab it. At that point its own collision-avoidance system triggered an <strong>autonomous abort</strong> because of an unexpected change in the stage's relative attitude. That abort is a design success. A chaser that can't back off safely is a collision waiting to happen.</p>
+
+<p>ClearSpace-1's story shows how fragile one-target missions are. Its original target was a VESPA payload adapter left from a 2013 Vega launch. In 2023 that adapter was itself hit by debris, so ESA switched the mission to PROBA-1. Each mission still clears one object, at a cost of tens of millions of euros. That's the ratio our brief asked us to break.</p>
+
+<h2>What a good answer has to do</h2>
+
+<p>Before designing anything, it helps to write down what any solution must achieve. These are the requirements I'd now put at the top of our report, each traced to the evidence above:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Requirement</th><th>Why</th><th>How CASCADE answers it</th></tr></thead>
+  <tbody>
+    <tr><td>Remove several large objects per launch</td><td>About five a year is needed; one-target missions can't keep pace</td><td>Drones that refuel in orbit; a fleet, not a hero spacecraft</td></tr>
+    <tr><td>Handle uncooperative, tumbling targets</td><td>No real debris carries a docking plate</td><td>Wrap-around grapple band, tether despin, laser despin (Parts 2 and 4)</td></tr>
+    <tr><td>Never create new fragments</td><td>A capture that sheds pieces makes things worse</td><td>No spikes; contained cutting; laser depth limits</td></tr>
+    <tr><td>Stay powered through eclipse</td><td>Up to 38% of each orbit is in shadow</td><td>Reactor plus solar on motherships; batteries on drones</td></tr>
+    <tr><td>Back off safely when something's wrong</td><td>ADRAS-J's abort shows why</td><td>Onboard autonomy with human approval for every capture</td></tr>
+    <tr><td>Only touch debris you're allowed to</td><td>Its launching state keeps jurisdiction indefinitely (Part 5)</td><td>Triage includes ownership and consent</td></tr>
+  </tbody>
+</table></div>
 
 <h2>Our answer: CASCADE</h2>
 
@@ -251,7 +336,7 @@
   <text class="q" x="680" y="256" text-anchor="end">debris in,</text>
   <text class="q" x="680" y="274" text-anchor="end">fuel rods out</text>
 </svg>
-<figcaption><b>Figure 5.</b> The whole system on one page. Every tracked object is sorted before any propellant is spent on it, and valuable debris returns to the fleet as fuel and parts.</figcaption>
+<figcaption><b>Figure 6.</b> The whole system on one page. Every tracked object is sorted before any propellant is spent on it, and valuable debris returns to the fleet as fuel and parts.</figcaption>
 </figure>
 
 <h3>Three motherships instead of one</h3>
@@ -283,7 +368,7 @@
   <text class="q" x="40" y="136">sunlight</text>
   <text class="s" x="250" y="84" text-anchor="middle">orbit at 500 km</text>
 </svg>
-<figcaption><b>Figure 6.</b> Not to scale. Shadow fraction = 2·arcsin(R / (R + h)) / 360°, about 0.38 at 500 km when the orbit is lined up with the Sun. Solar arrays alone mean batteries big enough to carry every eclipse.</figcaption>
+<figcaption><b>Figure 7.</b> Not to scale. Shadow fraction = 2·arcsin(R / (R + h)) / 360°, about 0.38 at 500 km when the orbit is lined up with the Sun. Solar arrays alone mean batteries big enough to carry every eclipse.</figcaption>
 </figure>
 
 <p>That's also the trade-off I'm least sure of. A reactor solves eclipses, but launch approval for one is slow and politically hard. We dealt with that by building the fleet in generations, below.</p>
@@ -307,7 +392,7 @@
   <path class="ln" d="M360 230V262" marker-end="url(#d-ah)"/>
   <path class="lnacc" d="M360 320V338H128V356" marker-end="url(#d-ac)"/><path class="ln" d="M360 320V356" marker-end="url(#d-ah)"/><path class="ln" d="M360 338H592V356" marker-end="url(#d-ah)"/>
 </svg>
-<figcaption><b>Figure 7.</b> How objects are found and sorted, redrawn from our final-round slide. Only valuable objects cost a chaser any propellant.</figcaption>
+<figcaption><b>Figure 8.</b> How objects are found and sorted, redrawn from our final-round slide. Only valuable objects cost a chaser any propellant.</figcaption>
 </figure>
 
 <div class="wide"><table>
@@ -319,6 +404,21 @@
     <tr><td>Unknown</td><td>Pieces of a break-up whose material and spin aren't known</td><td>Scanner drone: LIDAR, infrared, spectrometer</td><td>A cheap fly-by before committing a chaser</td></tr>
   </tbody>
 </table></div>
+
+<h2>Can a small fleet actually hit five a year?</h2>
+
+<p>"Remove about five large objects a year" sounds modest until you remember that ADRAS-J took eight months just to get within 15 m of one stage. So the real question is cycle time: how long one chaser needs, from leaving the Drone Carrier to being ready for its next target, including approach, capture, despin, deorbit and return. Here's what that implies for fleet size (my arithmetic):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>One chaser's cycle time</th><th>2 chasers</th><th>5 chasers</th><th>10 chasers (Gen 1)</th></tr></thead>
+  <tbody>
+    <tr><td>3 months</td><td>8 a year</td><td>20 a year</td><td>40 a year</td></tr>
+    <tr><td>6 months</td><td>4 a year</td><td>10 a year</td><td>20 a year</td></tr>
+    <tr><td>12 months (ADRAS-J pace)</td><td>2 a year</td><td>5 a year</td><td>10 a year</td></tr>
+  </tbody>
+</table></div>
+
+<p>Even at ADRAS-J's cautious pace, ten chasers clear the five-a-year line with room to spare for failures, aborts and drones in repair. That's why Generation 1 has ten. Separately, the scanner drones' job is to shorten cycle time, by building the target's shape and spin model before a chaser ever leaves the carrier.</p>
 
 <h2>Not all at once: three generations</h2>
 
@@ -339,7 +439,7 @@
   <text class="t" x="494" y="112">Gen 3: full cascade</text>
   <text class="s" x="494" y="132">Full constellation</text><text class="s" x="494" y="150">Drones built partly from</text><text class="s" x="494" y="168">recycled debris</text><text class="s" x="494" y="186">Fewer Earth launches</text><text class="q" x="494" y="214">The most speculative</text><text class="q" x="494" y="230">stage of the plan</text>
 </svg>
-<figcaption><b>Figure 8.</b> The rollout we presented. Generation 1 aims at the rate NASA's modelling calls for, about five large objects a year. It doesn't promise more than that.</figcaption>
+<figcaption><b>Figure 9.</b> The rollout we presented. Generation 1 aims at the rate NASA's modelling calls for, about five large objects a year. It doesn't promise more than that.</figcaption>
 </figure>
 
 <p>Going solar-only first was the most important call in the plan, even though it makes Generation 1 weaker on paper. It means the first fleet can launch under today's rules, and the reactor question waits until there's a working system to attach it to.</p>
@@ -357,7 +457,7 @@
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025">ESA, Space Environment Report 2025</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/About_space_debris">ESA, About space debris</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li><li><a href="https://ntrs.nasa.gov/api/citations/20110011986/downloads/20110011986.pdf">J.-C. Liou, An active debris removal parametric study for LEO environment remediation, NASA ODPO</a></li><li><a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/88B966915E7A3BD6F0B047A38FF713D2/S0001924019001362a.pdf/removedebris-an-in-orbit-demonstration-of-technologies-for-the-removal-of-space-debris.pdf">G. S. Aglietti et al., RemoveDEBRIS: An in-orbit demonstration of technologies for the removal of space debris, The Aeronautical Journal (2020)</a></li><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://www.astroscale.com/news/astroscales-elsa-d-successfully-demonstrates-repeated-magnetic-capture">Astroscale, ELSA-d successfully demonstrates repeated magnetic capture (August 2021)</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025">ESA, Space Environment Report 2025</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/About_space_debris">ESA, About space debris</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li><li><a href="https://ntrs.nasa.gov/api/citations/20110011986/downloads/20110011986.pdf">J.-C. Liou, An active debris removal parametric study for LEO environment remediation, NASA ODPO</a></li><li><a href="https://ntrs.nasa.gov/citations/20220011989">J. Murray et al., Observations of small debris from the Cosmos 1408 anti-satellite test, NASA ODPO (2022)</a></li><li><a href="https://docs.fcc.gov/public/attachments/FCC-22-74A1_Rcd.pdf">FCC, Second Report and Order adopting the 5-year rule for deorbiting satellites (FCC 22-74, 2022)</a></li><li><a href="https://www.astroscale.com/news/astroscales-adras-j-achieves-historic-15-meter-approach-to-space-debris">Astroscale, ADRAS-J achieves historic 15-meter approach to space debris (December 2024)</a></li><li><a href="https://www.satellitetoday.com/technology/2026/11/18/esa-ohb-and-clearspace-move-forward-on-active-debris-removal-mission/">Via Satellite, ESA, OHB and ClearSpace move forward on active debris removal mission (November 2026)</a></li><li><a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/88B966915E7A3BD6F0B047A38FF713D2/S0001924019001362a.pdf/removedebris-an-in-orbit-demonstration-of-technologies-for-the-removal-of-space-debris.pdf">G. S. Aglietti et al., RemoveDEBRIS: An in-orbit demonstration of technologies for the removal of space debris, The Aeronautical Journal (2020)</a></li><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://www.astroscale.com/news/astroscales-elsa-d-successfully-demonstrates-repeated-magnetic-capture">Astroscale, ELSA-d successfully demonstrates repeated magnetic capture (August 2021)</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a class="next" href="../grabbing-something-spinning/"><span>Next</span><b>Grabbing something that&#x27;s spinning</b></a></nav>
 </article>
 </main>
