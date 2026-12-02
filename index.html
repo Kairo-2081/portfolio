@@ -17,6 +17,7 @@
   try { var t = localStorage.getItem("theme"); if (t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
 </script>
 <style>
+
 @font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("fonts/bodoni-moda-latin-standard-normal.woff2") format("woff2"); }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); }
 /* Midnight and brass: Bodoni Moda for display, Manrope for reading. Dark by default, ivory light theme on request. */
@@ -50,7 +51,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html { background: radial-gradient(120% 90% at 50% 20%, transparent 55%, var(--vignette)) fixed, var(--bg); }
 body {
@@ -69,131 +70,166 @@ body {
 }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px; opacity: var(--grain); mix-blend-mode: screen; }
 :root[data-theme="light"] body::before { mix-blend-mode: multiply; }
-:root[data-theme="light"] .card { box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 18px 36px -26px rgba(70, 50, 20, .28); }
+
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
-p { margin: 0; }
-h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+.col { max-width: 680px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+body { font-size: 16px; line-height: 1.65; }
 .muted { color: var(--muted); }
-.hero h1, .sh h2, .card h3, .teach blockquote, .contact .big, .email { font-family: var(--display); font-weight: 500; letter-spacing: -.01em; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
-.hero h1 { font-variation-settings: "opsz" 96; }
-.tl .when, .list .yr, #clock { font-variant-numeric: tabular-nums; }
 
 /* top bar */
-.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .bar.scrolled { border-bottom-color: var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
-.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
-.mark b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 13px; letter-spacing: .02em; }
-.bar nav { display: flex; align-items: center; gap: 4px; }
-.bar nav a { text-decoration: none; font-size: 15px; color: var(--soft); padding: 8px 12px; border-radius: 8px; }
-.bar nav a:hover { color: var(--ink); background: var(--accent-soft); }
-.theme { display: grid; place-items: center; width: 36px; height: 36px; margin-left: 6px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; }
-.theme:hover { border-color: var(--muted); }
-.theme svg { width: 17px; height: 17px; }
+.bar .col { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.mark { font-family: var(--display); font-weight: 500; font-size: 20px; text-decoration: none; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.bar nav { display: flex; align-items: center; gap: 2px; }
+.bar nav a { text-decoration: none; font-size: 14px; color: var(--muted); padding: 6px 10px; border-radius: 8px; }
+.bar nav a:hover { color: var(--ink); }
+.theme { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 6px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.theme svg { width: 15px; height: 15px; }
 .theme .sun { display: none; }
 :root[data-theme="light"] .theme .sun { display: block; }
 :root[data-theme="light"] .theme .moon { display: none; }
 
-/* hero */
-.hero { padding: clamp(72px, 11vw, 150px) 0 clamp(64px, 8vw, 110px); }
-.hero h1 { font-size: clamp(60px, 11.6vw, 172px); line-height: .9; letter-spacing: -.03em; }
-.hero h1 span { display: block; }
-.hero h1 .l2 { padding-left: calc(var(--col) + var(--colgap)); }
-.hero-low { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 var(--colgap); align-items: start; margin-top: clamp(44px, 6vw, 72px); }
-.hero-low > div:first-child { grid-column: 2; grid-row: 1; }
-.hero-low .now { grid-column: 1; grid-row: 1; align-self: start; }
-.hero-low .now div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
-.lede { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.5; color: var(--soft); max-width: 34ch; }
-.lede strong { color: var(--ink); font-weight: 600; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn { display: inline-flex; background: transparent; color: var(--ink); font-family: inherit; cursor: pointer; align-items: center; height: 46px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); transition: background .15s, border-color .15s, color .15s; }
-.btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn.primary:hover { filter: brightness(1.08); }
-.now { border-top: 1px solid var(--line); }
-.now div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.now dt { color: var(--muted); }
-.now dd { margin: 0; color: var(--ink); }
+/* intro */
+.intro { padding: 72px 0 8px; }
+.seal { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); color: var(--accent); font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: .02em; background: radial-gradient(circle at 30% 25%, var(--accent-soft), transparent 70%); font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.intro h1 { margin-top: 28px; font-family: var(--display); font-weight: 500; font-size: clamp(38px, 6vw, 50px); line-height: 1.02; letter-spacing: -.01em; font-optical-sizing: none; font-variation-settings: "opsz" 40; }
+.role { margin-top: 10px; font-size: 17px; color: var(--soft); }
+.meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
 .live { display: inline-flex; align-items: center; gap: 8px; }
-.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-soft); }
+.points { margin-top: 32px; display: grid; gap: 10px; color: var(--soft); }
+.points li { position: relative; padding-left: 20px; }
+.points li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 8px; height: 1px; background: var(--accent); }
+.points a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.points a:hover { color: var(--accent); }
+.links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.links a, .links button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; color: var(--soft); background: transparent; text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s; }
+.links a:hover, .links button:hover { border-color: var(--accent); color: var(--ink); }
+.links .solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.links .solid:hover { color: var(--accent-ink); filter: brightness(1.06); }
 
 /* sections */
-section { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
-#work, #skills { background: color-mix(in srgb, var(--band) 82%, transparent); }
-section > .wrap { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 var(--colgap); }
-section > .wrap > :not(.sh) { grid-column: 2; }
-.sh { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 112px; align-self: start; margin: 0; }
-.sh::before { content: ""; display: block; width: 40px; height: 1px; background: var(--accent); margin-bottom: 26px; }
-.sh h2 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1; }
-.sh p { color: var(--muted); max-width: 26ch; margin-top: 18px; font-size: 15px; line-height: 1.65; }
+.blk { padding-top: 64px; }
+.blk > h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.blk > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
 /* work */
-.feature { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.card { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(24px, 3.4vw, 48px); padding: clamp(26px, 3vw, 38px); background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 100%, var(--accent) 3%), var(--surface)); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent) inset, 0 24px 48px -28px rgba(0, 0, 0, .45); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; transition: border-color .2s, transform .2s; }
-.card:hover { border-color: var(--accent); }
-.card .kind { color: var(--accent); font-size: 14px; font-weight: 500; }
-.card .kind { grid-column: 1; grid-row: 1; }
-.card h3 { grid-column: 1; grid-row: 2; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; margin: 12px 0 0; }
-.card p { grid-column: 2; grid-row: 1 / span 3; line-height: 1.75; }
-.card .foot { grid-column: 1 / -1; grid-row: 4; }
-.card p { color: var(--soft); }
-.card .foot { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 28px; font-size: 14px; color: var(--muted); }
-.card .go { color: var(--ink); font-weight: 500; white-space: nowrap; }
-.card:hover .go { color: var(--accent); }
-.list { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.list a { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr) 56px; gap: clamp(20px, 3vw, 40px); padding: 26px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s; }
-.list a:hover { background: var(--accent-soft); }
-.list h3 { font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.05; letter-spacing: -.01em; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
-.list .kind { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; }
-.list p { color: var(--soft); font-size: 16px; line-height: 1.7; }
-.list .stack { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
-.list .yr { text-align: right; color: var(--muted); font-size: 15px; }
+.w { display: block; padding: 16px 14px; margin: 0 -14px; border-radius: 12px; text-decoration: none; transition: background .2s; }
+.w:hover { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+.w-top { display: flex; align-items: baseline; gap: 10px; }
+.w-name { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.15; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--live); border: 1px solid color-mix(in srgb, var(--live) 45%, transparent); border-radius: 999px; padding: 1px 8px; transform: translateY(-3px); }
+.badge i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.w-yr { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.w-line { display: block; margin-top: 4px; color: var(--soft); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+.w .go { display: inline-block; margin-left: 6px; color: var(--accent); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.w:hover .go, .w:focus-visible .go { opacity: 1; transform: none; }
+.hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
-/* about */
-.about { display: grid; grid-template-columns: 1fr; gap: clamp(48px, 6vw, 72px); }
-.about .text { max-width: 62ch; }
-.about .text p + p { margin-top: 18px; }
-.about .text p { color: var(--soft); max-width: 58ch; }
-.about .text p:first-child { color: var(--ink); font-size: clamp(21px, 2vw, 25px); line-height: 1.5; }
-h4 { margin: 0 0 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
-.tl { margin: 0 0 40px; padding: 0; list-style: none; }
-.tl li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.tl li:first-child { border-top: 1px solid var(--line); }
-.tl .when { color: var(--muted); font-size: 15px; }
-.tl h3 { font-size: 18px; letter-spacing: -.01em; }
-.tl .role { color: var(--soft); font-size: 15px; }
-.tl p { color: var(--muted); font-size: 15px; margin-top: 6px; }
-.tl li:last-child { margin-bottom: 0; }
+/* rows: experience, education, recognition */
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.rows li:last-child { border-bottom: 0; }
+.rows b { font-weight: 500; color: var(--ink); }
+.rows .sub { grid-column: 1; color: var(--muted); font-size: 14px; }
+.rows .when { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.now-tag { color: var(--accent); }
 
-/* skills */
-.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px); margin: 0; }
-.skills div { padding: 20px 0 22px; border-top: 1px solid var(--line); }
-.skills dt { font-weight: 600; font-size: 16px; margin-bottom: 6px; }
-.skills dd { margin: 0; color: var(--soft); font-size: 16px; line-height: 1.7; }
-
-/* teaching */
-.teach { display: grid; grid-template-columns: 1fr; gap: clamp(36px, 5vw, 56px); }
-.teach blockquote { margin: 0; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.08; max-width: 18ch; }
-.teach .text { color: var(--soft); margin-top: 22px; max-width: 52ch; }
-.facts { margin: 0; }
-.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-.facts div:first-child { border-top: 1px solid var(--line); }
-.facts dt { color: var(--muted); }
-.facts dd { margin: 0; }
+/* stack */
+.stack div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 8px 0; font-size: 15px; }
+.stack dt { color: var(--muted); }
+.stack dd { color: var(--soft); }
 
 /* contact */
-.contact .big { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; max-width: 15ch; color: var(--ink); }
-.contact .text { color: var(--soft); margin-top: 20px; max-width: 52ch; }
-.email { display: inline-block; margin-top: 40px; font-size: clamp(26px, 4.2vw, 54px); text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 4px; overflow-wrap: anywhere; }
+.contact p { color: var(--soft); }
+.email { display: inline-block; margin-top: 14px; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 5vw, 34px); text-decoration: none; border-bottom: 1px solid var(--accent); line-height: 1.2; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
 .email:hover { color: var(--accent); }
-.c-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
-.say { color: var(--accent); font-size: 15px; margin-left: 4px; }
+.say { color: var(--accent); font-size: 14px; align-self: center; }
+footer { margin-top: 80px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 0; }
 
-footer { border-top: 1px solid var(--line); padding: 28px 0 36px; font-size: 14px; color: var(--muted); }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* buttons used by the walkthrough panel */
+.btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
 
+/* one quiet entrance */
+@media (prefers-reduced-motion: no-preference) {
+  main > * { opacity: 0; transform: translateY(8px); animation: enter .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+  main > *:nth-child(2) { animation-delay: .08s; } main > *:nth-child(3) { animation-delay: .14s; } main > *:nth-child(n+4) { animation-delay: .2s; }
+}
+@keyframes enter { to { opacity: 1; transform: none; } }
+
+@media (max-width: 560px) {
+  .bar nav a { padding: 6px 7px; }
+  .stack div { grid-template-columns: 1fr; gap: 2px; }
+  .intro { padding-top: 48px; }
+}
+
+/* richer minimal */
+.id { display: flex; align-items: center; gap: 28px; }
+.id .portrait { flex: none; width: 128px; height: 128px; }
+.id-text { min-width: 0; }
+.intro .id-text h1 { margin-top: 0; font-size: clamp(38px, 6vw, 54px); }
+@media (max-width: 560px) {
+  .intro { padding-top: 36px; }
+  .id { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; }
+  .id .portrait { width: 68px; height: 68px; padding: 2px; }
+  .id-text { display: contents; }
+  .intro .id-text h1 { grid-column: 2; font-size: 31px; line-height: 1.02; }
+  .id .role { grid-column: 1 / -1; margin-top: 18px; font-size: 16px; }
+  .id .meta { grid-column: 1 / -1; font-size: 13px; gap: 2px 14px; }
+  .bio { margin-top: 24px; gap: 12px; }
+  .bio p { font-size: 16px; line-height: 1.7; }
+  .links { margin-top: 24px; }
+  .stats { margin-top: 32px; }
+  .stats dt { font-size: 34px; }
+  .bar nav a { font-size: 13px; padding: 6px 6px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats div, .stats div + div { padding: 16px 10px 18px; border-top: 0; }
+  .stats div:first-child { padding-left: 0; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats dt { font-size: 30px; }
+  .stats dd { font-size: 12.5px; }
+}
+@media (max-width: 380px) {
+  .id { grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; }
+  .id .portrait { width: 60px; height: 60px; }
+  .intro .id-text h1 { font-size: 25px; }
+  .id .role { font-size: 14px; }
+  .id .meta { font-size: 12.5px; }
+  .bar nav a { font-size: 12.5px; padding: 6px 5px; }
+}
+.portrait { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); padding: 3px; background: var(--bg); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
+.bio { margin-top: 32px; display: grid; gap: 14px; max-width: 62ch; }
+.bio p { color: var(--soft); font-size: 17px; line-height: 1.75; }
+.bio a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.bio a:hover { color: var(--accent); }
+.col { max-width: 760px; }
+.intro h1 { font-size: clamp(42px, 7vw, 62px); }
+.seal { width: 72px; height: 72px; font-size: 24px; }
+.stats { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats div { padding: 20px 18px 22px 0; }
+.stats div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.stats dt { font-family: var(--display); font-weight: 500; font-size: 40px; line-height: 1; color: var(--accent); font-optical-sizing: none; font-variation-settings: "opsz" 28; }
+.stats dd { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.work { display: grid; gap: 10px; }
+.w { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: start; padding: 14px; margin: 0 -14px; border: 1px solid transparent; transition: background .25s, border-color .25s; }
+.w:hover, .w:focus-visible { background: color-mix(in srgb, var(--surface) 85%, transparent); border-color: var(--line); }
+.w-img { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, .55); }
+.w-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.w:hover .w-img img, .w:focus-visible .w-img img { transform: scale(1.045); }
+.w-body { display: block; min-width: 0; padding-top: 2px; }
+.w-cue { display: inline-flex; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--accent); opacity: .0; transform: translateX(-4px); transition: opacity .25s, transform .25s; }
+.w:hover .w-cue, .w:focus-visible .w-cue { opacity: 1; transform: none; }
+@media (hover: none) { .w-cue { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .w { grid-template-columns: 1fr; gap: 14px; }
+}
 
 /* project walkthrough */
 html.locked { overflow: hidden; }
@@ -253,206 +289,158 @@ html.locked { overflow: hidden; }
   .p-actions { justify-content: flex-start; }
   .live-note { text-align: left; }
   .proj { max-height: calc(100dvh - 16px); width: calc(100vw - 16px); border-radius: 16px; }
-}
-
-@media (max-width: 900px) {
-  section > .wrap { grid-template-columns: 1fr; }
-  section > .wrap > :not(.sh) { grid-column: 1; }
-  .sh { position: static; grid-row: auto; margin-bottom: 36px; }
-  .sh p { max-width: 46ch; }
-  .hero h1 .l2 { padding-left: 0; }
-  .hero-low > div:first-child, .hero-low .now { grid-column: 1; grid-row: auto; }
-  .card { grid-template-columns: 1fr; grid-template-rows: none; }
-  .card .kind, .card h3, .card p, .card .foot { grid-column: 1; grid-row: auto; }
-  .card p { margin-top: 16px; }
-  .hero-low, .sh, .about, .teach { grid-template-columns: 1fr; }
-  .about .text { position: static; }
-  .hero-low { gap: 40px; }
-  .sh { gap: 10px; }
-  .feature { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: 1fr 1fr; }
-  .list a { grid-template-columns: 1fr 60px; gap: 8px 20px; }
-  .list a > div:first-child { grid-column: 1; }
-  .list a > p, .list a > .desc { grid-column: 1 / -1; grid-row: 2; }
-  .list .yr { grid-column: 2; grid-row: 1; }
-}
-@media (max-width: 640px) {
-  .bar nav a { display: none; }
-  .skills { grid-template-columns: 1fr; }
-  .tl li, .facts div, .now div { grid-template-columns: 96px 1fr; gap: 14px; }
-}
 </style>
 </head>
 <body>
 <header class="bar" id="bar">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Raian Rashid Mayel, back to top"><b>RM</b><span>Raian Rashid Mayel</span></a>
+  <div class="col">
+    <a class="mark" href="#top" aria-label="Raian Rashid Mayel, back to top">Raian</a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#teaching">Teaching</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </nav>
   </div>
 </header>
 
-<main id="top">
-<div class="hero">
-  <div class="wrap">
-    <h1 aria-label="Raian Rashid Mayel"><span class="l1">Raian Rashid</span><span class="l2">Mayel</span></h1>
-    <div class="hero-low">
-      <div>
-        <p class="lede"><strong>Full-stack developer and CSE student at BUET.</strong> I build systems end to end, from the database rules to the interface, and I teach math, physics and computer science.</p>
-        <div class="ctas">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="https://github.com/Kairo-2081">GitHub</a>
-          <a class="btn" href="#contact">Email me</a>
-        </div>
+<main id="top" class="col">
+  <section class="intro">
+    <div class="id">
+      <img class="portrait" src="assets/portrait.jpg" alt="Raian Rashid Mayel" width="96" height="96">
+      <div class="id-text">
+      <h1>Raian Rashid Mayel</h1>
+      <p class="role">Full-stack developer and CSE student at BUET</p>
+      <p class="meta"><span class="live"><i aria-hidden="true"></i>Open to internships and collaborations</span><span>Dhaka, <span id="clock">--:--</span></span></p>
       </div>
-      <dl class="now">
-        <div><dt>Building</dt><dd class="live"><i aria-hidden="true"></i>LiveNiro and DineNiro</dd></div>
-        <div><dt>Studying</dt><dd>BSc CSE at BUET, 2nd year</dd></div>
-        <div><dt>Teaching</dt><dd>Achieve EdTech and private students</dd></div>
-        <div><dt>Based in</dt><dd>Dhaka, <span id="clock">--:--</span> local time</dd></div>
-      </dl>
     </div>
-  </div>
-</div>
+    <div class="bio">
+      <p>Right now I'm building <a href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro">LiveNiro</a>, an open-source GitHub Action that shows any project running in its own README, and <a href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro">DineNiro</a>, which runs a restaurant from the floor plan to the paid bill.</p>
+      <p>I learn by building things from scratch, and I teach what I learn: math, physics and computer science, at Achieve EdTech and to private students.</p>
+    </div>
+    <p class="links">
+      <a class="solid" href="#contact">Email me</a>
+      <a href="https://github.com/Kairo-2081">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/kairo2081/">LinkedIn ↗</a>
+    </p>
+    <dl class="stats">
+      <div><dt>7</dt><dd>projects built</dd></div>
+      <div><dt>2</dt><dd>BUET grand finals</dd></div>
+      <div><dt>3+</dt><dd>years teaching</dd></div>
+    </dl>
+  </section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sh"><h2>Selected work</h2><p>What I'm building now, then earlier projects from 2025 and 2026. Open any project for a walkthrough.</p></div>
-    <div class="feature">
-      <a class="card" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro" aria-haspopup="dialog">
-        <span class="kind">Open-source GitHub Action</span>
-        <h3>LiveNiro</h3>
-        <p>Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p>
-        <div class="foot"><span>GitHub Actions, Bash, MIT license</span><span class="go">Open walkthrough</span></div>
-      </a>
-      <a class="card" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro" aria-haspopup="dialog">
-        <span class="kind">Restaurant operations SaaS</span>
-        <h3>DineNiro</h3>
-        <p>One workspace for the owner, floor, kitchen and till: seating, a kitchen display, split bills across cash, card, bKash and Nagad, and reports that match the till. Each restaurant is approved before it trades, and double-booked tables and cross-restaurant data leaks are blocked by PostgreSQL constraints, not just the UI.</p>
-        <div class="foot"><span>TypeScript, React, Express, PostgreSQL</span><span class="go">Open walkthrough</span></div>
-      </a>
-    </div>
-    <ul class="list">
-      <li><a href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro" aria-haspopup="dialog">
-        <div><h3>ShopNiro</h3><span class="kind">Multi-vendor marketplace</span></div>
-        <div class="desc"><p>An open-source marketplace where customers browse and track orders, admin-approved sellers manage stores, and a Gemini assistant helps shoppers find products. Pays through bKash and SSLCOMMERZ, uses httpOnly JWT sessions, and ships to Android, iOS and desktop via Capacitor and Electron.</p><span class="stack">Bun, Vite, TypeScript, PostgreSQL</span></div>
-        <span class="yr">2026</span>
+  <section class="blk" id="work">
+    <h2>Work</h2>
+    <ul class="work">
+      <li><a class="w" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/liveniro/bounce-classic.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">LiveNiro</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Puts any project running in its own README, on every push.</span>
+        <span class="tags"><span>GitHub Actions</span><span>Bash</span><span>Open source</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
-        <div><h3>GoCart</h3><span class="kind">Multi-vendor e-commerce</span></div>
-        <div class="desc"><p>A full-stack marketplace built for speed and type safety, with separate portals for customers, merchants and admins.</p><span class="stack">TypeScript, Vite, Bun and Node.js</span></div>
-        <span class="yr">2026</span>
+      <li><a class="w" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/dineniro/floor.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">DineNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Restaurant operations from the floor plan to the paid bill.</span>
+        <span class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/CSB2.0" data-open="csb" aria-haspopup="dialog">
-        <div><h3>CSB 2.0</h3><span class="kind">Campus community platform</span></div>
-        <div class="desc"><p>Unifies students, faculty and administrators. Built with Team Redemption by forking and heavily optimizing an existing codebase: end-to-end type safety, data caching and an embedded AI assistant.</p><span class="stack">Full-stack, type safety, AI assistant</span></div>
-        <span class="yr">2025</span>
+      <li><a class="w" href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/shopniro/tour.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">ShopNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
+        <span class="w-line">A multi-vendor marketplace with local payments and delivery riders.</span>
+        <span class="tags"><span>Bun</span><span>TypeScript</span><span>PostgreSQL</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/LibraryManager" data-open="bookverse" aria-haspopup="dialog">
-        <div><h3>BookVerse</h3><span class="kind">Library management</span></div>
-        <div class="desc"><p>Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><span class="stack">JavaFX, Gradle</span></div>
-        <span class="yr">2025</span>
+      <li><a class="w" href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/gocart/home.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">GoCart</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Multi-vendor e-commerce with the rules in the database.</span>
+        <span class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/Bounce-Classic" data-open="bounce" aria-haspopup="dialog">
-        <div><h3>Bounce Classic</h3><span class="kind">Retro game recreation</span></div>
-        <div class="desc"><p>A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><span class="stack">C++, iGraphics, OpenGL</span></div>
-        <span class="yr">2025</span>
+      <li><a class="w" href="https://github.com/Kairo-2081/CSB2.0" data-open="csb" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/csb/home.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">CSB 2.0</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2025</span></span>
+        <span class="w-line">Ten campus services behind one BUET sign-in.</span>
+        <span class="tags"><span>Full-stack</span><span>PL/pgSQL</span><span>Groq</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
+      </a></li>
+      <li><a class="w" href="https://github.com/Kairo-2081/LibraryManager" data-open="bookverse" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/bookverse/dashboard.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">BookVerse</span><span class="w-yr">2025</span></span>
+        <span class="w-line">A JavaFX library system with fines and a chat room.</span>
+        <span class="tags"><span>Java</span><span>JavaFX</span><span>Gradle</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
+      </a></li>
+      <li><a class="w" href="https://github.com/Kairo-2081/Bounce-Classic" data-open="bounce" aria-haspopup="dialog">
+        <span class="w-img"><img src="assets/projects/bounce/menu.jpg" alt="" loading="lazy"></span>
+        <span class="w-body"><span class="w-top"><span class="w-name">Bounce Classic</span><span class="w-yr">2025</span></span>
+        <span class="w-line">A C++ ball platformer with 80 levels.</span>
+        <span class="tags"><span>C++</span><span>iGraphics</span><span>OpenGL</span></span>
+          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
+        </span>
       </a></li>
     </ul>
-  </div>
-</section>
+    <p class="hint">Select a project for a walkthrough with demos.</p>
+  </section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="sh"><h2>About</h2><p>Student, builder and teacher.</p></div>
-    <div class="about">
-      <div class="text">
-        <p>I'm a Computer Science and Engineering student at BUET. Right now I'm building LiveNiro, an open-source GitHub Action that shows any project running in its own README, and DineNiro, a restaurant operations platform.</p>
-        <p>Before that came ShopNiro, an open-source multi-vendor marketplace with local payments and an AI shopping assistant. I tend to learn things by building them: a library system in JavaFX, a retro game in C++ on OpenGL, marketplaces from scratch, and a campus platform I forked and heavily optimized with Team Redemption.</p>
-        <p>I also compete in case-solving events and hackathons, and I teach math, physics and computer science to students at every level.</p>
-      </div>
-      <div>
-        <h4>Experience</h4>
-        <ul class="tl">
-          <li><span class="when">Aug 2026 – now</span><div><h3>Achieve EdTech</h3><div class="role">Online instructor and question setter</div><p>Records problem-solving masterclasses that break engineering admission problems into conceptual steps, and sets Mathematics and Physics questions for the preparation batch.</p></div></li>
-          <li><span class="when">2025 – now</span><div><h3>Independent</h3><div class="role">Private tutor and admission mentor</div><p>Tutors individuals and batches in Mathematics, Physics, Chemistry and Science up to SSC level, and coaches admission candidates on preparation strategy.</p></div></li>
-          <li><span class="when">2025 – 2026</span><div><h3>Independent</h3><div class="role">Computer science instructor</div><p>Taught a first-year Computer Science course to a student enrolled at UCLA.</p></div></li>
-        </ul>
-        <h4>Education</h4>
-        <ul class="tl">
-          <li><span class="when">2025 – 2029</span><div><h3>Bangladesh University of Engineering and Technology</h3><div class="role">BSc in Computer Science and Engineering</div></div></li>
-          <li><span class="when">2022 – 2024</span><div><h3>Barishal Cadet College</h3><div class="role">HSC, Science</div><p>GPA 5.00, 1st place in the Barishal Board. House Cultural Prefect, peer tutor, and champion team member in the inter-house volleyball competition.</p></div></li>
-          <li><span class="when">2020 – 2022</span><div><h3>Barishal Cadet College</h3><div class="role">SSC, Science</div><p>GPA 5.00, 4th place in the Barishal Board.</p></div></li>
-        </ul>
-        <h4>Recognition</h4>
-        <ul class="tl">
-          <li><span class="when">2026</span><div><h3>Grand Finalist, BUET ME Mechathon</h3><p>Top 8 of 25 teams, tackling NASA's space debris removal problem.</p></div></li>
-          <li><span class="when">2025</span><div><h3>Grand Finalist, BUET CSE Hackathon</h3><p>Top 8 of 20 teams, with a cross-university student networking platform.</p></div></li>
-          <li><span class="when">2024</span><div><h3>4th Place, Bangladesh Physics Olympiad</h3><p>Divisional round.</p></div></li>
-          <li><span class="when">2022</span><div><h3>Finalist, International Youth Math Challenge</h3><p>International round.</p></div></li>
-          <li><span class="when">2022</span><div><h3>1st Runner-Up, Bangladesh Biology Olympiad</h3><p>Divisional round.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="blk" id="experience">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><span><b>Online instructor and question setter</b>, Achieve EdTech</span><span class="sub">Problem-solving masterclasses and Mathematics and Physics questions for engineering admission.</span><span class="when now-tag">Now</span></li>
+      <li><span><b>Private tutor and admission mentor</b>, independent</span><span class="sub">Mathematics, Physics, Chemistry and Science up to SSC level, and admission strategy.</span><span class="when">2025 – now</span></li>
+      <li><span><b>Computer science instructor</b>, independent</span><span class="sub">Taught a first-year Computer Science course to a student at UCLA.</span><span class="when">2025 – 2026</span></li>
+    </ul>
+  </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sh"><h2>Skills</h2><p>Full-stack web, e-commerce, desktop apps, game development, and data structures and algorithms.</p></div>
-    <dl class="skills">
-      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C++, C, SQL and PL/pgSQL, Bash, LaTeX</dd></div>
-      <div><dt>Frontend and desktop</dt><dd>React, Vite, Tailwind CSS, Radix UI, TanStack Query, React Router, Motion, Leaflet, JavaFX, iGraphics, OpenGL</dd></div>
-      <div><dt>Backend and data</dt><dd>Node.js, Bun, Express, PostgreSQL, Supabase, Firebase, Zod, JWT, Sentry</dd></div>
-      <div><dt>Payments and email</dt><dd>bKash, Nagad, SSLCOMMERZ, Resend</dd></div>
-      <div><dt>AI and testing</dt><dd>Gemini API, Groq, Playwright, JUnit, Lighthouse</dd></div>
-      <div><dt>Ship and run</dt><dd>Docker, GitHub Actions, Vercel, Render, Capacitor, Electron, FFmpeg, Tailscale, Gradle</dd></div>
+  <section class="blk" id="education">
+    <h2>Education</h2>
+    <ul class="rows">
+      <li><span><b>BSc in Computer Science and Engineering</b>, BUET</span><span class="when">2025 – 2029</span></li>
+      <li><span><b>HSC, Science</b>, Barishal Cadet College</span><span class="sub">GPA 5.00, 1st place in the Barishal Board.</span><span class="when">2022 – 2024</span></li>
+      <li><span><b>SSC, Science</b>, Barishal Cadet College</span><span class="sub">GPA 5.00, 4th place in the Barishal Board.</span><span class="when">2020 – 2022</span></li>
+    </ul>
+  </section>
+
+  <section class="blk" id="recognition">
+    <h2>Recognition</h2>
+    <ul class="rows">
+      <li><span><b>Grand Finalist</b>, BUET ME Mechathon</span><span class="sub">Top 8 of 25 teams, on NASA's space debris removal problem.</span><span class="when">2026</span></li>
+      <li><span><b>Grand Finalist</b>, BUET CSE Hackathon</span><span class="sub">Top 8 of 20 teams, with a cross-university networking platform.</span><span class="when">2025</span></li>
+      <li><span><b>4th Place</b>, Bangladesh Physics Olympiad</span><span class="when">2024</span></li>
+      <li><span><b>Finalist</b>, International Youth Math Challenge</span><span class="when">2022</span></li>
+      <li><span><b>1st Runner-Up</b>, Bangladesh Biology Olympiad</span><span class="when">2022</span></li>
+    </ul>
+  </section>
+
+  <section class="blk" id="stack">
+    <h2>Stack</h2>
+    <dl class="stack">
+      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C++, C, SQL, Bash</dd></div>
+      <div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, TanStack Query, JavaFX, OpenGL</dd></div>
+      <div><dt>Backend and data</dt><dd>Node.js, Bun, Express, PostgreSQL, Supabase, Firebase</dd></div>
+      <div><dt>Ship and run</dt><dd>Docker, GitHub Actions, Vercel, Render, Capacitor, Electron</dd></div>
     </dl>
-  </div>
-</section>
+  </section>
 
-<section id="teaching">
-  <div class="wrap">
-    <div class="sh"><h2>Teaching</h2><p>Three years of mentoring, from cadet college juniors to engineering admission candidates.</p></div>
-    <div class="teach">
-      <div>
-        <blockquote>Clarity that lasts, not answers to memorize.</blockquote>
-        <p class="text">I've mentored students for over three years, from juniors at Barishal Cadet College to engineering admission candidates aiming for the country's top universities. I break hard problems into conceptual steps, because strong fundamentals matter in the classroom as much as they do in code.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Subjects</dt><dd>Mathematics, Physics, Chemistry, General Science, Computer Science</dd></div>
-        <div><dt>Students</dt><dd>Individuals and batches, admission candidates, a first-year UCLA student</dd></div>
-        <div><dt>Platform</dt><dd>Achieve EdTech: masterclasses, YouTube lessons, question setting</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="sh"><h2>Contact</h2><p>Email is the fastest way to reach me.</p></div>
-    <div class="c-main">
-    <p class="big">Have a project that needs another builder?</p>
-    <p class="text">I'm open to technical collaborations, internships and hackathon teams.</p>
+  <section class="blk contact" id="contact">
+    <h2>Contact</h2>
+    <p>Have a project that needs another builder? I'm open to technical collaborations, internships and hackathon teams.</p>
     <a class="email" id="email" href="mailto:rayans2081@gmail.com">rayans2081@gmail.com</a>
-    <div class="c-row">
-      <button class="btn" id="copy" type="button">Copy email</button>
-      <a class="btn" href="https://github.com/Kairo-2081">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/kairo2081/">LinkedIn</a>
-      <span class="say" id="say" role="status" aria-live="polite"></span>
-    </div>
-    </div>
-  </div>
-</section>
+    <p class="links"><button id="copy" type="button">Copy email</button><a href="https://github.com/Kairo-2081">GitHub ↗</a><a href="https://www.linkedin.com/in/kairo2081/">LinkedIn ↗</a><span class="say" id="say" role="status" aria-live="polite"></span></p>
+  </section>
 </main>
+
+<footer><div class="col"><span>© 2026 Raian Rashid Mayel</span><span>Dhaka, Bangladesh</span></div></footer>
 
 <dialog class="proj" id="project" aria-labelledby="p-title" tabindex="-1">
   <div class="p-head">
@@ -948,13 +936,6 @@ html.locked { overflow: hidden; }
  }
 }
 </script>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Raian Rashid Mayel</span>
-    <span>Dhaka, Bangladesh</span>
-  </div>
-</footer>
 
 <script>
 (function () {
