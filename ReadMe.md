@@ -51,9 +51,9 @@ These are real captures of `index.html` rendered in Chromium at 1440 px wide, in
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-skills.jpg" />
-<img src="./.github/assets/readme/portfolio-skills-light.jpg" alt="Skills section grouped into languages, web, data, desktop and graphics, integrations and foundations" width="100%" />
+<img src="./.github/assets/readme/portfolio-skills-light.jpg" alt="Skills section grouped into languages, frontend and desktop, backend and data, payments and email, AI and testing, and ship and run" width="100%" />
 </picture>
-<p><b>Skills.</b> Six groups, from languages to integrations.</p>
+<p><b>Skills.</b> Six groups, from languages to shipping.</p>
 </td>
 </tr>
 <tr>
@@ -96,7 +96,7 @@ Captured at 390 x 844. The section navigation wraps and the project rows stack.
 | --- | --- | --- |
 | Hero | Name, tagline, introduction | Links to GitHub and to the email address, plus a facts list: now, studying, focus, also |
 | 01 | About | Experience and education |
-| 02 | Skills | Languages, web, data, desktop and graphics, integrations, foundations |
+| 02 | Skills | Languages, frontend and desktop, backend and data, payments and email, AI and testing, ship and run |
 | 03 | Work | Seven selected projects with a short description, stack tags and a link each |
 | 04 | Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
 | 05 | Contact | Email with a copy button, GitHub and LinkedIn |
