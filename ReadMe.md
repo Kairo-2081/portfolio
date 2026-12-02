@@ -67,14 +67,14 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-experience.jpg" />
 <img src="./.github/assets/readme/portfolio-experience-light.jpg" alt="Experience and education as timelines with descriptions and key points, then recognition grouped by university and olympiads" width="100%" />
 </picture>
-<p><b>Experience to recognition.</b> Timelines with details, and awards grouped with older results behind a toggle.</p>
+<p><b>Experience.</b> Dates on the left, each role on the right, with current roles marked.</p>
 </td>
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-contact.jpg" />
-<img src="./.github/assets/readme/portfolio-contact-light.jpg" alt="Stack in four lines, then the contact line with the email address and copy, GitHub and LinkedIn buttons" width="100%" />
+<img src="./.github/assets/readme/portfolio-contact-light.jpg" alt="Stack in four columns of tools with their icons, then the contact panel with the email address and Copy email, GitHub and LinkedIn buttons" width="100%" />
 </picture>
-<p><b>Stack and contact.</b> Four lines of tools, then the email address.</p>
+<p><b>Stack and contact.</b> Four columns of tools with their icons, then the contact panel.</p>
 </td>
 </tr>
 </table>
@@ -111,7 +111,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
 | Education | BUET with its grand finals, and HSC and SSC at Barishal Cadet College with board positions and roles |
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
-| Stack | Languages, frontend, backend and data, ship and run |
+| Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 
 ## How it works
