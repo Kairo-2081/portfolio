@@ -1085,13 +1085,24 @@ html.locked { overflow: hidden; }
     if (runStatus) { done(runStatus); return; }
     runWaiters.push(done);
     if (runWaiters.length > 1) return;
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-    function finish(v) { clearTimeout(timer); runStatus = v; var w = runWaiters; runWaiters = []; w.forEach(function (f) { f(v); }); }
-    fetch("https://img.shields.io/website.json?url=" + encodeURIComponent(HEALTH) + "&up_message=online&down_message=offline", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
-      .then(function (j) { var v = String(j.message || j.value || "").toLowerCase(); finish(v === "online" || v === "offline" ? v : "unknown"); })
-      .catch(function () { finish("unknown"); });
+    function timed(url, ms) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+      return fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+    }
+    function finish(v) { runStatus = v; var w = runWaiters; runWaiters = []; w.forEach(function (f) { f(v); }); }
+    // Ask the launcher itself first: it allows cross-origin checks, so the answer is live.
+    // If that fails (PC off, or an older launcher without CORS), fall back to shields.io's cached check.
+    timed(HEALTH, 5000)
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (body) { if (body.trim() === "ok") finish("online"); else throw new Error("not ok"); })
+      .catch(function () {
+        timed("https://img.shields.io/website.json?url=" + encodeURIComponent(HEALTH) + "&up_message=online&down_message=offline", 6000)
+          .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+          .then(function (j) { var v = String(j.message || j.value || "").toLowerCase(); finish(v === "online" || v === "offline" ? v : "unknown"); })
+          .catch(function () { finish("unknown"); });
+      });
   }
 
   function applyLive(p, slug) {
