@@ -108,7 +108,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Introduction | Portrait, name, role, availability and Dhaka time, two short paragraphs, email, GitHub and LinkedIn, and three stats |
 | Work | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
 | Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
-| Education | BUET (admission rank, grade, grand finals), and HSC and SSC at Barishal Cadet College with board positions and roles |
+| Education | BUET with its grand finals, and HSC and SSC at Barishal Cadet College with board positions and roles |
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
 | Stack | Languages, frontend, backend and data, ship and run |
 | Contact | Email with a copy button, GitHub and LinkedIn |
