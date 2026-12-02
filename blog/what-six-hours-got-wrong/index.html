@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
+<meta name="description" content="Auditing our own competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
 <title>What a six-hour design got wrong · Raian Rashid Mayel</title>
 <meta name="theme-color" content="#12100e">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What a six-hour design got wrong · Raian Rashid Mayel">
-<meta property="og:description" content="Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
+<meta property="og:description" content="Auditing our own competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,71 +35,199 @@
 <article class="post">
   <p class="kicker">CASCADE · Part 5 of 5</p>
   <h1>What a six-hour design got wrong</h1>
-  <p class="dek">Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.</p>
+  <p class="dek">Auditing our own competition entry against primary sources, and taking an honest look at recycling debris in orbit.</p>
   <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
   <div class="prose">
-<p>Six hours is not much time to design a spacecraft fleet. Months later, I went back through everything we wrote and checked it against primary sources. This post covers what failed that check, what held up, and the part I'm most invested in: recycling debris in orbit.</p>
+<p class="lede">Six hours is not much time to design a fleet of spacecraft. We made the grand final with CASCADE, and I'm proud of that. Months later I went back through everything we'd written, the report, the slides, the speeches and the shared notes, and checked every claim against a primary source. This post covers what failed that check, what survived it, how we went wrong, and the part of the design I'm most invested in: recycling debris in orbit.</p>
 
-<h2>Where our notes went wrong</h2>
-<p>We researched quickly, with search engines and AI assistants, and pasted a lot into shared notes. Some of it was confident and wrong. The clearest example was our reference list. One "NASA report on electrodynamic tethers" turned out to be a paper about ground-control software. Another NASA link led to a page that doesn't exist. None of us opened them on the day. The rule I take away: <strong>open every source you cite, and quote numbers only from pages you've opened.</strong></p>
+<h2>How the errors got in</h2>
 
-<p>These are the corrections, all made in the earlier parts of this series:</p>
+<p>The rules let us use the internet freely, and we did. We researched quickly with search engines and AI assistants and pasted the results into a shared notes file. Then the report, slides and speeches were written from those notes. That workflow is fast, and it's also how mistakes spread:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 280" role="img" aria-label="How errors spread: a confident claim is pasted into shared notes, copied into the report, slides and speech, and never opened at its source; the fix is to open each source and keep one verified fact sheet that everything else draws from">
+  <defs><marker id="w-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="w-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">One unchecked note, copied three times, becomes three errors</text>
+  <text class="q" x="24" y="58">What we did</text>
+  <rect class="box" x="24" y="68" width="150" height="56" rx="8"/><text class="t" x="36" y="92">Fast research</text><text class="s" x="36" y="110">search, AI answers</text>
+  <rect class="box" x="204" y="68" width="150" height="56" rx="8"/><text class="t" x="216" y="92">Shared notes</text><text class="s" x="216" y="110">pasted, not opened</text>
+  <rect class="box" x="384" y="68" width="312" height="56" rx="8"/><text class="t" x="396" y="92">Report, slides, speeches</text><text class="s" x="396" y="110">each copying, each drifting: 13,500 t became 130,000 t</text>
+  <path class="ln" d="M174 96H204" marker-end="url(#w-ah)"/><path class="ln" d="M354 96H384" marker-end="url(#w-ah)"/>
+  <text class="a" x="24" y="166">What I'd do now</text>
+  <rect class="box" x="24" y="176" width="150" height="80" rx="8"/><text class="t" x="36" y="200">Research</text><text class="s" x="36" y="218">any tool you like</text>
+  <rect class="hot" x="204" y="176" width="180" height="80" rx="8"/><text class="t" x="216" y="200">Open every source</text><text class="s" x="216" y="218">one verified fact sheet:</text><text class="s" x="216" y="236">number, unit, link, date</text>
+  <rect class="box" x="414" y="176" width="282" height="80" rx="8"/><text class="t" x="426" y="200">Everything else</text><text class="s" x="426" y="218">quotes the fact sheet,</text><text class="s" x="426" y="236">never the raw notes</text>
+  <path class="lnacc" d="M174 216H204" marker-end="url(#w-ac)"/><path class="lnacc" d="M384 216H414" marker-end="url(#w-ac)"/>
+</svg>
+<figcaption><b>Figure 1.</b> The failure was in our process, not in any one tool. A single verified fact sheet would have prevented almost every correction in this post.</figcaption>
+</figure>
+
+<p>The clearest example was our reference list. Our Round 1 report cited eleven sources. When I opened every one of them:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 200" role="img" aria-label="Audit of eleven submitted references: two confirmed, one led to an unrelated report, one returned page not found, one would not load, two could not be confirmed, four plausible but unopened at the time">
+  <text class="T" x="24" y="30">Only 2 of our 11 references were checked and correct</text>
+  <rect class="bar" x="24" y="56" width="120" height="40" rx="4"/>
+  <rect class="ink" x="146" y="56" width="58" height="40" rx="4" fill-opacity=".85"/>
+  <rect class="ink" x="206" y="56" width="58" height="40" rx="4" fill-opacity=".6"/>
+  <rect class="ink" x="266" y="56" width="58" height="40" rx="4" fill-opacity=".4"/>
+  <rect class="bar2" x="326" y="56" width="120" height="40" rx="4"/>
+  <rect class="box" x="448" y="56" width="248" height="40" rx="4"/>
+  <text class="s" x="84" y="80" text-anchor="middle">2 correct</text>
+  <text class="s" x="572" y="80" text-anchor="middle">4 plausible, not opened at the time</text>
+  <text class="s" x="386" y="80" text-anchor="middle">2 unconfirmable</text>
+  <text class="t" x="24" y="130">Correct:</text><text class="s" x="96" y="130">both ESA pages</text>
+  <text class="t" x="24" y="152">Wrong paper:</text><text class="s" x="120" y="152">a "NASA tether report" that is about ground-control software</text>
+  <text class="t" x="24" y="174">Dead:</text><text class="s" x="70" y="174">one NASA link returns "page not found"; one ESA link won't load at all</text>
+</svg>
+<figcaption><b>Figure 2.</b> An audit of the reference list we submitted. The three middle blocks are the wrong paper and the two dead links. Every source in this blog series is one I've opened, and each post lists its own at the bottom.</figcaption>
+</figure>
+
+<p>None of us opened those links on the day. The rule I take from it: <strong>open every source you cite, and quote numbers only from pages you've read.</strong> It costs minutes. Not doing it costs credibility in front of the judges.</p>
+
+<h2>What we got wrong, and what's true</h2>
+
+<p>Every row here is corrected in the earlier parts of this series:</p>
+
 <div class="wide"><table>
-  <thead><tr><th>We said</th><th>What's true</th></tr></thead>
+  <thead><tr><th>We said</th><th>What's true</th><th>Corrected in</th></tr></thead>
   <tbody>
-    <tr><td>130 million untracked fragments, "millimetre to metre", from NASA</td><td>An ESA model estimate, and only for 1 mm to 1 cm; now about 230 million</td></tr>
-    <tr><td>13,500 t of LEO debris (and 130,000 t in one speech)</td><td>More than 14,000 t of all objects in all orbits, working satellites included</td></tr>
-    <tr><td>Grapple band grips aluminium by "magnetic friction"</td><td>Eddy currents slow spin; grip comes from the wrap and electroadhesion</td></tr>
-    <tr><td>A long tether "eliminates" spin</td><td>It slows spin; the momentum leaves only when the weight is released</td></tr>
-    <tr><td>Tether power is free</td><td>It comes out of the orbit, and the drone has to climb back up</td></tr>
-    <tr><td>Separation steers the drone to its next target</td><td>A small trim, not a replacement for an engine</td></tr>
-    <tr><td>Lasers push debris with photon momentum</td><td>Ablation does the pushing; light pressure is negligible</td></tr>
-    <tr><td>A solar furnace at 700°C melts aluminium and titanium</td><td>Aluminium melts at 660°C, titanium at about 1,668°C</td></tr>
+    <tr><td>130 million untracked fragments, "millimetre to metre class", from NASA</td><td>An ESA model estimate for 1 mm–1 cm only; now about 230 million</td><td>Part 1</td></tr>
+    <tr><td>13,500 t of LEO debris (130,000 t in one speech)</td><td>More than 17,600 t of all objects in all orbits, working satellites included</td><td>Part 1</td></tr>
+    <tr><td>Grapple band grips aluminium by "magnetic friction"</td><td>Eddy currents slow a spin; grip comes from the wrap and electroadhesion</td><td>Part 2</td></tr>
+    <tr><td>A long tether "eliminates" spin</td><td>It slows spin; momentum only leaves if the weight is released</td><td>Part 2</td></tr>
+    <tr><td>Tether power is free</td><td>It comes out of the orbit; the drone pays back its share of the altitude</td><td>Part 3</td></tr>
+    <tr><td>"Infinite fuel" from debris</td><td>A share of the propellant, limited by alloys, cutting and power</td><td>Part 3</td></tr>
+    <tr><td>Detaching steers the drone, no propellant spent</td><td>A trim worth up to about 1 m/s; transfers need tens to hundreds</td><td>Part 3</td></tr>
+    <tr><td>Lasers push debris with photon momentum</td><td>Ablation recoil does it, thousands of times more strongly</td><td>Part 4</td></tr>
+    <tr><td>A solar furnace at 700°C melts aluminium and titanium</td><td>Aluminium melts at 660°C, titanium at about 1,668°C</td><td>Below</td></tr>
+    <tr><td>Debris worth $570 billion to $1.2 trillion</td><td>No source I could find; dropped</td><td>Below</td></tr>
+    <tr><td>Reactor supplies 60% of mothership power, solar 40%</td><td>A number we made up for the speech; dropped</td><td>Part 1</td></tr>
   </tbody>
 </table></div>
 
+<p>Most of these share a pattern. Each one removes a cost from the claim it's attached to: "free" power, "infinite" fuel, "no thruster fired". Good engineering writing names the cost next to the benefit. Ours named the benefit and left the cost out.</p>
+
 <h2>What held up</h2>
-<ul>
-  <li><strong>The target rate.</strong> Removing about five large objects a year, the NASA result from Part 1, is the right goal. It's far easier to defend than "clear all debris".</li>
-  <li><strong>Sorting before spending fuel.</strong> Sort first, then send the cheapest suitable tool.</li>
-  <li><strong>Two harpoons that cancel each other's recoil.</strong> Plain momentum conservation.</li>
-  <li><strong>Contactless detumbling</strong>, by eddy currents or by laser, both backed by published research.</li>
-  <li><strong>Solid metal as propellant.</strong> Metal plasma thrusters already exist and have been tested.</li>
-  <li><strong>Building in generations</strong>, so each piece is proven before the next one depends on it.</li>
-</ul>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Scorecard: ideas that held up and ideas that needed fixing">
+  <text class="T" x="24" y="30">The architecture survived; some physics needed fixing</text>
+  <rect class="hot" x="24" y="48" width="328" height="236" rx="10"/>
+  <text class="t" x="40" y="74">Held up</text>
+  <text class="s" x="40" y="100">Target rate: ~5 large objects a year (NASA)</text>
+  <text class="s" x="40" y="124">Sort before spending propellant</text>
+  <text class="s" x="40" y="148">Opposed harpoons cancel recoil</text>
+  <text class="s" x="40" y="172">Contactless detumbling: eddy and laser</text>
+  <text class="s" x="40" y="196">Solid metal as thruster propellant</text>
+  <text class="s" x="40" y="220">Separate motherships for separate jobs</text>
+  <text class="s" x="40" y="244">Build in generations, solar first</text>
+  <text class="s" x="40" y="268">Humans approve every capture call</text>
+  <rect class="box" x="368" y="48" width="328" height="236" rx="10"/>
+  <text class="t" x="384" y="74">Needed fixing</text>
+  <text class="s" x="384" y="100">Grip mechanism of the grapple band</text>
+  <text class="s" x="384" y="124">"Eliminating" spin with a tether</text>
+  <text class="s" x="384" y="148">Energy cost of tether power</text>
+  <text class="s" x="384" y="172">Momentum navigation as an engine</text>
+  <text class="s" x="384" y="196">Photon pressure for lasers</text>
+  <text class="s" x="384" y="220">Melting titanium in a solar furnace</text>
+  <text class="s" x="384" y="244">Unsourced market value</text>
+  <text class="s" x="384" y="268">Debris counts and mass</text>
+</svg>
+<figcaption><b>Figure 3.</b> The design held up better than our wording of it. Every fix on the right is a correction to a claim, not a change to the architecture.</figcaption>
+</figure>
 
 <h2>Recycling in orbit</h2>
-<p>I designed the Recycling mothership. This is where our pitch was most ambitious, so it needs the most care.</p>
+
+<p>I designed the Recycling mothership. This is where our pitch was most ambitious, so it gets the most careful treatment here. The idea: instead of burning every captured object up in the atmosphere, keep the useful metal in orbit and turn it into things the fleet, and eventually other operators, would otherwise launch from Earth.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 330" role="img" aria-label="Recycling pipeline: captured debris is sorted; aluminium goes to a solar furnace, is cast into rods and finished by additive friction stir deposition into fuel rods and parts; titanium is cut and stored; non-metals are ground and sintered into shielding blocks; hazardous items are made safe or deorbited">
+  <defs><marker id="rc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Sort first, then each material gets its own path</text>
+  <rect class="box" x="24" y="132" width="130" height="72" rx="8"/><text class="t" x="36" y="158">Captured</text><text class="s" x="36" y="176">debris arrives</text><text class="s" x="36" y="192">from chasers</text>
+  <rect class="box" x="184" y="132" width="110" height="72" rx="8"/><text class="t" x="196" y="158">Sort</text><text class="s" x="196" y="176">by material</text><text class="s" x="196" y="192">and hazard</text>
+  <rect class="hot" x="324" y="52" width="372" height="64" rx="8"/><text class="t" x="336" y="76">Aluminium</text><text class="s" x="336" y="96">Solar furnace (660°C) → cast → AFSD → fuel rods, parts</text>
+  <rect class="box" x="324" y="128" width="372" height="48" rx="8"/><text class="t" x="336" y="150">Titanium, steel</text><text class="s" x="460" y="150">cut and stored; too hot to melt here</text>
+  <rect class="box" x="324" y="188" width="372" height="64" rx="8"/><text class="t" x="336" y="212">Carbon fibre, ceramic, glass, plastic</text><text class="s" x="336" y="232">Ground up → sintered below melting → shielding blocks</text>
+  <rect class="box" x="324" y="264" width="372" height="48" rx="8"/><text class="t" x="336" y="286">Hazards</text><text class="s" x="420" y="286">leftover propellant, batteries: made safe</text>
+  <path class="ln" d="M154 168H184" marker-end="url(#rc-ah)"/>
+  <path class="ln" d="M294 168H310V84H324" marker-end="url(#rc-ah)"/><path class="ln" d="M310 152H324" marker-end="url(#rc-ah)"/><path class="ln" d="M310 168V220H324" marker-end="url(#rc-ah)"/><path class="ln" d="M310 220V288H324" marker-end="url(#rc-ah)"/>
+</svg>
+<figcaption><b>Figure 4.</b> The recycling pipeline as corrected. The competition version melted titanium too and didn't have a path for hazards.</figcaption>
+</figure>
 
 <h3>Melting metal with sunlight</h3>
-<p>Parabolic mirrors concentrate sunlight onto captured scrap. Aluminium, the most common structural metal in debris, melts at 660°C, which concentrated sunlight can reach without burning any propellant. Titanium can't be melted this way. It gets cut and stored, not melted. The furnace also stops working in Earth's shadow for a large part of every orbit, so it needs heat storage to keep going.</p>
+
+<p>A <strong>solar furnace</strong> uses mirrors to concentrate sunlight onto a small spot, and it burns no propellant. Aluminium is the most common structural metal in debris, and its low melting point is why the furnace works for it. Our design target was "above 700°C". That's enough for aluminium, and nowhere near enough for the rest:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 250" role="img" aria-label="Melting points: aluminium 660 C, copper 1085 C, titanium about 1668 C; the furnace design target of 700 C only clears aluminium">
+  <text class="T" x="24" y="30">A 700°C furnace melts aluminium and nothing else on the list</text>
+  <text class="q" x="24" y="50">Melting point, °C</text>
+  <line class="grid" x1="200" y1="64" x2="200" y2="200"/><line class="grid" x1="340" y1="64" x2="340" y2="200"/><line class="grid" x1="480" y1="64" x2="480" y2="200"/><line class="grid" x1="620" y1="64" x2="620" y2="200"/>
+  <text class="q" x="200" y="218" text-anchor="middle">0</text><text class="q" x="340" y="218" text-anchor="middle">600</text><text class="q" x="480" y="218" text-anchor="middle">1,200</text><text class="q" x="620" y="218" text-anchor="middle">1,800</text>
+  <text class="t" x="24" y="90">Aluminium</text><rect class="bar" x="200" y="76" width="154" height="24" rx="4"/><text class="s" x="372" y="93">660</text>
+  <text class="t" x="24" y="140">Copper (wiring)</text><rect class="bar2" x="200" y="126" width="253" height="24" rx="4"/><text class="s" x="461" y="143">1,085</text>
+  <text class="t" x="24" y="190">Titanium</text><rect class="bar2" x="200" y="176" width="389" height="24" rx="4"/><text class="s" x="597" y="193">~1,668</text>
+  <line class="lnacc" x1="363" y1="62" x2="363" y2="206"/><text class="a" x="370" y="240">furnace target ~700°C</text>
+</svg>
+<figcaption><b>Figure 5.</b> In our final we claimed the furnace would melt aluminium and titanium. Titanium needs more than twice that temperature, so in the corrected design it's cut and stored instead.</figcaption>
+</figure>
+
+<p>The furnace has the same weakness as solar arrays. For up to about 38% of every orbit at 500 km the station is in Earth's shadow (Part 1, Figure 6), and a furnace that goes cold for 35 minutes at a time either needs heat storage to ride through or has to process in batches during daylight.</p>
 
 <h3>Turning melt into parts</h3>
-<p>Molten aluminium is cast into feed rods and finished by <strong>additive friction stir deposition</strong>, a solid-state metal 3D printing process that stirs metal into place without fully melting it, which avoids typical casting defects. The rods go two ways: into Neumann Drives as propellant (Part 3), or into brackets, panels and shielding for later stations.</p>
+
+<p>Molten aluminium is cast into feed rods. The plan was then to finish them with <strong>additive friction stir deposition (AFSD)</strong>, a solid-state metal 3D-printing process. Instead of melting metal, it uses friction to make the feedstock soft and stirs it into place below its melting point. That avoids typical casting defects like porosity, and it tends to leave a fine-grained, forged-like structure. The output goes two ways:</p>
+<ul>
+  <li><strong>Fuel rods</strong> for the drones' Neumann Drives (Part 3). This is the loop that gives CASCADE its name.</li>
+  <li><strong>Structural parts</strong>, such as brackets, panels and shielding, for the fleet itself first, then possibly for other operators' stations.</li>
+</ul>
+<p>Our competition notes said AFSD makes parts "stronger than the original". That might be true for some alloys in some conditions, but I can't show it for recycled debris metal, so I've dropped the claim.</p>
 
 <h3>Using what isn't metal</h3>
-<p>In the final round we added a path for carbon fibre, ceramics and plastic, which earlier proposals ignored. That scrap is ground up and sintered below its melting point into dense blocks for radiation shielding. Shielding doesn't need pure material, so mixed waste is acceptable for it. Nobody has demonstrated sintering in microgravity yet; it needs a ground prototype first.</p>
+
+<p>In the final round we added a path that earlier proposals didn't have: carbon fibre, ceramics, glass and plastic. They can't be melted into anything useful in a solar furnace, but they don't need to be. Ground into powder and <strong>sintered</strong> (heated and pressed until the particles bond, below melting), mixed scrap becomes dense blocks for radiation and impact shielding. Shielding mainly needs mass and density, not purity. That was the slide titled <em>"Carbon Fibre. Ceramic. Plastic. We have a plan for all of it."</em>, and it's the recycling idea I like most. It's also the least proven: nobody has demonstrated sintering in microgravity, so it needs a ground prototype first, which is why our risk table scheduled it for Generation 2.</p>
 
 <h3>Who pays for it</h3>
-<p>Here we cut claims rather than fixed them. Our notes estimated the value of all debris at hundreds of billions of dollars, and I couldn't trace that to any source. The honest version: no market for propellant made in orbit exists today. Generation 1 would run on government payments for reducing collision risk. Selling recycled fuel and parts is a bet on in-orbit servicing growing over the next decade, not something to count on now.</p>
+
+<p>Here I'm cutting claims rather than fixing them. Our notes said all the debris in orbit is worth hundreds of billions of dollars. I couldn't trace that number to any source, so it's gone. An honest version of the business case looks like this:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Stage</th><th>Who pays</th><th>Confidence</th></tr></thead>
+  <tbody>
+    <tr><td>Generation 1</td><td>Government contracts for reducing collision risk; recycled aluminium offsets part of the fleet's own propellant</td><td>Plausible: governments already fund removal demonstrations</td></tr>
+    <tr><td>Generation 2</td><td>Selling printed parts, shielding and fuel to other operators in orbit</td><td>Speculative: no market for these exists today</td></tr>
+    <tr><td>Generation 3</td><td>A fleet that builds its own replacement drone parts from debris</td><td>Long-shot: depends on everything above working</td></tr>
+  </tbody>
+</table></div>
+
+<p>One idea from Round 1 that we dropped by the final was shipping recycled material to a lunar base. It shows up in our early diagram:</p>
 
 <figure>
 <img src="../images/ogs-round-one.jpg" alt="Early mission diagram: a scout spacecraft classifies debris, a collector captures it with an origami mechanism, an orbital processing station recycles it with a solar furnace, and materials go to a lunar base." width="1280" height="823" loading="lazy">
-<figcaption>Our Round 1 diagram. Origami capture and shipping material to a lunar base were both dropped by the final. Delivering to the Moon costs far more per kilogram than anything else in the plan.</figcaption>
+<figcaption><b>Figure 6.</b> Our Round 1 diagram, from when the project was still called the Orbital Guardian System. Origami capture and lunar delivery were both gone by the final. Getting material from LEO to the Moon costs a large extra Δv for every kilogram, which wipes out the saving from not launching it from Earth.</figcaption>
 </figure>
 
 <h2>What I'd do differently</h2>
+
 <ol>
-  <li>Check the numbers before writing a word of the pitch. One shared, verified fact sheet would have prevented every row in the table above.</li>
-  <li>Be honest about costs early. Every "free" energy source in our design had a cost we only named later.</li>
-  <li>Present half as many subsystems, each defended better. The judges asked about physics, not about how many features we had.</li>
+  <li><strong>Build the fact sheet first.</strong> One page of verified numbers with links, before anyone writes a slide. Every correction in this post traces back to skipping that.</li>
+  <li><strong>Name the cost beside every benefit.</strong> If a sentence says "free", "infinite" or "no propellant", ask what it's actually paid with.</li>
+  <li><strong>Fewer subsystems, defended better.</strong> The judges asked about physics, not about how many features we had. Three ideas we could fully defend would have beaten eight we could partly defend.</li>
+  <li><strong>Keep the honest risk table.</strong> The slide we titled "What we need to be real about" was the best thing in our deck. That habit should have been applied to every slide, not saved for the last one.</li>
 </ol>
 
-<p>Even so, we reached the grand final, and the core idea still holds up: a fleet that sorts debris, captures only what's worth it, and turns some of it into its own fuel.</p>
+<h2>Where this leaves CASCADE</h2>
+
+<p>Take away the overstated claims and what's left is still a good design. It's a fleet that keeps working without trips back to Earth. It sorts debris before spending propellant on it, captures only what's worth catching, slows tumblers without touching them, gets some power from the orbit and some fuel from its targets, and turns part of what it collects into shielding and parts. Each piece is backed by published research. None of it has flown together yet. That's an honest place for a six-hour design to end up, and I'd rather publish that version than the one we pitched.</p>
+
+<p>Thanks to Ruhul, Abrar and Dipro for six hours I'd happily do again.</p>
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA Space Debris Office, Space environment statistics</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../nudging-debris-with-light/"><span>Previous</span><b>Nudging debris with light: laser ablation and de-tumbling</b></a></nav>
 </article>
 </main>
