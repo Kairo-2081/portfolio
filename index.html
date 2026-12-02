@@ -184,7 +184,8 @@ html.locked { overflow: hidden; }
 .x svg { width: 18px; height: 18px; }
 .p-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 44px); padding: clamp(22px, 3vw, 40px); }
 .screen { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; }
-.screen video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.screen video, .screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.screen [hidden] { display: none; }
 .steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; }
 .steps button { display: grid; grid-template-columns: 30px 1fr; gap: 14px; width: 100%; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--soft); font: inherit; text-align: left; cursor: pointer; }
 .steps button:hover { background: var(--accent-soft); }
@@ -193,8 +194,8 @@ html.locked { overflow: hidden; }
 .steps button[aria-selected="true"] .n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .steps b { display: block; font-weight: 600; font-size: 16px; color: inherit; }
 .steps small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.p-info > p { color: var(--soft); }
-.p-info > p + p { margin-top: 14px; }
+#p-paras p { color: var(--soft); }
+#p-paras p + p { margin-top: 14px; }
 .p-info h3 { font-size: 15px; font-weight: 500; color: var(--muted); margin: 28px 0 4px; }
 .feat { list-style: none; margin: 0; padding: 0; }
 .feat li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft); }
@@ -210,8 +211,10 @@ html.locked { overflow: hidden; }
 .live-btn[data-state="online"] { background: var(--live); color: var(--live-ink); }
 .live-btn[data-state="online"]:hover { background: var(--live); filter: brightness(1.08); }
 .live-btn[data-state="online"] .dot { background: var(--live-ink); box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); animation: ping 1.8s infinite; }
-.live-btn[data-state="offline"] { background: transparent; color: var(--muted); border-color: var(--line); cursor: not-allowed; }
-.live-btn[data-state="offline"] .dot { opacity: .6; }
+.live-btn[data-state="web"] { background: var(--live); color: var(--live-ink); }
+.live-btn[data-state="web"]:hover { background: var(--live); filter: brightness(1.08); }
+.live-btn[data-state="offline"], .live-btn[data-state="none"] { background: transparent; color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.live-btn[data-state="offline"] .dot, .live-btn[data-state="none"] .dot { opacity: .6; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 currentColor; } 80%, 100% { box-shadow: 0 0 0 7px transparent; } }
 @media (prefers-reduced-motion: reduce) { .live-btn[data-state="online"] .dot { animation: none; } }
 .live-note { margin: 0; max-width: 34ch; text-align: right; font-size: 13px; line-height: 1.45; color: var(--muted); }
@@ -286,7 +289,7 @@ html.locked { overflow: hidden; }
 
 <section id="work">
   <div class="wrap">
-    <div class="sh"><h2>Selected work</h2><p>What I'm building now, then earlier projects from 2025 and 2026. Each one links to its repository.</p></div>
+    <div class="sh"><h2>Selected work</h2><p>What I'm building now, then earlier projects from 2025 and 2026. Open any project for a walkthrough.</p></div>
     <div class="feature">
       <a class="card" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro" aria-haspopup="dialog">
         <span class="kind">Open-source GitHub Action</span>
@@ -294,35 +297,35 @@ html.locked { overflow: hidden; }
         <p>Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p>
         <div class="foot"><span>GitHub Actions, Bash, MIT license</span><span class="go">Open walkthrough</span></div>
       </a>
-      <a class="card" href="https://github.com/Kairo-2081/DineNiro">
+      <a class="card" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro" aria-haspopup="dialog">
         <span class="kind">Restaurant operations SaaS</span>
         <h3>DineNiro</h3>
         <p>One workspace for the owner, floor, kitchen and till: seating, a kitchen display, split bills across cash, card, bKash and Nagad, and reports that match the till. Each restaurant is approved before it trades, and double-booked tables and cross-restaurant data leaks are blocked by PostgreSQL constraints, not just the UI.</p>
-        <div class="foot"><span>TypeScript, React, Express, PostgreSQL</span><span class="go">View repo ↗</span></div>
+        <div class="foot"><span>TypeScript, React, Express, PostgreSQL</span><span class="go">Open walkthrough</span></div>
       </a>
     </div>
     <ul class="list">
-      <li><a href="https://github.com/Kairo-2081/ShopNiro">
+      <li><a href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro" aria-haspopup="dialog">
         <div><h3>ShopNiro</h3><span class="kind">Multi-vendor marketplace</span></div>
         <div class="desc"><p>An open-source marketplace where customers browse and track orders, admin-approved sellers manage stores, and a Gemini assistant helps shoppers find products. Pays through bKash and SSLCOMMERZ, uses httpOnly JWT sessions, and ships to Android, iOS and desktop via Capacitor and Electron.</p><span class="stack">Bun, Vite, TypeScript, PostgreSQL</span></div>
         <span class="yr">2026</span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/GoCart">
+      <li><a href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
         <div><h3>GoCart</h3><span class="kind">Multi-vendor e-commerce</span></div>
         <div class="desc"><p>A full-stack marketplace built for speed and type safety, with separate portals for customers, merchants and admins.</p><span class="stack">TypeScript, Vite, Bun and Node.js</span></div>
         <span class="yr">2026</span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/CSB2.0">
+      <li><a href="https://github.com/Kairo-2081/CSB2.0" data-open="csb" aria-haspopup="dialog">
         <div><h3>CSB 2.0</h3><span class="kind">Campus community platform</span></div>
         <div class="desc"><p>Unifies students, faculty and administrators. Built with Team Redemption by forking and heavily optimizing an existing codebase: end-to-end type safety, data caching and an embedded AI assistant.</p><span class="stack">Full-stack, type safety, AI assistant</span></div>
         <span class="yr">2025</span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/LibraryManager">
+      <li><a href="https://github.com/Kairo-2081/LibraryManager" data-open="bookverse" aria-haspopup="dialog">
         <div><h3>BookVerse</h3><span class="kind">Library management</span></div>
         <div class="desc"><p>Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><span class="stack">JavaFX, Gradle</span></div>
         <span class="yr">2025</span>
       </a></li>
-      <li><a href="https://github.com/Kairo-2081/Bounce-Classic">
+      <li><a href="https://github.com/Kairo-2081/Bounce-Classic" data-open="bounce" aria-haspopup="dialog">
         <div><h3>Bounce Classic</h3><span class="kind">Retro game recreation</span></div>
         <div class="desc"><p>A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><span class="stack">C++, iGraphics, OpenGL</span></div>
         <span class="yr">2025</span>
@@ -412,47 +415,500 @@ html.locked { overflow: hidden; }
 </section>
 </main>
 
-<dialog class="proj" id="liveniro" aria-labelledby="ln-title">
+<dialog class="proj" id="project" aria-labelledby="p-title" tabindex="-1">
   <div class="p-head">
     <div>
-      <span class="kind">Open-source GitHub Action</span>
-      <h2 id="ln-title">LiveNiro</h2>
-      <p class="p-tag">Your project, running in its README.</p>
+      <span class="kind" id="p-kind"></span>
+      <h2 id="p-title"></h2>
+      <p class="p-tag" id="p-tag"></p>
     </div>
     <div class="p-side">
       <div class="p-actions">
-        <a class="btn gh-btn" href="https://github.com/Kairo-2081/LiveNiro">View on GitHub ↗</a>
-        <a class="btn live-btn" id="live-btn" data-state="checking" href="https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/Bounce-Classic"><i class="dot" aria-hidden="true"></i><span>Run live</span></a>
+        <a class="btn gh-btn" id="p-gh" href="https://github.com/Kairo-2081">View on GitHub ↗</a>
+        <a class="btn live-btn" id="live-btn" data-state="checking" href="#"><i class="dot" aria-hidden="true"></i><span id="live-label">Run live</span></a>
       </div>
-      <p class="live-note" id="live-note" role="status">Checking whether Run live is online…</p>
+      <p class="live-note" id="live-note" role="status"></p>
     </div>
     <button class="x" type="button" data-close aria-label="Close walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="p-body">
     <div class="p-demo">
-      <div class="screen"><video id="ln-video" muted loop playsinline preload="none" poster="assets/liveniro/showreel.jpg" aria-label="LiveNiro walkthrough recording"></video></div>
-      <ol class="steps" role="tablist" aria-label="Walkthrough steps">
-        <li><button type="button" role="tab" aria-selected="true" data-src="assets/liveniro/showreel.mp4" data-poster="assets/liveniro/showreel.jpg"><span class="n">1</span><span><b>Any project, one workflow</b><small>A game, a website, a console program and a desktop app, each built and recorded on a GitHub runner.</small></span></button></li>
-        <li><button type="button" role="tab" aria-selected="false" data-src="assets/liveniro/bounce-classic.mp4" data-poster="assets/liveniro/bounce-classic.jpg"><span class="n">2</span><span><b>It plays the game</b><small>Bounce Classic in C++: New game, then roll, jump and collect rings in level 1 of 80, driven by a short input script.</small></span></button></li>
-        <li><button type="button" role="tab" aria-selected="false" data-src="assets/liveniro/bookverse.mp4" data-poster="assets/liveniro/bookverse.jpg"><span class="n">3</span><span><b>It clicks through apps</b><small>BookVerse in JavaFX: welcome screen, Try the demo library, then the dashboard, inventory and members.</small></span></button></li>
-        <li><button type="button" role="tab" aria-selected="false" data-src="assets/liveniro/tour.mp4" data-poster="assets/liveniro/tour.jpg"><span class="n">4</span><span><b>Whole-app tours</b><small>One run split into named scenes, here the main menu, level select and leaderboard, each recorded on its own.</small></span></button></li>
-      </ol>
+      <div class="screen">
+        <video id="p-video" muted loop playsinline preload="none" hidden></video>
+        <img id="p-img" alt="" hidden>
+      </div>
+      <ol class="steps" id="p-steps" role="tablist" aria-label="Walkthrough steps"></ol>
     </div>
     <div class="p-info">
-      <p>Most student projects never get seen running. Recruiters don't clone a repo, install a toolchain or double-click a .bat file, so a game or desktop app lives and dies as two screenshots.</p>
-      <p>LiveNiro is a GitHub Action that fixes that. On every push it builds the project, runs it on a virtual screen, plays it with a short input script and puts a recording of the real thing at the top of the README. No server and no hosting bill.</p>
+      <div id="p-paras"></div>
       <h3>What it does</h3>
-      <ul class="feat">
-        <li><b>Zero-config stacks.</b> C and C++, Java, Python, Rust, Go, .NET, Electron, Tauri, Flutter, Godot and iGraphics are detected and built automatically.</li>
-        <li><b>Web apps and databases.</b> Starts the server and any Postgres, MySQL, MongoDB or Redis it needs, then tours every page.</li>
-        <li><b>Plays, not just opens.</b> Clicks, types and holds keys while it records, so the demo shows real use.</li>
-        <li><b>Run live.</b> A self-hosted launcher lets visitors use the app in their browser, one container per visitor.</li>
-        <li><b>Stays current.</b> Re-records on every push and rewrites only its own block in the README.</li>
-      </ul>
-
+      <ul class="feat" id="p-feat"></ul>
     </div>
   </div>
 </dialog>
+<script type="application/json" id="project-data">
+{
+ "liveniro": {
+  "kind": "Open-source GitHub Action",
+  "title": "LiveNiro",
+  "tag": "Your project, running in its README.",
+  "github": "https://github.com/Kairo-2081/LiveNiro",
+  "live": {
+   "type": "runlive",
+   "url": "https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/Bounce-Classic",
+   "what": "Bounce Classic"
+  },
+  "paras": [
+   "Most student projects never get seen running. Recruiters don't clone a repo, install a toolchain or double-click a .bat file, so a game or desktop app lives and dies as two screenshots.",
+   "LiveNiro is a GitHub Action that fixes that. On every push it builds the project, runs it on a virtual screen, plays it with a short input script and puts a recording of the real thing at the top of the README. No server and no hosting bill."
+  ],
+  "features": [
+   [
+    "Zero-config stacks.",
+    "C and C++, Java, Python, Rust, Go, .NET, Electron, Tauri, Flutter, Godot and iGraphics are detected and built automatically."
+   ],
+   [
+    "Web apps and databases.",
+    "Starts the server and any Postgres, MySQL, MongoDB or Redis it needs, then tours every page."
+   ],
+   [
+    "Plays, not just opens.",
+    "Clicks, types and holds keys while it records, so the demo shows real use."
+   ],
+   [
+    "Run live.",
+    "A self-hosted launcher lets visitors use the app in their browser, one container per visitor."
+   ],
+   [
+    "Stays current.",
+    "Re-records on every push and rewrites only its own block in the README."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/liveniro/showreel",
+    "video",
+    "Any project, one workflow",
+    "A game, a website, a console program and a desktop app, each built and recorded on a GitHub runner."
+   ],
+   [
+    "assets/liveniro/bounce-classic",
+    "video",
+    "It plays the game",
+    "Bounce Classic in C++: New game, then roll, jump and collect rings in level 1 of 80, driven by a short input script."
+   ],
+   [
+    "assets/liveniro/bookverse",
+    "video",
+    "It clicks through apps",
+    "BookVerse in JavaFX: welcome screen, Try the demo library, then the dashboard, inventory and members."
+   ],
+   [
+    "assets/liveniro/tour",
+    "video",
+    "Whole-app tours",
+    "One run split into named scenes, here the main menu, level select and leaderboard, each recorded on its own."
+   ]
+  ]
+ },
+ "dineniro": {
+  "kind": "Restaurant operations SaaS",
+  "title": "DineNiro",
+  "tag": "From the floor to the bill.",
+  "github": "https://github.com/Kairo-2081/DineNiro",
+  "live": {
+   "type": "web",
+   "url": "https://dineniro-xhdy.onrender.com",
+   "label": "Open live app"
+  },
+  "paras": [
+   "DineNiro runs a restaurant's whole service in one place. A host seats a party, a waiter sends the order to the kitchen display, the chef cooks it through, the cashier splits the bill and the owner sees the night in reports that match the till.",
+   "Each restaurant gets its own workspace and team, and a platform admin approves it before it can trade. The rules that matter most, no double-booked tables, no data shared between restaurants and stock that always adds up, are enforced by PostgreSQL, not only by the screens."
+  ],
+  "features": [
+   [
+    "Six staff roles, one service.",
+    "Owners, managers, waiters, hosts, cashiers and chefs each see only the screens they use, on the same live data."
+   ],
+   [
+    "Runs anywhere.",
+    "In the browser on any tablet, phone or till PC, installable as a full-screen app, with receipts laid out for 80 mm thermal printers."
+   ],
+   [
+    "Local payments.",
+    "Cash with change, card, bKash and Nagad, split as many ways as the table wants, at each restaurant's own VAT and service charge."
+   ],
+   [
+    "Rules in the database.",
+    "19 tables, 30 check constraints and an exclusion constraint; the API works through 67 database functions."
+   ],
+   [
+    "Verified.",
+    "38 tests run the real server against a real PostgreSQL database, including a whole dinner service."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/dineniro/service",
+    "video",
+    "A dinner service, recorded",
+    "One service in the live app, from the first order to the paid bill."
+   ],
+   [
+    "assets/projects/dineniro/floor",
+    "image",
+    "The floor",
+    "Every table's state at a glance; hosts seat parties and walk-ins from here."
+   ],
+   [
+    "assets/projects/dineniro/kitchen",
+    "image",
+    "The kitchen display",
+    "New orders land on the chef's screen and move through cooking to ready."
+   ],
+   [
+    "assets/projects/dineniro/bill",
+    "image",
+    "Split the bill",
+    "Cash, card, bKash and Nagad, split as many ways as the table wants, with a printed receipt."
+   ],
+   [
+    "assets/projects/dineniro/reports",
+    "image",
+    "Reports that match the till",
+    "Sales by hour, top dishes and the payment mix for the day."
+   ]
+  ]
+ },
+ "shopniro": {
+  "kind": "Multi-vendor marketplace",
+  "title": "ShopNiro",
+  "tag": "Shop smart. Ship fast.",
+  "github": "https://github.com/Kairo-2081/ShopNiro",
+  "live": {
+   "type": "web",
+   "url": "https://shopniro.onrender.com/",
+   "label": "Open live marketplace"
+  },
+  "paras": [
+   "A multi-vendor marketplace for Bangladesh that brings shoppers, sellers, admins and delivery riders into one order journey: product discovery, seller approval, local payments, order updates and last-mile delivery.",
+   "It runs as a web app, an Android app built with Capacitor and an Electron desktop app, in English and Bangla, with a Gemini assistant that helps shoppers find products."
+  ],
+  "features": [
+   [
+    "Four roles, one order journey.",
+    "Customers, sellers, riders and admins each get their own workspace on the same data."
+   ],
+   [
+    "Local payments.",
+    "Cash on delivery, bKash and SSLCOMMERZ, with refunds and a nightly reconciliation against the gateway."
+   ],
+   [
+    "Trust built in.",
+    "Admins approve sellers and riders, and each delivery is confirmed with a code the rider reads out and the customer enters."
+   ],
+   [
+    "Data.",
+    "40 PostgreSQL tables and 55 foreign keys, kept by 12 forward-only migrations."
+   ],
+   [
+    "Verified.",
+    "20 API route modules, a Node test suite, Playwright browser tests, and axe and Lighthouse accessibility checks."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/shopniro/tour",
+    "video",
+    "A tour of the marketplace",
+    "The public site and storefront, recorded in the live app."
+   ],
+   [
+    "assets/projects/shopniro/checkout",
+    "image",
+    "Checkout",
+    "Cash on delivery, bKash or SSLCOMMERZ, with the total broken down before paying."
+   ],
+   [
+    "assets/projects/shopniro/seller",
+    "image",
+    "Seller workspace",
+    "Approved sellers track sales and move each order through fulfilment."
+   ],
+   [
+    "assets/projects/shopniro/rider",
+    "image",
+    "Rider deliveries",
+    "Riders see nearby pickups and their active delivery."
+   ],
+   [
+    "assets/projects/shopniro/admin",
+    "image",
+    "Admin console",
+    "Marketplace totals, seller approvals and governance in one place."
+   ]
+  ]
+ },
+ "gocart": {
+  "kind": "Multi-vendor e-commerce",
+  "title": "GoCart",
+  "tag": "Shop. Sell. Govern.",
+  "github": "https://github.com/Kairo-2081/GoCart",
+  "live": {
+   "type": "none"
+  },
+  "paras": [
+   "A multi-vendor marketplace where customers buy, sellers run their own stores and admins keep the platform honest, all on one PostgreSQL schema.",
+   "Customers browse products from many sellers and check out in one order; sellers manage their catalogue and move orders along; admins approve merchants, curate categories and watch the marketplace. The rules that matter live in PostgreSQL itself, so the API cannot step around them."
+  ],
+  "features": [
+   [
+    "Three roles, one data set.",
+    "Customers, sellers and admins each get a workspace on the same tables."
+   ],
+   [
+    "Rules in the database.",
+    "13 tables, 58 SQL functions, 8 triggers and a stored procedure keep stock, seller status and order history consistent."
+   ],
+   [
+    "Safe checkout.",
+    "One transaction locks the cart and products, checks stock, creates the order, takes the stock and empties the cart."
+   ],
+   [
+    "Trust built in.",
+    "Admins approve merchants before they can list, and a database trigger blocks suspended or rejected sellers."
+   ],
+   [
+    "Sessions you can revoke.",
+    "HttpOnly, SameSite=Strict JWT cookies whose IDs are stored, so logging out invalidates them on the server."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/gocart/home",
+    "image",
+    "The landing page",
+    "Separate entrances for customers, merchants and admins."
+   ],
+   [
+    "assets/projects/gocart/checkout",
+    "image",
+    "Checkout",
+    "Shipping, payment and the order summary in one step, committed in a single transaction."
+   ],
+   [
+    "assets/projects/gocart/seller",
+    "image",
+    "Merchant workspace",
+    "Sellers see their own catalogue, orders and revenue."
+   ],
+   [
+    "assets/projects/gocart/admin",
+    "image",
+    "Governance console",
+    "Admins approve, suspend or reject sellers and watch platform totals."
+   ]
+  ]
+ },
+ "csb": {
+  "kind": "Campus community platform",
+  "title": "CSB 2.0",
+  "tag": "Campus life, in one place.",
+  "github": "https://github.com/Kairo-2081/CSB2.0",
+  "live": {
+   "type": "web",
+   "url": "https://csb2-sg-yhv2.onrender.com/",
+   "label": "Open live site"
+  },
+  "paras": [
+   "CSB 2.0 brings what BUET students used to chase across Facebook groups, notice boards and hall corridors into one place: official notices, lost and found, lending, a marketplace, complaints, blood donors and more.",
+   "Only students with a university email can join, everyone sees only their own campus, and administrators moderate what gets reported. Built with Team Redemption by forking and heavily optimizing an existing codebase, it opens at BUET first."
+  ],
+  "features": [
+   [
+    "Ten services, one sign-in.",
+    "Notices, lost and found, lend and borrow, marketplace, complaints, bicycles, blood donation, animal welfare, faculty suggestions and a student directory."
+   ],
+   [
+    "Campus only.",
+    "Sign-up needs an @buet.ac.bd address, and every list shows posts from your own university only."
+   ],
+   [
+    "The database decides.",
+    "All 56 data functions live in schema.sql as PL/pgSQL, and the database checks campus, ownership and role."
+   ],
+   [
+    "Moderation built in.",
+    "Three reports hide a post until an admin decides, and every step is logged."
+   ],
+   [
+    "Campus assistant.",
+    "An optional Groq-powered helper that searches your campus and drafts posts for you to check; phone numbers and emails never leave the server."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/csb/home",
+    "image",
+    "Built for BUET",
+    "The public home page, before sign-in."
+   ],
+   [
+    "assets/projects/csb/dashboard",
+    "image",
+    "Your dashboard",
+    "A greeting, campus numbers and the latest posts across services."
+   ],
+   [
+    "assets/projects/csb/lost-found",
+    "image",
+    "Lost and found",
+    "Report a lost or found item and match it with others on campus."
+   ],
+   [
+    "assets/projects/csb/marketplace",
+    "image",
+    "Campus marketplace",
+    "Buy and sell with students on your own campus."
+   ],
+   [
+    "assets/projects/csb/assistant",
+    "image",
+    "Campus assistant",
+    "Ask about campus services, or draft a post to review before it goes up."
+   ]
+  ]
+ },
+ "bookverse": {
+  "kind": "Library management",
+  "title": "BookVerse",
+  "tag": "Library management, reimagined.",
+  "github": "https://github.com/Kairo-2081/LibraryManager",
+  "live": {
+   "type": "runlive",
+   "url": "https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/LibraryManager",
+   "what": "BookVerse"
+  },
+  "paras": [
+   "A JavaFX desktop app that runs a small library end to end: catalogue, members, issuing, returns, fines and a community chat.",
+   "Everything is saved to plain-text files, so there is nothing to install but Java. Try the demo library on the welcome screen opens 36 books and 12 members, with loans, overdue books and fines, without an account."
+  ],
+  "features": [
+   [
+    "Borrowing rules.",
+    "At most three books per member, and no new issue while the total due is above 1000 TK."
+   ],
+   [
+    "Fines.",
+    "60 TK per overdue day; the fine freezes on return and can be paid in part or in full."
+   ],
+   [
+    "Community chat.",
+    "A socket chat server with one handler thread per client."
+   ],
+   [
+    "No database.",
+    "Three plain-text files hold the catalogue, members and accounts."
+   ],
+   [
+    "Built with.",
+    "Java 21, JavaFX 21 and Gradle 8.13, under the MIT licence."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/bookverse/welcome",
+    "video",
+    "Welcome screen",
+    "Log in, sign up, or try the demo library without an account."
+   ],
+   [
+    "assets/projects/bookverse/dashboard",
+    "video",
+    "Dashboard",
+    "Today's issues, returns, fines and dues at a glance."
+   ],
+   [
+    "assets/projects/bookverse/inventory",
+    "video",
+    "Inventory",
+    "The full catalogue with each book's author and status."
+   ],
+   [
+    "assets/projects/bookverse/issue",
+    "video",
+    "Issue a book",
+    "Search the catalogue and issue a book to a member."
+   ],
+   [
+    "assets/projects/bookverse/chat",
+    "video",
+    "Community chat",
+    "Members talk to each other in the built-in chat room."
+   ]
+  ]
+ },
+ "bounce": {
+  "kind": "Retro game recreation",
+  "title": "Bounce Classic",
+  "tag": "Keep the ball bouncing.",
+  "github": "https://github.com/Kairo-2081/Bounce-Classic",
+  "live": {
+   "type": "runlive",
+   "url": "https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/Bounce-Classic",
+   "what": "Bounce Classic"
+  },
+  "paras": [
+   "A ball platformer in C++ in the spirit of the classic phone Bounce: 80 levels in eight worlds of rings, rubber, water, pumps, thorns and moving spikes.",
+   "Roll and jump the red ball through each level, pass through every ring to open the exit, and roll into it. Pumps make the ball big so it floats and jumps higher, deflators shrink it again, and thorns and moving spikes pop it. Built on a modernized iGraphics framework with OpenGL."
+  ],
+  "features": [
+   [
+    "80 levels.",
+    "Eight worlds of ten; levels 1 to 11 follow the layouts of the original phone game."
+   ],
+   [
+    "Balls and checkpoints.",
+    "Three balls to start, extra-ball bubbles add more, and checkpoints save your place."
+   ],
+   [
+    "Saves.",
+    "Progress, the game to continue, the leaderboard and settings are kept between sessions."
+   ],
+   [
+    "Runs on.",
+    "Linux and Windows, in a 1280 by 720 window."
+   ]
+  ],
+  "steps": [
+   [
+    "assets/projects/bounce/menu",
+    "video",
+    "Main menu",
+    "New game, levels, leaderboard and help."
+   ],
+   [
+    "assets/projects/bounce/levels",
+    "video",
+    "Choose a level",
+    "80 levels across eight worlds, unlocked as you play."
+   ],
+   [
+    "assets/projects/bounce/level-1",
+    "video",
+    "Level 1",
+    "Roll, jump and collect every ring to open the exit."
+   ],
+   [
+    "assets/projects/bounce/level-45",
+    "video",
+    "Later worlds",
+    "Water, rubber and moving spikes in level 45."
+   ]
+  ]
+ }
+}
+</script>
 
 <footer>
   <div class="wrap">
@@ -484,70 +940,123 @@ html.locked { overflow: hidden; }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  var dlg = document.getElementById("liveniro");
-  var vid = document.getElementById("ln-video");
-  var tabs = dlg.querySelectorAll(".steps button");
+  var DATA = JSON.parse(document.getElementById("project-data").textContent);
+  var HEALTH = "https://desktop-k2o54k0.tail3a969c.ts.net/healthz";
+  var dlg = document.getElementById("project");
+  var vid = document.getElementById("p-video");
+  var img = document.getElementById("p-img");
+  var stepsEl = document.getElementById("p-steps");
+  var liveBtn = document.getElementById("live-btn");
+  var liveLabel = document.getElementById("live-label");
+  var liveNote = document.getElementById("live-note");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calm) vid.setAttribute("controls", "");
-  function show(btn) {
-    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === btn ? "true" : "false"); });
-    vid.poster = btn.getAttribute("data-poster");
-    vid.src = btn.getAttribute("data-src");
-    if (!calm) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t); }); });
+  var runStatus = null, runWaiters = [];
 
-  var liveBtn = document.getElementById("live-btn");
-  var liveNote = document.getElementById("live-note");
-  var checked = false;
-  function checkLive() {
-    if (checked) return; checked = true;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function showStep(btn, step) {
+    stepsEl.querySelectorAll("button").forEach(function (t) { t.setAttribute("aria-selected", t === btn ? "true" : "false"); });
+    var base = step[0];
+    if (step[1] === "video") {
+      img.hidden = true; img.removeAttribute("src");
+      vid.hidden = false; vid.poster = base + ".jpg"; vid.src = base + ".mp4";
+      vid.setAttribute("aria-label", step[2]);
+      if (!calm) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    } else {
+      vid.pause(); vid.hidden = true; vid.removeAttribute("src"); vid.load();
+      img.hidden = false; img.src = base + ".jpg"; img.alt = step[2] + ": " + step[3];
+    }
+  }
+
+  function setLive(state, label, note, href) {
+    liveBtn.setAttribute("data-state", state);
+    if (state === "offline" || state === "none") { liveBtn.setAttribute("aria-disabled", "true"); liveBtn.removeAttribute("href"); }
+    else { liveBtn.removeAttribute("aria-disabled"); if (href) liveBtn.href = href; }
+    liveLabel.textContent = label; liveNote.textContent = note;
+  }
+
+  function checkRunLive(done) {
+    if (runStatus) { done(runStatus); return; }
+    runWaiters.push(done);
+    if (runWaiters.length > 1) return;
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-    var health = "https://desktop-k2o54k0.tail3a969c.ts.net/healthz";
-    fetch("https://img.shields.io/website.json?url=" + encodeURIComponent(health) + "&up_message=online&down_message=offline", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+    function finish(v) { clearTimeout(timer); runStatus = v; var w = runWaiters; runWaiters = []; w.forEach(function (f) { f(v); }); }
+    fetch("https://img.shields.io/website.json?url=" + encodeURIComponent(HEALTH) + "&up_message=online&down_message=offline", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
-      .then(function (j) {
-        clearTimeout(timer);
-        var v = String(j.message || j.value || "").toLowerCase();
-        if (v === "online") {
-          liveBtn.setAttribute("data-state", "online");
-          liveNote.textContent = "Online now. Plays Bounce Classic in your browser, streamed from my PC.";
-        } else if (v === "offline") {
-          liveBtn.setAttribute("data-state", "offline");
-          liveBtn.setAttribute("aria-disabled", "true");
-          liveBtn.querySelector("span").textContent = "Run live: offline";
-          liveNote.textContent = "Run live is served from my PC, which is off right now. The recordings show it running.";
-        } else { unknown(); }
-      })
-      .catch(function () { clearTimeout(timer); unknown(); });
+      .then(function (j) { var v = String(j.message || j.value || "").toLowerCase(); finish(v === "online" || v === "offline" ? v : "unknown"); })
+      .catch(function () { finish("unknown"); });
   }
-  function unknown() {
-    liveBtn.setAttribute("data-state", "unknown");
-    liveNote.textContent = "Run live is served from my PC, so it only works while that PC is on.";
+
+  function applyLive(p, slug) {
+    var L = p.live;
+    if (L.type === "web") {
+      setLive("web", L.label || "Open live app", "Hosted on Render's free plan, so the first visit can take up to a minute to wake up.", L.url);
+    } else if (L.type === "none") {
+      setLive("none", "Not deployed", "There's no hosted version yet. The repository has setup steps for running it locally.");
+    } else {
+      setLive("checking", "Run live", "Checking whether Run live is online…", L.url);
+      checkRunLive(function (v) {
+        if (dlg.getAttribute("data-slug") !== slug) return;
+        if (v === "online") setLive("online", "Run live", "Online now. Opens " + L.what + " in your browser, streamed from my PC.", L.url);
+        else if (v === "offline") setLive("offline", "Run live: offline", "Run live is served from my PC, which is off right now. The recordings show it running.");
+        else setLive("unknown", "Run live", "Run live is served from my PC, so it only works while that PC is on.", L.url);
+      });
+    }
   }
-  liveBtn.addEventListener("click", function (e) { if (liveBtn.getAttribute("data-state") === "offline") e.preventDefault(); });
+
+  function fill(slug) {
+    var p = DATA[slug];
+    dlg.setAttribute("data-slug", slug);
+    document.getElementById("p-kind").textContent = p.kind;
+    document.getElementById("p-title").textContent = p.title;
+    document.getElementById("p-tag").textContent = p.tag;
+    document.getElementById("p-gh").href = p.github;
+    var paras = document.getElementById("p-paras"); paras.textContent = "";
+    p.paras.forEach(function (t) { paras.appendChild(el("p", null, t)); });
+    var feat = document.getElementById("p-feat"); feat.textContent = "";
+    p.features.forEach(function (f) { var li = el("li"); li.appendChild(el("b", null, f[0])); li.appendChild(document.createTextNode(" " + f[1])); feat.appendChild(li); });
+    stepsEl.textContent = "";
+    var first = null;
+    p.steps.forEach(function (st, i) {
+      var li = el("li"), b = el("button");
+      b.type = "button"; b.setAttribute("role", "tab");
+      b.appendChild(el("span", "n", String(i + 1)));
+      var t = el("span"); t.appendChild(el("b", null, st[2])); t.appendChild(el("small", null, st[3])); b.appendChild(t);
+      b.addEventListener("click", function () { showStep(b, st); });
+      li.appendChild(b); stepsEl.appendChild(li);
+      if (!first) first = [b, st];
+    });
+    showStep(first[0], first[1]);
+    applyLive(p, slug);
+  }
+
+  liveBtn.addEventListener("click", function (e) { if (liveBtn.getAttribute("aria-disabled") === "true") e.preventDefault(); });
 
   var opener = null;
-  function openDlg(from) {
+  function openDlg(slug, from) {
+    if (!DATA[slug]) return;
     opener = from || null;
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    fill(slug);
+    if (!dlg.open) { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); }
+    dlg.scrollTop = 0; dlg.focus({ preventScroll: true });
     root.classList.add("locked");
-    show(tabs[0]);
-    checkLive();
+    if (location.hash !== "#" + slug) history.replaceState(null, "", "#" + slug);
   }
   function closeDlg() { if (dlg.open) dlg.close(); }
   dlg.addEventListener("close", function () {
     vid.pause(); root.classList.remove("locked");
-    if (location.hash === "#liveniro") history.replaceState(null, "", location.pathname + location.search);
+    if (DATA[location.hash.slice(1)]) history.replaceState(null, "", location.pathname + location.search);
     if (opener) opener.focus();
   });
   dlg.querySelector("[data-close]").addEventListener("click", closeDlg);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
-  document.querySelectorAll('[data-open="liveniro"]').forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); openDlg(a); history.replaceState(null, "", "#liveniro"); });
+  document.querySelectorAll("[data-open]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openDlg(a.getAttribute("data-open"), a); });
   });
-  if (location.hash === "#liveniro") openDlg(null);
+  if (DATA[location.hash.slice(1)]) openDlg(location.hash.slice(1), null);
+  window.addEventListener("hashchange", function () { if (DATA[location.hash.slice(1)]) openDlg(location.hash.slice(1), null); });
 
   var say = document.getElementById("say");
   var email = document.getElementById("email");
