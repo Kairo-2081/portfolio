@@ -132,18 +132,51 @@ body { font-size: 16px; line-height: 1.65; }
 .w:hover .go, .w:focus-visible .go { opacity: 1; transform: none; }
 .hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
-/* rows: experience, education, recognition */
-.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
-.rows li:last-child { border-bottom: 0; }
-.rows b { font-weight: 500; color: var(--ink); }
-.rows .sub { grid-column: 1; color: var(--muted); font-size: 14px; }
-.rows .when { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.now-tag { color: var(--accent); }
 
 /* stack */
-.stack div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 8px 0; font-size: 15px; }
-.stack dt { color: var(--muted); }
-.stack dd { color: var(--soft); }
+.stack div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.stack div:last-child { border-bottom: 0; }
+.stack dt { color: var(--muted); font-size: 14px; padding-top: 4px; }
+.stack dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack dd span { font-size: 13.5px; color: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 3px 9px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+/* experience and education: date rail on the left, entry on the right */
+.cv { list-style: none; margin: 0; padding: 0; }
+.cv > li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.cv > li:first-child { padding-top: 8px; }
+.cv > li:last-child { border-bottom: 0; }
+.cv-when { font-size: 13.5px; color: var(--muted); padding-top: 6px; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 8px; }
+.cur { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--live); }
+.cur i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-soft); }
+.cv h3 { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.2; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.cv-org { margin-top: 4px; font-size: 14.5px; color: var(--accent); }
+.cv-body > p:last-child { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.75; }
+
+/* featured recognition */
+.grp { margin: 44px 0 6px; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+.feat article { position: relative; padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%), color-mix(in srgb, var(--surface) 80%, transparent); overflow: hidden; }
+.feat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.feat h3 { margin-top: 18px; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.05; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 28; }
+.feat-rank { margin-top: 8px; font-size: 15px; color: var(--accent); font-weight: 500; }
+.feat article > p:last-child { margin-top: 10px; font-size: 14.5px; color: var(--soft); line-height: 1.6; }
+
+/* contact panel */
+.reach { padding: 34px 34px 30px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(90% 120% at 0% 0%, var(--accent-soft), transparent 55%), color-mix(in srgb, var(--surface) 80%, transparent); }
+.reach > p:first-child { max-width: 46ch; font-size: 16.5px; line-height: 1.65; }
+.reach .email { margin-top: 18px; }
+.reach .links { margin-top: 24px; }
+.reach #copy { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.reach #copy:hover { color: var(--accent-ink); filter: brightness(1.06); }
+
+@media (max-width: 560px) {
+  .cv > li, .stack div { grid-template-columns: 1fr; gap: 6px; }
+  .cv-when { flex-direction: row; align-items: center; gap: 12px; padding-top: 0; }
+  .cv h3 { font-size: 21px; }
+  .feat { grid-template-columns: 1fr; }
+  .reach { padding: 24px 20px; }
+  .stack dt { padding-top: 0; }
+}
 
 /* contact */
 .contact p { color: var(--soft); }
@@ -232,24 +265,8 @@ footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wra
 }
 
 /* detailed background */
-.tl2 { list-style: none; margin: 0; padding: 0; position: relative; }
-.tl2::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
-.tl2 > li { position: relative; padding: 8px 0 26px 30px; }
-.tl2 > li:last-child { padding-bottom: 4px; }
-.tl2 > li::before { content: ""; position: absolute; left: 0; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--line)); }
-.tl2 > li:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.tl2-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.tl2 h3 { font-size: 17px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
-.tl2 .when { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tl2 .org { margin-top: 2px; font-size: 14.5px; color: var(--accent); }
-.tl2 li > p:not(.org) { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.7; }
-.pts { margin-top: 10px; display: grid; gap: 6px; }
-.pts li { position: relative; padding-left: 18px; color: var(--soft); font-size: 15px; line-height: 1.6; }
-.pts li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1px; background: var(--accent); }
-.grp { margin: 22px 0 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.grp:first-of-type { margin-top: 4px; }
 .aw { list-style: none; margin: 0; padding: 0; }
-.aw li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.aw li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 13px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .aw li:last-child { border-bottom: 0; }
 .aw .yr { font-size: 13px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
 .aw b { font-weight: 500; color: var(--ink); }
@@ -263,8 +280,7 @@ footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wra
 .more summary .c, .more[open] summary .o { display: none; }
 .more[open] summary .c { display: inline; }
 @media (max-width: 560px) {
-  .tl2-head { flex-direction: column; gap: 2px; }
-  .aw li { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+  .aw li { grid-template-columns: 1fr; gap: 2px; }
 }
 
 /* highlights */
@@ -445,77 +461,105 @@ html.locked { overflow: hidden; }
 
   <section class="blk" id="experience">
     <h2>Experience</h2>
-    <ol class="tl2">
+    <ol class="cv">
       <li>
-        <div class="tl2-head"><h3>Online instructor and question setter</h3><span class="when now-tag">Aug 2026 – now</span></div>
-        <p class="org">Achieve EdTech</p>
-        <p>I record problem-solving masterclasses for engineering admission candidates, breaking hard problems into conceptual steps, and set the Mathematics and Physics questions for the preparation batch.</p>
-        <ul class="pts"><li>Masterclasses and YouTube lessons for admission preparation</li><li>Question setting for Mathematics and Physics</li></ul>
+        <p class="cv-when">Aug 2026 – now<span class="cur"><i></i>Current</span></p>
+        <div class="cv-body">
+          <h3>Online instructor and question setter</h3>
+          <p class="cv-org">Achieve EdTech</p>
+          <p>I record <span class="hl">problem-solving masterclasses</span> and YouTube lessons for engineering admission candidates, breaking hard problems into conceptual steps, and set the <span class="hl">Mathematics and Physics</span> questions for the preparation batch.</p>
+        </div>
       </li>
       <li>
-        <div class="tl2-head"><h3>Private tutor and admission mentor</h3><span class="when">2025 – now</span></div>
-        <p class="org">Independent</p>
-        <p>I tutor individuals and batches in Mathematics, Physics, Chemistry and Science up to SSC level, and coach admission candidates on how to prepare.</p>
-        <ul class="pts"><li>One-to-one and batch teaching</li><li>Admission strategy for candidates aiming for the country's top universities</li></ul>
+        <p class="cv-when">2025 – now<span class="cur"><i></i>Current</span></p>
+        <div class="cv-body">
+          <h3>Private tutor and admission mentor</h3>
+          <p class="cv-org">Independent</p>
+          <p>I teach Mathematics, Physics, Chemistry and Science up to SSC level, <span class="hl">one-to-one and in batches</span>, and coach admission candidates aiming for the country's top universities.</p>
+        </div>
       </li>
       <li>
-        <div class="tl2-head"><h3>Computer science instructor</h3><span class="when">2025 – 2026</span></div>
-        <p class="org">Independent</p>
-        <p>I taught a first-year Computer Science course to a student enrolled at UCLA.</p>
+        <p class="cv-when">2025 – 2026</p>
+        <div class="cv-body">
+          <h3>Computer science instructor</h3>
+          <p class="cv-org">Independent</p>
+          <p>I taught a first-year Computer Science course to a student enrolled at <span class="chip plain">UCLA</span>.</p>
+        </div>
       </li>
       <li>
-        <div class="tl2-head"><h3>Peer tutor</h3><span class="when">2022 – 2024</span></div>
-        <p class="org">Barishal Cadet College</p>
-        <p>Where my teaching started: mentoring juniors at the college.</p>
+        <p class="cv-when">2022 – 2024</p>
+        <div class="cv-body">
+          <h3>Peer tutor</h3>
+          <p class="cv-org">Barishal Cadet College</p>
+          <p>Where my teaching started: mentoring juniors at the college.</p>
+        </div>
       </li>
     </ol>
   </section>
 
   <section class="blk" id="education">
     <h2>Education</h2>
-    <ol class="tl2">
+    <ol class="cv">
       <li>
-        <div class="tl2-head"><h3>BSc in Computer Science and Engineering</h3><span class="when">2025 – 2029</span></div>
-        <p class="org">Bangladesh University of Engineering and Technology (BUET)</p>
-        <ul class="pts"><li>Grand Finalist at the BUET CSE Hackathon and the BUET ME Mechathon</li></ul>
+        <p class="cv-when">2025 – 2029</p>
+        <div class="cv-body">
+          <h3>BSc in Computer Science and Engineering</h3>
+          <p class="cv-org">Bangladesh University of Engineering and Technology (BUET)</p>
+          <p>Grand Finalist at the <span class="hl">BUET CSE Hackathon</span> and the <span class="hl">BUET ME Mechathon</span>.</p>
+        </div>
       </li>
       <li>
-        <div class="tl2-head"><h3>Higher Secondary Certificate, Science</h3><span class="when">2022 – 2024</span></div>
-        <p class="org">Barishal Cadet College</p>
-        <ul class="pts"><li>GPA 5.00, 1st place in the Barishal Board</li><li>House Cultural Prefect and peer tutor</li><li>Champion team member in the inter-house volleyball competition</li></ul>
+        <p class="cv-when">2022 – 2024</p>
+        <div class="cv-body">
+          <h3>Higher Secondary Certificate, Science</h3>
+          <p class="cv-org">Barishal Cadet College</p>
+          <p><span class="hl">GPA 5.00</span> and <span class="hl">1st place in the Barishal Board</span>. House Cultural Prefect, peer tutor, and on the champion team in the inter-house volleyball competition.</p>
+        </div>
       </li>
       <li>
-        <div class="tl2-head"><h3>Secondary School Certificate, Science</h3><span class="when">2020 – 2022</span></div>
-        <p class="org">Barishal Cadet College</p>
-        <ul class="pts"><li>GPA 5.00, 4th place in the Barishal Board</li></ul>
+        <p class="cv-when">2020 – 2022</p>
+        <div class="cv-body">
+          <h3>Secondary School Certificate, Science</h3>
+          <p class="cv-org">Barishal Cadet College</p>
+          <p><span class="hl">GPA 5.00</span> and <span class="hl">4th place in the Barishal Board</span>.</p>
+        </div>
       </li>
     </ol>
   </section>
 
   <section class="blk" id="recognition">
     <h2>Recognition</h2>
-    <h3 class="grp">University</h3>
-    <ul class="aw">
-      <li><span class="yr">2026</span><div><b>Grand Finalist, BUET ME Mechathon</b><p>Top 8 of 25 teams, tackling NASA's space debris removal problem.</p></div></li>
-      <li><span class="yr">2025</span><div><b>Grand Finalist, BUET CSE Hackathon</b><p>Top 8 of 20 teams, with a cross-university student networking platform.</p></div></li>
-    </ul>
+    <div class="feat">
+      <article>
+        <p class="feat-top"><span>BUET ME Mechathon</span><span>2026</span></p>
+        <h3>Grand Finalist</h3>
+        <p class="feat-rank">Top 8 of 25 teams</p>
+        <p>Tackled NASA's space debris removal problem.</p>
+      </article>
+      <article>
+        <p class="feat-top"><span>BUET CSE Hackathon</span><span>2025</span></p>
+        <h3>Grand Finalist</h3>
+        <p class="feat-rank">Top 8 of 20 teams</p>
+        <p>Built a cross-university student networking platform.</p>
+      </article>
+    </div>
     <h3 class="grp">Olympiads and national competitions</h3>
     <ul class="aw">
-      <li><span class="yr">2024</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round.</p></div></li>
-      <li><span class="yr">2022</span><div><b>Finalist, International Youth Math Challenge</b><p>International round.</p></div></li>
-      <li><span class="yr">2022</span><div><b>1st Runner-Up, Bangladesh Biology Olympiad</b><p>Divisional round.</p></div></li>
+      <li><span class="yr">2024</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round</p></div></li>
+      <li><span class="yr">2022</span><div><b>Finalist, International Youth Math Challenge</b><p>International round</p></div></li>
+      <li><span class="yr">2022</span><div><b>1st Runner-Up, Bangladesh Biology Olympiad</b><p>Divisional round</p></div></li>
     </ul>
     <details class="more">
       <summary><span class="o">Show 8 earlier results</span><span class="c">Show fewer</span></summary>
       <ul class="aw">
-        <li><span class="yr">2022</span><div><b>Selected, Bangladesh Mathematical Olympiad</b><p>Regional round.</p></div></li>
-        <li><span class="yr">2020</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round.</p></div></li>
-        <li><span class="yr">2020</span><div><b>Srijonshil Medha Onneshon</b><p>1st at Upazila level, 1st at Zila level, 3rd at Divisional level.</p></div></li>
-        <li><span class="yr">2019</span><div><b>National Finalist, GEIST Programme on Leadership and Education</b><p>International programme, national round.</p></div></li>
-        <li><span class="yr">2019</span><div><b>1st Runner-Up, Bangladesh Mathematical Olympiad</b><p>Regional round.</p></div></li>
-        <li><span class="yr">2022 – 24</span><div><b>Multiple-time 1st Place, Essay Writing Competition</b><p>Barishal Cadet College.</p></div></li>
-        <li><span class="yr">2022 – 24</span><div><b>Position Holder, Inter-House Math Olympiad</b><p>Barishal Cadet College.</p></div></li>
-        <li><span class="yr">2022</span><div><b>Selected, Inter Cadet College Robotics Workshop</b><p>One of 3 students chosen college-wide.</p></div></li>
+        <li><span class="yr">2022</span><div><b>Selected, Bangladesh Mathematical Olympiad</b><p>Regional round</p></div></li>
+        <li><span class="yr">2020</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round</p></div></li>
+        <li><span class="yr">2020</span><div><b>Srijonshil Medha Onneshon</b><p>1st at Upazila level, 1st at Zila level, 3rd at Divisional level</p></div></li>
+        <li><span class="yr">2019</span><div><b>National Finalist, GEIST Programme on Leadership and Education</b><p>International programme, national round</p></div></li>
+        <li><span class="yr">2019</span><div><b>1st Runner-Up, Bangladesh Mathematical Olympiad</b><p>Regional round</p></div></li>
+        <li><span class="yr">2022 – 24</span><div><b>Multiple-time 1st Place, Essay Writing Competition</b><p>Barishal Cadet College</p></div></li>
+        <li><span class="yr">2022 – 24</span><div><b>Position Holder, Inter-House Math Olympiad</b><p>Barishal Cadet College</p></div></li>
+        <li><span class="yr">2022</span><div><b>Selected, Inter Cadet College Robotics Workshop</b><p>One of 3 students chosen college-wide</p></div></li>
       </ul>
     </details>
   </section>
@@ -523,18 +567,20 @@ html.locked { overflow: hidden; }
   <section class="blk" id="stack">
     <h2>Stack</h2>
     <dl class="stack">
-      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C++, C, SQL, Bash</dd></div>
-      <div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, TanStack Query, JavaFX, OpenGL</dd></div>
-      <div><dt>Backend and data</dt><dd>Node.js, Bun, Express, PostgreSQL, Supabase, Firebase</dd></div>
-      <div><dt>Ship and run</dt><dd>Docker, GitHub Actions, Vercel, Render, Capacitor, Electron</dd></div>
+      <div><dt>Languages</dt><dd><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>Java</span><span>C++</span><span>C</span><span>SQL</span><span>Bash</span></dd></div>
+      <div><dt>Frontend</dt><dd><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>TanStack Query</span><span>JavaFX</span><span>OpenGL</span></dd></div>
+      <div><dt>Backend and data</dt><dd><span>Node.js</span><span>Bun</span><span>Express</span><span>PostgreSQL</span><span>Supabase</span><span>Firebase</span></dd></div>
+      <div><dt>Ship and run</dt><dd><span>Docker</span><span>GitHub Actions</span><span>Vercel</span><span>Render</span><span>Capacitor</span><span>Electron</span></dd></div>
     </dl>
   </section>
 
   <section class="blk contact" id="contact">
     <h2>Contact</h2>
-    <p>Have a project that needs another builder? I'm open to technical collaborations, internships and hackathon teams.</p>
-    <a class="email" id="email" href="mailto:rayans2081@gmail.com">rayans2081@gmail.com</a>
-    <p class="links"><button id="copy" type="button">Copy email</button><a href="https://github.com/Kairo-2081">GitHub ↗</a><a href="https://www.linkedin.com/in/kairo2081/">LinkedIn ↗</a><span class="say" id="say" role="status" aria-live="polite"></span></p>
+    <div class="reach">
+      <p>Have a project that needs another builder? I'm open to technical collaborations, internships and hackathon teams.</p>
+      <a class="email" id="email" href="mailto:rayans2081@gmail.com">rayans2081@gmail.com</a>
+      <p class="links"><button id="copy" type="button">Copy email</button><a href="https://github.com/Kairo-2081">GitHub ↗</a><a href="https://www.linkedin.com/in/kairo2081/">LinkedIn ↗</a><span class="say" id="say" role="status" aria-live="polite"></span></p>
+    </div>
   </section>
 </main>
 
