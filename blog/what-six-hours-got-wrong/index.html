@@ -45,7 +45,7 @@
   <p class="kicker">CASCADE · Part 5 of 5</p>
   <h1>What a six-hour design got wrong</h1>
   <p class="dek">Auditing our own competition entry against primary sources, and taking an honest look at recycling debris in orbit.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>15 min read</span></p>
   <div class="prose">
 <p class="lede">Six hours is not much time to design a fleet of spacecraft. We made the grand final with CASCADE, and I'm proud of that. Months later I went back through everything we'd written, the report, the slides, the speeches and the shared notes, and checked every claim against a primary source. This post covers what failed that check, what survived it, how we went wrong, and the part of the design I'm most invested in: recycling debris in orbit.</p>
 
@@ -184,7 +184,24 @@
 <figcaption><b>Figure 5.</b> In our final we claimed the furnace would melt aluminium and titanium. Titanium needs more than twice that temperature, so in the corrected design it's cut and stored instead.</figcaption>
 </figure>
 
-<p>The furnace has the same weakness as solar arrays. For up to about 38% of every orbit at 500 km the station is in Earth's shadow (Part 1, Figure 6), and a furnace that goes cold for 35 minutes at a time either needs heat storage to ride through or has to process in batches during daylight.</p>
+<p>The furnace has the same weakness as solar arrays. For up to about 38% of every orbit at 500 km the station is in Earth's shadow (Part 1, Figure 7), and a furnace that goes cold for 35 minutes at a time either needs heat storage to ride through or has to process in batches during daylight.</p>
+
+<h3>How big would the furnace be?</h3>
+
+<p>Our pitch never sized the furnace, so here's a first pass (my arithmetic, using textbook properties of aluminium):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Step</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Heat aluminium from 20°C to 660°C (specific heat ~900 J/kg·K)</td><td>~0.58 MJ per kg</td></tr>
+    <tr><td>Melt it (latent heat ~397 kJ/kg)</td><td>~0.40 MJ per kg</td></tr>
+    <tr><td>Total to melt one kilogram</td><td><strong>~0.97 MJ, about 0.27 kWh</strong></td></tr>
+    <tr><td>To melt one tonne a day, sunlit only (~62% of each orbit)</td><td>~18 kW absorbed, on average while in sunlight</td></tr>
+    <tr><td>Mirror area at 1,361 W/m² sunlight, if half reaches the melt</td><td><strong>~27 m²</strong></td></tr>
+  </tbody>
+</table></div>
+
+<p>About 27 m² of mirror for a tonne a day is roughly a 6 m dish. It's large but not absurd, comparable to big deployable antennas already flown. A single 3-tonne rocket stage is mostly aluminium sheet, so this plant would take a few days per stage. That's well matched to a fleet removing several a year. The harder costs are the ones this table leaves out: radiating waste heat, handling molten metal in microgravity, and cutting the stage into furnace-sized pieces without letting chips escape.</p>
 
 <h3>Turning melt into parts</h3>
 
@@ -199,6 +216,33 @@
 
 <p>In the final round we added a path that earlier proposals didn't have: carbon fibre, ceramics, glass and plastic. They can't be melted into anything useful in a solar furnace, but they don't need to be. Ground into powder and <strong>sintered</strong> (heated and pressed until the particles bond, below melting), mixed scrap becomes dense blocks for radiation and impact shielding. Shielding mainly needs mass and density, not purity. That was the slide titled <em>"Carbon Fibre. Ceramic. Plastic. We have a plan for all of it."</em>, and it's the recycling idea I like most. It's also the least proven: nobody has demonstrated sintering in microgravity, so it needs a ground prototype first, which is why our risk table scheduled it for Generation 2.</p>
 
+<h3>Has anyone made metal parts in space?</h3>
+
+<p>Yes, and very recently. Before 2024, the ISS had only hosted plastic 3D printers. Then ESA and an Airbus-led team flew the first <strong>metal</strong> 3D printer, which melts stainless-steel wire with a high-power laser:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Timeline of ESA's metal 3D printer on the ISS: launched January 2024, first printed S-curve May 2024, first full sample August 2024, second sample December 2024, first sample back on Earth February 2025; recycling debris metal in orbit has not been done">
+  <text class="T" x="24" y="34">Metal printing in orbit: proven once, recycling still to come</text>
+  <line class="axis" x1="40" y1="150" x2="560" y2="150"/>
+  <line class="dash" x1="560" y1="150" x2="690" y2="150"/>
+  <circle class="fillacc" cx="60" cy="150" r="5"/><text class="v" x="60" y="122" text-anchor="middle">Jan 2024</text><text class="s" x="60" y="178" text-anchor="middle">Printer launched</text><text class="q" x="60" y="194" text-anchor="middle">to the ISS</text>
+  <circle class="fillacc" cx="170" cy="150" r="5"/><text class="v" x="170" y="122" text-anchor="middle">May 2024</text><text class="s" x="170" y="178" text-anchor="middle">First print</text><text class="q" x="170" y="194" text-anchor="middle">an S-shaped line</text>
+  <circle class="fillacc" cx="290" cy="150" r="5"/><text class="v" x="290" y="122" text-anchor="middle">Aug 2024</text><text class="s" x="290" y="178" text-anchor="middle">First full sample</text><text class="q" x="290" y="194" text-anchor="middle">stainless steel</text>
+  <circle class="fillacc" cx="410" cy="150" r="5"/><text class="v" x="410" y="122" text-anchor="middle">Dec 2024</text><text class="s" x="410" y="178" text-anchor="middle">Second sample</text>
+  <circle class="fillacc" cx="530" cy="150" r="5"/><text class="v" x="530" y="122" text-anchor="middle">Feb 2025</text><text class="s" x="530" y="178" text-anchor="middle">Back on Earth</text><text class="q" x="530" y="194" text-anchor="middle">tested at ESTEC</text>
+  <rect class="box" x="580" y="210" width="116" height="72" rx="8"/><text class="t" x="592" y="234">Not yet done</text><text class="s" x="592" y="252">Metal recycled</text><text class="s" x="592" y="268">from debris</text>
+  <circle class="ink" cx="660" cy="150" r="5" fill-opacity=".35"/><path class="dash" d="M660 155 V210"/>
+</svg>
+<figcaption><b>Figure 6.</b> Dates from ESA and Airbus. The printer used new wire brought up from Earth. Turning orbital scrap into feedstock is the step nobody has taken yet.</figcaption>
+</figure>
+
+<p>That changes how I see our recycling plan. Two years ago, "print parts in orbit" was the speculative part. Now the open problems are narrower and more concrete:</p>
+<ul>
+  <li><strong>Feedstock from scrap.</strong> The ESA printer used clean wire from Earth. Debris metal arrives as dirty, mixed-alloy sheet that has to be cut, sorted and cleaned first.</li>
+  <li><strong>Scale.</strong> The ISS printer makes small samples inside a sealed box. A recycling mothership has to handle rocket-stage panels.</li>
+  <li><strong>Process.</strong> Laser wire printing, which flew, and friction stir deposition, which we proposed, are different methods. Friction stir deposition has never been run in microgravity.</li>
+</ul>
+
 <h3>Who pays for it</h3>
 
 <p>Here I'm cutting claims rather than fixing them. Our notes said all the debris in orbit is worth hundreds of billions of dollars. I couldn't trace that number to any source, so it's gone. An honest version of the business case looks like this:</p>
@@ -212,12 +256,28 @@
   </tbody>
 </table></div>
 
+<p>There's one useful reference price now. ESA's prime contract with OHB for ClearSpace-1 is worth <strong>€102 million</strong>, for a mission to remove a single 95 kg satellite. That's a demonstration, so it carries all the first-time costs, and it isn't a fair per-object price for an operational service. But it shows the scale a fleet has to beat. If governments are willing to pay on the order of a hundred million euros to prove that one object can be removed, a fleet that removes several large objects a year, at falling cost per object, has a credible customer before any recycled metal is sold. That's why Generation 1's business case rests on removal contracts, with recycling as an upside rather than the foundation.</p>
+
 <p>One idea from Round 1 that we dropped by the final was shipping recycled material to a lunar base. It shows up in our early diagram:</p>
 
 <figure>
 <img src="../images/ogs-round-one.jpg" alt="Early mission diagram: a scout spacecraft classifies debris, a collector captures it with an origami mechanism, an orbital processing station recycles it with a solar furnace, and materials go to a lunar base." width="1280" height="823" loading="lazy">
-<figcaption><b>Figure 6.</b> Our Round 1 diagram, from when the project was still called the Orbital Guardian System. Origami capture and lunar delivery were both gone by the final. Getting material from LEO to the Moon costs a large extra Δv for every kilogram, which wipes out the saving from not launching it from Earth.</figcaption>
+<figcaption><b>Figure 7.</b> Our Round 1 diagram, from when the project was still called the Orbital Guardian System. Origami capture and lunar delivery were both gone by the final. Getting material from LEO to the Moon costs a large extra Δv for every kilogram, which wipes out the saving from not launching it from Earth.</figcaption>
 </figure>
+
+<h2>Who owns the debris?</h2>
+
+<p>We barely mentioned the law in the competition. It may be the hardest problem of all for a recycling fleet.</p>
+
+<ul>
+  <li><strong>Ownership never expires.</strong> Under Article VIII of the 1967 Outer Space Treaty, the state that registers a space object keeps jurisdiction and control over it. That doesn't end when the object dies. A dead Soviet rocket stage still belongs to Russia, and removing it without permission is legally touching another country's property.</li>
+  <li><strong>Damage is a state matter.</strong> The 1972 Liability Convention makes launching states liable for damage their space objects cause, with claims brought state against state. If a CASCADE drone broke a target into fragments that later hit someone's satellite, the question of who pays would go to governments, not companies.</li>
+  <li><strong>Most debris can't even be identified.</strong> The catalogue knows who owns tracked objects. Nobody can say who owns an untracked 2 cm fragment.</li>
+</ul>
+
+<p>Look at today's missions with that in mind. ADRAS-J is approaching a <em>Japanese</em> rocket stage for Japan's space agency. ClearSpace-1 will remove an <em>ESA</em> satellite for ESA. Both chose a target their own side owns, which sidesteps the consent problem entirely. A fleet like ours would need either the same approach, starting with debris owned by its own customers, or international agreements that don't exist yet. Recycling adds one more step: you're not just moving someone's object, you're melting it into your own fuel.</p>
+
+<p>For triage (Part 1), that means one more test before "valuable": <strong>do we have permission?</strong></p>
 
 <h2>What I'd do differently</h2>
 
@@ -228,6 +288,50 @@
   <li><strong>Keep the honest risk table.</strong> The slide we titled "What we need to be real about" was the best thing in our deck. That habit should have been applied to every slide, not saved for the last one.</li>
 </ol>
 
+<h2>What I'm still unsure about</h2>
+
+<p>Writing this up taught me as much about what we don't know as about what we got wrong. These are the questions I'd want answered before believing CASCADE could fly, roughly in the order I'd attack them:</p>
+
+<ol>
+  <li><strong>Does electroadhesion hold on real debris?</strong> Lab tests use clean aluminium and blanket material. Decades-old surfaces are pitted, sun-baked and charged. A cheap ground test on aged samples would settle a lot.</li>
+  <li><strong>How fast is the real cycle time?</strong> Everything about fleet size depends on it, and the only public data point, ADRAS-J, is a single cautious mission.</li>
+  <li><strong>How much tether current can we actually collect?</strong> The month-to-deorbit estimate in Part 3 depends on it, and TSS-1R is still the main flight data point.</li>
+  <li><strong>Can debris aluminium become thruster propellant?</strong> Flown Neumann Drives burn molybdenum. A ground test on cut, recast debris alloy is the obvious next step.</li>
+  <li><strong>Can anything be melted and handled in microgravity at scale?</strong> ESA's printer proves small-scale metal processing in a sealed box; a tonne a day of scrap is a different machine.</li>
+  <li><strong>Who will give consent?</strong> No technical result helps if owners won't allow their debris to be moved or melted.</li>
+</ol>
+
+<p>None of these needs a new spacecraft to start answering. Most can begin in a lab, which is the right place for a six-hour design to go next.</p>
+
+<h2>A checklist for the next team</h2>
+
+<p>If you're entering a design competition like MechaThon, here's what I'd pin above the desk, distilled from everything that went wrong and right for us:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Before you design</th><th>While you design</th><th>Before you present</th></tr></thead>
+  <tbody>
+    <tr><td>Find the target rate or number that defines success (for us: about five large objects a year)</td><td>Write each claim's cost next to its benefit</td><td>Open every link in your references</td></tr>
+    <tr><td>Read what's flying now, not only textbooks (ADRAS-J, ClearSpace-1)</td><td>Run the numbers yourself: Δv, energy, mass</td><td>Check every number appears the same way in report, slides and speech</td></tr>
+    <tr><td>Write requirements before solutions</td><td>Keep a log of rejected ideas and why</td><td>Prepare for the obvious physics question on each subsystem</td></tr>
+    <tr><td>Check the law and ownership early</td><td>Prefer three defended ideas to eight sketched ones</td><td>Keep a risk slide, and make it honest</td></tr>
+  </tbody>
+</table></div>
+
+<h2>A demonstration ladder</h2>
+
+<p>No agency would fund a full fleet on paper, and it shouldn't. The real industry has been climbing a ladder one rung at a time, and CASCADE would have to climb the same one. Each rung retires one risk before the next one costs more:</p>
+<ol>
+  <li><strong>Inspect.</strong> Fly close to a real uncooperative object and measure how it moves. Astroscale's ADRAS-J did this with an H-IIA upper stage in 2024, closing to within about 15 m. That one mission turned the spin of a real target from an estimate into a measurement.</li>
+  <li><strong>Capture one object.</strong> Grab a single, known target and deorbit it. That's ClearSpace-1's job. Until this works, everything after it is speculation.</li>
+  <li><strong>Despin before capture.</strong> Slow a tumbling target with a laser or ion beam from a safe distance, then grab it. Nobody has flown this yet, and it's the rung where our Part 4 work would sit.</li>
+  <li><strong>Remove several objects with one vehicle.</strong> Prove that the drones can come back and go again, and that the propellant budget in Part 3 holds up over repeated cycles.</li>
+  <li><strong>Process material.</strong> Melt and recast a small amount of debris metal in orbit. ESA's metal 3D printer on the ISS is the nearest existing step, and it's still a long way from a furnace that handles a rocket stage.</li>
+</ol>
+
+<p>Seen this way, CASCADE isn't one mission. It's rungs three to five, and the honest pitch is that the first two are being paid for by someone else right now. A team that wanted to make our idea real would do best to design for rung three first, since a working despin is useful to every capture mission on the ladder whether or not the rest of the fleet ever flies.</p>
+
+<p>The timeline matters too. ClearSpace-1 isn't planned to launch until around 2029–2030, and ADRAS-J's follow-on capture mission is still ahead. If each rung takes a few years and depends on the one before, a despin demonstration is realistically an early-2030s mission, multi-object removal comes after that, and in-orbit recycling of debris metal is a decade or more away. That's slower than our pitch implied, but it isn't a reason to stop. Most of the rungs are useful on their own, so a programme can be paid for one step at a time instead of betting everything on the last one.</p>
+
 <h2>Where this leaves CASCADE</h2>
 
 <p>Take away the overstated claims and what's left is still a good design. It's a fleet that keeps working without trips back to Earth. It sorts debris before spending propellant on it, captures only what's worth catching, slows tumblers without touching them, gets some power from the orbit and some fuel from its targets, and turns part of what it collects into shielding and parts. Each piece is backed by published research. None of it has flown together yet. That's an honest place for a six-hour design to end up, and I'd rather publish that version than the one we pitched.</p>
@@ -236,7 +340,7 @@
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/embed/bythenumbers">ESA Space Debris Office, Space debris by the numbers (updated November 2026)</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li><li><a href="https://www.astroscale.com/news/astroscales-adras-j-achieves-historic-15-meter-approach-to-space-debris">Astroscale, ADRAS-J achieves historic 15-meter approach to space debris (December 2024)</a></li><li><a href="https://www.satellitetoday.com/technology/2026/11/18/esa-ohb-and-clearspace-move-forward-on-active-debris-removal-mission/">Via Satellite, ESA, OHB and ClearSpace move forward on active debris removal mission (November 2026)</a></li><li><a href="https://www.esa.int/ESA_Multimedia/Images/2025/02/Metal_made_in_space_lands_on_Earth">ESA, Metal made in space lands on Earth (February 2025)</a></li><li><a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/introliability-convention.html">UNOOSA, Convention on International Liability for Damage Caused by Space Objects</a></li><li><a href="https://ntrs.nasa.gov/citations/20220000823">USC SERC and JPL, REACCH: Reactive Electro-Adhesive Capture Cloth for grappling space debris (2020)</a></li><li><a href="https://ntrs.nasa.gov/citations/20000025437">NASA, The TSS-1R electrodynamic tether experiment: scientific and technological results</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../nudging-debris-with-light/"><span>Previous</span><b>Nudging debris with light: laser ablation and de-tumbling</b></a></nav>
 </article>
 </main>
