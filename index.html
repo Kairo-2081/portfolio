@@ -254,8 +254,11 @@ footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wra
 .w { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: start; padding: 14px; margin: 0 -14px; border: 1px solid transparent; transition: background .25s, border-color .25s; }
 .w:hover, .w:focus-visible { background: color-mix(in srgb, var(--surface) 85%, transparent); border-color: var(--line); }
 .w-img { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, .55); }
-.w-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.w:hover .w-img img, .w:focus-visible .w-img img { transform: scale(1.045); }
+.w-img { position: relative; }
+.w-img img, .w-img video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .35s ease; }
+.w-img video { position: absolute; inset: 0; opacity: 0; }
+.w-img.playing video { opacity: 1; }
+.w:hover .w-img img, .w:hover .w-img video, .w:focus-visible .w-img img, .w:focus-visible .w-img video { transform: scale(1.045); }
 .w-body { display: block; min-width: 0; padding-top: 2px; }
 .w-cue { display: inline-flex; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--accent); opacity: .0; transform: translateX(-4px); transition: opacity .25s, transform .25s; }
 .w:hover .w-cue, .w:focus-visible .w-cue { opacity: 1; transform: none; }
@@ -400,7 +403,7 @@ html.locked { overflow: hidden; }
     <h2>Work</h2>
     <ul class="work">
       <li><a class="w" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/liveniro/bounce-classic.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/liveniro/bounce-classic.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/liveniro.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/liveniro.png" alt="" width="22" height="22"></span>LiveNiro</span><span class="w-yr">2026</span></span>
         <span class="w-line">Puts any project <span class="hl">running in its own README</span>, on every push.</span>
         <span class="tags"><span>GitHub Actions</span><span>Bash</span><span>Open source</span></span>
@@ -408,7 +411,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/dineniro/floor.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/dineniro/floor.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/dineniro.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/dineniro.svg" alt="" width="22" height="22"></span>DineNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
         <span class="w-line">Restaurant operations from the floor plan to the paid bill, with the rules enforced in <span class="hl g">PostgreSQL</span>.</span>
         <span class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span></span>
@@ -416,7 +419,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/shopniro/tour.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/shopniro/tour.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/shopniro.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/shopniro.png" alt="" width="22" height="22"></span>ShopNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
         <span class="w-line">A multi-vendor marketplace with <span class="hl">bKash and SSLCOMMERZ</span> payments and delivery riders.</span>
         <span class="tags"><span>Bun</span><span>TypeScript</span><span>PostgreSQL</span></span>
@@ -424,7 +427,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/gocart/home.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/gocart/home.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/gocart.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/gocart.svg" alt="" width="22" height="22"></span>GoCart</span><span class="w-yr">2026</span></span>
         <span class="w-line">Multi-vendor e-commerce with the rules in <span class="hl g">PostgreSQL</span> itself.</span>
         <span class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span></span>
@@ -432,7 +435,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/CSB2.0" data-open="csb" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/csb/home.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/csb/home.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/csb.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/csb.svg" alt="" width="22" height="22"></span>CSB 2.0</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2025</span></span>
         <span class="w-line">Ten campus services behind one <span class="hl">BUET sign-in</span>.</span>
         <span class="tags"><span>Full-stack</span><span>PL/pgSQL</span><span>Groq</span></span>
@@ -440,7 +443,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/LibraryManager" data-open="bookverse" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/bookverse/dashboard.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/bookverse/dashboard.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/bookverse.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/bookverse.svg" alt="" width="22" height="22"></span>BookVerse</span><span class="w-yr">2025</span></span>
         <span class="w-line">A <span class="hl g">JavaFX</span> library system with fines and a chat room.</span>
         <span class="tags"><span>Java</span><span>JavaFX</span><span>Gradle</span></span>
@@ -448,7 +451,7 @@ html.locked { overflow: hidden; }
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/Bounce-Classic" data-open="bounce" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/bounce/menu.jpg" alt="" loading="lazy"></span>
+        <span class="w-img"><img src="assets/projects/bounce/menu.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/bounce.mp4" aria-hidden="true" tabindex="-1"></video></span>
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/bounce.svg" alt="" width="22" height="22"></span>Bounce Classic</span><span class="w-yr">2025</span></span>
         <span class="w-line">A <span class="hl g">C++</span> ball platformer with <span class="hl">80 levels</span>.</span>
         <span class="tags"><span>C++</span><span>iGraphics</span><span>OpenGL</span></span>
@@ -1251,6 +1254,52 @@ html.locked { overflow: hidden; }
     } else { pick(); }
   });
 })();
+
+  // Work thumbnails: play a short clip on hover or focus; on touch screens, while the card is in view
+  (function () {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var touch = window.matchMedia("(hover: none)");
+    function start(box) {
+      if (calm.matches) return;
+      var v = box.querySelector("video"); if (!v) return;
+      if (!v.src) v.src = v.getAttribute("data-src");
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function stop(box) {
+      var v = box.querySelector("video"); box.classList.remove("playing");
+      if (v && !v.paused) v.pause();
+    }
+    document.querySelectorAll(".w").forEach(function (card) {
+      var box = card.querySelector(".w-img"), v = box && box.querySelector("video");
+      if (!v) return;
+      v.addEventListener("playing", function () { box.classList.add("playing"); });
+      card.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") start(box); });
+      card.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") stop(box); });
+      card.addEventListener("focus", function () { start(box); });
+      card.addEventListener("blur", function () { stop(box); });
+    });
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (touch.matches && !saver) {
+      // play only the clip nearest the middle of the screen, so one runs at a time
+      var boxes = [].slice.call(document.querySelectorAll(".w-img")).filter(function (b) { return b.querySelector("video"); });
+      var current = null, queued = false;
+      function pick() {
+        queued = false;
+        var mid = innerHeight / 2, best = null, gap = Infinity;
+        boxes.forEach(function (b) {
+          var r = b.getBoundingClientRect(), shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+          if (shown < r.height * 0.6) return;
+          var d = Math.abs((r.top + r.bottom) / 2 - mid);
+          if (d < gap) { gap = d; best = b; }
+        });
+        if (best === current) return;
+        if (current) stop(current);
+        current = best; if (best) start(best);
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(pick); } }
+      addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); queue();
+    }
+  })();
 </script>
 </body>
 </html>
