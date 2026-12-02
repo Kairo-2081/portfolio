@@ -45,7 +45,7 @@
   <p class="kicker">CASCADE · Part 3 of 5</p>
   <h1>Debris as fuel: tethers, Neumann Drives and the energy bill</h1>
   <p class="dek">How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs in orbit and in watts.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>15 min read</span></p>
   <div class="prose">
 <p class="lede">The competition brief named the bottleneck directly: chasers run out of propellant after one or two targets. Our answer was to stop treating debris only as a hazard and start treating it as a resource: electricity while it's being dragged down, and propellant once it's been cut up. Both work. Neither is free, and our competition version left out what each one costs.</p>
 
@@ -133,7 +133,62 @@
 
 <p>For the debris, losing altitude is the point. The tether is deorbiting it without propellant, and the electricity comes along as a bonus. For the drone it's a debt. After it detaches, it has to climb back to its working altitude, and that climb costs propellant. Overall the trade is still good: drag the debris down, keep the energy, pay back only the drone's own share of the climb. But it is a trade, and our competition pitch called it "free".</p>
 
-<p>Two more practical limits:</p>
+<h3>How fast does the tether bring debris down?</h3>
+
+<p>Voltage alone doesn't tell you power or drag; current does. TSS-1R demonstrated ampere-level currents, so take <strong>1 A through a 3 km tether</strong> as an illustrative operating point and follow the physics (my calculation):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Quantity</th><th>Formula</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Drag force on the stack</td><td>F = I · L · B</td><td>1 A × 3,000 m × 30 µT ≈ <strong>0.09 N</strong></td></tr>
+    <tr><td>Electrical power</td><td>P = F · v</td><td>0.09 N × 7.8 km/s ≈ <strong>700 W</strong>, about 17 kWh a day</td></tr>
+    <tr><td>Slowing of a 1.2 t stack</td><td>a = F / m</td><td>7.5 × 10⁻⁵ m/s², about <strong>6.5 m/s per day</strong></td></tr>
+    <tr><td>Speed change to spiral from 500 km down to 200 km</td><td>v(200 km) − v(500 km)</td><td>about 172 m/s</td></tr>
+    <tr><td>Time to get there</td><td></td><td>roughly <strong>a month</strong></td></tr>
+  </tbody>
+</table></div>
+
+<p>Below about 200 km the atmosphere takes over and the stage falls within days. The drone has to let go well before then. That's a striking result: a tether carrying a modest current could bring a tonne-class stage down in about a month, without propellant, while charging the drone's batteries. It's also an upper-end estimate. Real current depends on how well the bare section collects electrons, which varies with plasma density along the orbit, and power drawn off for charging can't also go into maximising drag. I'd treat "weeks to a few months" as the honest range.</p>
+
+<h3>Who actually pays the altitude?</h3>
+
+<p>Here's a detail I only noticed while checking the numbers, and it makes the trade much better than it first looks. The energy comes out of the <em>whole stack's</em> orbit, but most of the stack is debris. In my example, 1,000 of the 1,200 kg is the rocket stage the drone is trying to bring down anyway.</p>
+
+<p>Say the tether harvests 10 kWh and the stack sinks about 7.1 km. When the drone lets go, only the drone, about 200 kg, has to climb back. Raising a 200 kg drone 7.1 km at 500 km takes a velocity change of about <strong>3.9 m/s</strong>. On a metal plasma thruster at 17 km/s, that's about <strong>46 grams</strong> of propellant. On a resistojet it's about 270 grams. (My calculation, with the same Hohmann-transfer and rocket-equation formulas used throughout this series.)</p>
+
+<p>So the drone keeps all 10 kWh and pays back its own share of the altitude for a few tens of grams of metal. The debris pays the rest by falling, which is the whole point. That's why the tether and the Neumann Drive work so well together, and why "free" was the wrong word but "cheap" is the right one.</p>
+
+<h3>Tethers have flown, and failed, before</h3>
+
+<p>Electrodynamic tethers aren't speculative. They've flown several times since the 1990s, and their history is mostly a story about deployment:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Deployed tether lengths on a log scale: TSS-1 1992 under 270 metres, PMG 1993 500 metres, TSS-1R 1996 19.7 kilometres before it broke, Dragracer 2020 70 metres">
+  <text class="T" x="24" y="34">Long tethers work; deploying them is the hard part</text>
+  <text class="q" x="24" y="56">Length actually deployed in flight, log scale</text>
+  <line class="grid" x1="240" y1="70" x2="240" y2="250"/><line class="grid" x1="350" y1="70" x2="350" y2="250"/><line class="grid" x1="460" y1="70" x2="460" y2="250"/><line class="grid" x1="570" y1="70" x2="570" y2="250"/><line class="grid" x1="680" y1="70" x2="680" y2="250"/>
+  <text class="q" x="240" y="270" text-anchor="middle">10 m</text><text class="q" x="350" y="270" text-anchor="middle">100 m</text><text class="q" x="460" y="270" text-anchor="middle">1 km</text><text class="q" x="570" y="270" text-anchor="middle">10 km</text><text class="q" x="680" y="270" text-anchor="middle">100 km</text>
+  <text class="t" x="24" y="96">TSS-1, 1992</text><text class="q" x="24" y="112">jammed; partial deployment</text><rect class="bar2" x="240" y="82" width="157" height="26" rx="3"/><text class="v" x="405" y="101">&lt; 270 m</text>
+  <text class="t" x="24" y="140">PMG, 1993</text><text class="q" x="24" y="156">worked as motor and generator</text><rect class="bar" x="240" y="126" width="187" height="26" rx="3"/><text class="v" x="435" y="145">500 m</text>
+  <text class="t" x="24" y="184">TSS-1R, 1996</text><text class="q" x="24" y="200">~3,500 V; severed by an arc</text><rect class="bar" x="240" y="170" width="362" height="26" rx="3"/><text class="v" x="610" y="189">19.7 km</text>
+  <text class="t" x="24" y="228">Dragracer, 2020</text><text class="q" x="24" y="244">passive tape; deorbited in 8 months</text><rect class="bar2" x="240" y="214" width="93" height="26" rx="3"/><text class="v" x="341" y="233">70 m</text>
+</svg>
+<figcaption><b>Figure 3.</b> Flight history from NASA, ESA's eoPortal and Lorenzini's 2024 review of tethers in space. TSS-1R was meant to reach 20.7 km.</figcaption>
+</figure>
+
+<div class="wide"><table>
+  <thead><tr><th>Mission</th><th>What it proved</th><th>What went wrong</th></tr></thead>
+  <tbody>
+    <tr><td>PMG (NASA, 1993)</td><td>A 500 m conducting tether can work as both a generator and a motor, closing its circuit through hollow-cathode plasma contactors</td><td>Short and brief, by design</td></tr>
+    <tr><td>TSS-1R (NASA and ASI, 1996)</td><td>About 3,500 V generated; ampere-level current; better electrodynamic efficiency than theory predicted</td><td>An insulation flaw let an electrical arc cut the tether at 19.7 km, just short of full length</td></tr>
+    <tr><td>ProSEDS (NASA, 2003)</td><td>A 15 km propulsive tether was built</td><td>Never flown</td></tr>
+    <tr><td>Dragracer (2020)</td><td>A 70 m metallised tape sped up deorbit of its host satellite, which came down within 8 months</td><td>Passive only, without a cathode for active current</td></tr>
+  </tbody>
+</table></div>
+
+<p>For CASCADE, the lessons are specific: deploy slowly and under control, design the insulation for high voltage from the start, and use a bare, uninsulated collecting section so there's less insulation to fail. Our 1–3 km tether is far shorter than TSS-1R's, which helps. It's also far longer than anything a CubeSat has deployed.</p>
+
+<p>Two more practical limits on tether power:</p>
 <ul>
   <li>Tether output rises and falls with ionospheric density, which changes with solar activity, time of day and altitude.</li>
   <li>Long tethers settle into a vertical line under gravity gradient forces, may not point where you want, and can snag on solar panels and antennas.</li>
@@ -157,7 +212,7 @@
   <text class="q" x="368" y="152">rod is fed forward</text><text class="q" x="368" y="168">as its tip erodes</text>
   <text class="q" x="24" y="206">Rod metal: magnesium, titanium, aluminium, molybdenum and more. In CASCADE, aluminium cut from debris.</text>
 </svg>
-<figcaption><b>Figure 3.</b> How a pulsed cathodic arc thruster works, simplified. Exhaust speed is the 17 km/s NASA Glenn measured in its own metal plasma thruster tests.</figcaption>
+<figcaption><b>Figure 4.</b> How a pulsed cathodic arc thruster works, simplified. Exhaust speed is the 17 km/s NASA Glenn measured in its own metal plasma thruster tests.</figcaption>
 </figure>
 
 <p>Three things made it the right choice for us:</p>
@@ -182,7 +237,7 @@
 
 <h3>What that buys</h3>
 
-<p>The rocket equation turns exhaust speed into propellant mass: m<sub>prop</sub> = m<sub>0</sub> (1 − e<sup>−Δv/v<sub>e</sub></sup>). Here's an illustrative case, not a design point: a <strong>200 kg drone making a 100 m/s transfer</strong>, about one 100 km altitude change and back from Part 1's Figure 3.</p>
+<p>The rocket equation turns exhaust speed into propellant mass: m<sub>prop</sub> = m<sub>0</sub> (1 − e<sup>−Δv/v<sub>e</sub></sup>). Here's an illustrative case, not a design point: a <strong>200 kg drone making a 100 m/s transfer</strong>, about one 100 km altitude change and back from Part 1's Figure 4.</p>
 
 <figure>
 <svg class="dia" viewBox="0 0 720 230" role="img" aria-label="Propellant for a 100 m/s burn on a 200 kg drone: resistojet about 6.7 kg, metal plasma thruster at 17 km/s about 1.2 kg, at Neumann's claimed 98 km/s about 0.2 kg">
@@ -194,10 +249,21 @@
   <text class="t" x="24" y="140">Metal plasma, measured</text><text class="q" x="24" y="156">17 km/s (NASA Glenn)</text><rect class="bar" x="250" y="128" width="59" height="24" rx="4"/><text class="v" x="317" y="145">1.2 kg</text>
   <text class="t" x="24" y="186">Metal plasma, claimed</text><text class="q" x="24" y="202">98 km/s (Neumann, Mg)</text><rect class="bar" x="250" y="174" width="10" height="24" rx="3" fill-opacity=".4"/><text class="v" x="268" y="191">0.2 kg</text>
 </svg>
-<figcaption><b>Figure 4.</b> Even at the conservative measured speed, the metal thruster uses about a fifth of the resistojet's propellant. Over dozens of transfers, that decides whether a drone can stay in orbit.</figcaption>
+<figcaption><b>Figure 5.</b> Even at the conservative measured speed, the metal thruster uses about a fifth of the resistojet's propellant. Over dozens of transfers, that decides whether a drone can stay in orbit.</figcaption>
 </figure>
 
 <p>The cost is thrust and power. Cathodic arc thrusters push gently, in the micronewton to millinewton range, so transfers take days to weeks instead of minutes, and every pulse needs electrical energy. That's why the tether and the Neumann Drive belong together: one supplies electricity, the other spends it efficiently.</p>
+
+<h3>From the lab to orbit</h3>
+
+<p>When we pitched the Neumann Drive, it was easy to treat it as a lab curiosity. It has moved on since then:</p>
+<ul>
+  <li><strong>June 2023:</strong> the first Neumann Drive reached orbit on a Skykraft satellite, launched on SpaceX's Transporter-8 rideshare. Its propellant was <strong>molybdenum</strong>.</li>
+  <li><strong>December 2023:</strong> Neumann Space reported completing its first series of on-orbit tests, including charging the power capacitors and test-firing the thruster.</li>
+  <li><strong>Since then:</strong> later models (ND-25, ND-50) have flown on further rideshares, with the ND-50 commissioned on Surrey Satellite Technology's CarbSAR demonstration. The range now covers about 25 W to over 300 W of input power.</li>
+</ul>
+
+<p>One honest caveat for our design: the thrusters that have flown burn molybdenum, which the company picked as the best propellant for its thruster. Burning <em>aluminium cut from debris</em> is something Neumann Space describes as possible, and has tested on the ground with recycled metal, but it hasn't flown. That's why our Generation 1 plan only expected recycled aluminium to cover part of the propellant.</p>
 
 <h3>Closing the loop: debris to fuel rods</h3>
 
@@ -212,7 +278,7 @@
   <path class="lnacc" d="M174 95H204" marker-end="url(#l-ac)"/><path class="lnacc" d="M354 95H384" marker-end="url(#l-ac)"/><path class="lnacc" d="M534 95H564" marker-end="url(#l-ac)"/>
   <path class="lnacc" d="M630 130V180H99V130" marker-end="url(#l-ac)"/><text class="a" x="364" y="172" text-anchor="middle">drone reaches the next target</text>
 </svg>
-<figcaption><b>Figure 5.</b> The loop that gives CASCADE its name. In Generation 1, recycled aluminium was meant to cover part of the drones' propellant, not all of it.</figcaption>
+<figcaption><b>Figure 6.</b> The loop that gives CASCADE its name. In Generation 1, recycled aluminium was meant to cover part of the drones' propellant, not all of it.</figcaption>
 </figure>
 
 <p>What could go wrong:</p>
@@ -222,6 +288,23 @@
   <li><strong>Cutting makes chips.</strong> Shearing a frame in the open can release fragments, which is the one thing a cleanup mission can't do. Cutting has to happen inside an enclosed bay.</li>
   <li><strong>Hazardous leftovers.</strong> Some debris still holds propellant such as hydrazine, which is toxic and can explode. Our notes treated it as a fuel bonus. Realistically, those tanks are hazards to make safe, not fuel to harvest.</li>
 </ul>
+
+<h3>A propellant budget for one cycle</h3>
+
+<p>Put the pieces together for a single target, with a 200 kg drone, a target 50 km above its parking orbit, and a plane shift handled by J2 drift (my calculation; the station-keeping line is an allowance, not a calculation):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Manoeuvre</th><th>Δv</th></tr></thead>
+  <tbody>
+    <tr><td>Raise to the target's altitude (+50 km)</td><td>~28 m/s</td></tr>
+    <tr><td>J2 plane drift: park 100 km away and come back</td><td>~110 m/s</td></tr>
+    <tr><td>Station-keeping, fly-arounds, spin matching (allowance)</td><td>~10 m/s</td></tr>
+    <tr><td>Climb back after the tether descent</td><td>~4 m/s</td></tr>
+    <tr><td><strong>Total per cycle</strong></td><td><strong>~150 m/s</strong></td></tr>
+  </tbody>
+</table></div>
+
+<p>On a resistojet alone, that's about <strong>10 kg</strong> of propellant per target. On a metal plasma thruster at the measured 17 km/s, it's about <strong>1.8 kg</strong> of metal. A rocket stage carries hundreds of kilograms of aluminium, so even if only a small fraction becomes usable rods, one captured stage can in principle fuel many future cycles. That ratio, not the "infinite fuel" slogan, is the real argument for the fuel loop. In practice the resistojet still does the jobs that need thrust quickly, so a real drone would split the budget between the two.</p>
 
 <h2>Layer 4: navigating by letting go</h2>
 
@@ -238,10 +321,29 @@
   <circle class="ink" cx="639" cy="150" r="5"/><text class="s" x="632" y="134" text-anchor="end">55 m/s: +100 km</text>
   <circle class="ink" cx="699" cy="150" r="5"/><text class="s" x="696" y="200" text-anchor="end">133 m/s: 1° plane change (off scale)</text>
 </svg>
-<figcaption><b>Figure 6.</b> The separation push is two to four orders of magnitude short of a real transfer. Our final round risk table marked "momentum navigation precision" as low risk, with correction burns as backup. Correction burns are the main event here, not the backup.</figcaption>
+<figcaption><b>Figure 7.</b> The separation push is two to four orders of magnitude short of a real transfer. Our final round risk table marked "momentum navigation precision" as low risk, with correction burns as backup. Correction burns are the main event here, not the backup.</figcaption>
 </figure>
 
 <p>It's still worth doing. Aiming every release well saves a little correction-burn propellant at no cost. It just isn't an engine.</p>
+
+<h2>Changing planes for free: let Earth do it</h2>
+
+<p>Part 1 showed that changing an orbit's tilt or orientation is what drains a chaser. Turning the orbital plane by 10° at 500 km costs over 1,000 m/s, more propellant than any drone carries. There's a much cheaper method, and it's one of the most useful ideas I came across while writing this up.</p>
+
+<p>Earth isn't a perfect sphere. It bulges at the equator, and that bulge slowly swings every orbit's plane around Earth's axis. This is <strong>nodal precession</strong>, driven by the term orbital mechanics calls J2. The rate depends on altitude and inclination. Sun-synchronous satellites rely on it, choosing an orbit whose plane turns about one degree a day to keep pace with the Sun.</p>
+
+<p>Because the rate depends on altitude, two objects at different heights drift apart in plane orientation by themselves. A drone can use that: drop to a different altitude, wait while Earth turns its plane relative to the target's, then climb back when the planes line up. For orbits inclined at 98° (my calculation from the standard J2 formula):</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Parking altitude vs target at 500 km</th><th>Relative drift</th><th>Time to shift 10°</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>600 km</td><td>~0.05° a day</td><td>~190 days</td><td>Two altitude changes, ~110 m/s round trip</td></tr>
+    <tr><td>800 km</td><td>~0.15° a day</td><td>~68 days</td><td>Two larger altitude changes, ~320 m/s round trip</td></tr>
+    <tr><td>Direct plane change</td><td>Immediate</td><td>Minutes</td><td>~1,300 m/s</td></tr>
+  </tbody>
+</table></div>
+
+<p>That's the trade at the heart of a fleet that lives in orbit: <strong>time instead of propellant</strong>. A one-target mission can't wait half a year. A fleet working through a queue of targets can schedule drones so that each one drifts toward its next target while others are busy. This is also why our triage needs to be a scheduler, not just a sorter. Which target is "next" depends on whose plane is drifting toward whom.</p>
 
 <h2>Putting it together</h2>
 
@@ -261,7 +363,7 @@
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://ntrs.nasa.gov/api/citations/20240007160/downloads/Mackey_FRANKOVICH%20et%20al_IEPC24_V5.pdf">NASA Glenn, thrust measurements of the Xantus metal plasma thruster (IEPC 2024)</a></li><li><a href="https://satellitetoday.com/newspace/2017/08/01/neumann-space-exec-new-potential-use-orbital-debris">Via Satellite, Neumann Space exec on a new potential use for orbital debris (2017)</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://ntrs.nasa.gov/api/citations/20240007160/downloads/Mackey_FRANKOVICH%20et%20al_IEPC24_V5.pdf">NASA Glenn, thrust measurements of the Xantus metal plasma thruster (IEPC 2024)</a></li><li><a href="https://satellitetoday.com/newspace/2017/08/01/neumann-space-exec-new-potential-use-orbital-debris">Via Satellite, Neumann Space exec on a new potential use for orbital debris (2017)</a></li><li><a href="https://www.australiandefence.com.au/defence/cyber-space/neumann-space-successfully-tests-propulsion-system">Australian Defence Magazine, Neumann Space successfully tests propulsion system in orbit (2023)</a></li><li><a href="https://ntrs.nasa.gov/citations/20000025437">NASA, The TSS-1R electrodynamic tether experiment: scientific and technological results</a></li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../grabbing-something-spinning/"><span>Previous</span><b>Grabbing something that&#x27;s spinning</b></a><a class="next" href="../nudging-debris-with-light/"><span>Next</span><b>Nudging debris with light: laser ablation and de-tumbling</b></a></nav>
 </article>
 </main>
