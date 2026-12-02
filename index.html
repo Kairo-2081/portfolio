@@ -231,6 +231,42 @@ footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wra
   .w { grid-template-columns: 1fr; gap: 14px; }
 }
 
+/* detailed background */
+.tl2 { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl2::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
+.tl2 > li { position: relative; padding: 8px 0 26px 30px; }
+.tl2 > li:last-child { padding-bottom: 4px; }
+.tl2 > li::before { content: ""; position: absolute; left: 0; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--line)); }
+.tl2 > li:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.tl2-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.tl2 h3 { font-size: 17px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
+.tl2 .when { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl2 .org { margin-top: 2px; font-size: 14.5px; color: var(--accent); }
+.tl2 li > p:not(.org) { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.7; }
+.pts { margin-top: 10px; display: grid; gap: 6px; }
+.pts li { position: relative; padding-left: 18px; color: var(--soft); font-size: 15px; line-height: 1.6; }
+.pts li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1px; background: var(--accent); }
+.grp { margin: 22px 0 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.grp:first-of-type { margin-top: 4px; }
+.aw { list-style: none; margin: 0; padding: 0; }
+.aw li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.aw li:last-child { border-bottom: 0; }
+.aw .yr { font-size: 13px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.aw b { font-weight: 500; color: var(--ink); }
+.aw p { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.more { margin-top: 10px; }
+.more summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 14px; color: var(--accent); padding: 8px 0; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 16px; line-height: 1; transition: transform .2s; }
+.more[open] summary::after { transform: rotate(45deg); }
+.more[open] summary { margin-bottom: 4px; }
+.more summary .c, .more[open] summary .o { display: none; }
+.more[open] summary .c { display: inline; }
+@media (max-width: 560px) {
+  .tl2-head { flex-direction: column; gap: 2px; }
+  .aw li { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+}
+
 /* project walkthrough */
 html.locked { overflow: hidden; }
 .proj { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: min(880px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
@@ -395,31 +431,79 @@ html.locked { overflow: hidden; }
 
   <section class="blk" id="experience">
     <h2>Experience</h2>
-    <ul class="rows">
-      <li><span><b>Online instructor and question setter</b>, Achieve EdTech</span><span class="sub">Problem-solving masterclasses and Mathematics and Physics questions for engineering admission.</span><span class="when now-tag">Now</span></li>
-      <li><span><b>Private tutor and admission mentor</b>, independent</span><span class="sub">Mathematics, Physics, Chemistry and Science up to SSC level, and admission strategy.</span><span class="when">2025 – now</span></li>
-      <li><span><b>Computer science instructor</b>, independent</span><span class="sub">Taught a first-year Computer Science course to a student at UCLA.</span><span class="when">2025 – 2026</span></li>
-    </ul>
+    <ol class="tl2">
+      <li>
+        <div class="tl2-head"><h3>Online instructor and question setter</h3><span class="when now-tag">Aug 2026 – now</span></div>
+        <p class="org">Achieve EdTech</p>
+        <p>I record problem-solving masterclasses for engineering admission candidates, breaking hard problems into conceptual steps, and set the Mathematics and Physics questions for the preparation batch.</p>
+        <ul class="pts"><li>Masterclasses and YouTube lessons for admission preparation</li><li>Question setting for Mathematics and Physics</li></ul>
+      </li>
+      <li>
+        <div class="tl2-head"><h3>Private tutor and admission mentor</h3><span class="when">2025 – now</span></div>
+        <p class="org">Independent</p>
+        <p>I tutor individuals and batches in Mathematics, Physics, Chemistry and Science up to SSC level, and coach admission candidates on how to prepare.</p>
+        <ul class="pts"><li>One-to-one and batch teaching</li><li>Admission strategy for candidates aiming for the country's top universities</li></ul>
+      </li>
+      <li>
+        <div class="tl2-head"><h3>Computer science instructor</h3><span class="when">2025 – 2026</span></div>
+        <p class="org">Independent</p>
+        <p>I taught a first-year Computer Science course to a student enrolled at UCLA.</p>
+      </li>
+      <li>
+        <div class="tl2-head"><h3>Peer tutor</h3><span class="when">2022 – 2024</span></div>
+        <p class="org">Barishal Cadet College</p>
+        <p>Where my teaching started: mentoring juniors at the college.</p>
+      </li>
+    </ol>
   </section>
 
   <section class="blk" id="education">
     <h2>Education</h2>
-    <ul class="rows">
-      <li><span><b>BSc in Computer Science and Engineering</b>, BUET</span><span class="when">2025 – 2029</span></li>
-      <li><span><b>HSC, Science</b>, Barishal Cadet College</span><span class="sub">GPA 5.00, 1st place in the Barishal Board.</span><span class="when">2022 – 2024</span></li>
-      <li><span><b>SSC, Science</b>, Barishal Cadet College</span><span class="sub">GPA 5.00, 4th place in the Barishal Board.</span><span class="when">2020 – 2022</span></li>
-    </ul>
+    <ol class="tl2">
+      <li>
+        <div class="tl2-head"><h3>BSc in Computer Science and Engineering</h3><span class="when">2025 – 2029</span></div>
+        <p class="org">Bangladesh University of Engineering and Technology (BUET)</p>
+        <ul class="pts"><li>Ranked 18th nationally in the CSE admission examination</li><li>Grade 3.73</li><li>Grand Finalist at the BUET CSE Hackathon and the BUET ME Mechathon</li></ul>
+      </li>
+      <li>
+        <div class="tl2-head"><h3>Higher Secondary Certificate, Science</h3><span class="when">2022 – 2024</span></div>
+        <p class="org">Barishal Cadet College</p>
+        <ul class="pts"><li>GPA 5.00, 1st place in the Barishal Board</li><li>House Cultural Prefect and peer tutor</li><li>Champion team member in the inter-house volleyball competition</li></ul>
+      </li>
+      <li>
+        <div class="tl2-head"><h3>Secondary School Certificate, Science</h3><span class="when">2020 – 2022</span></div>
+        <p class="org">Barishal Cadet College</p>
+        <ul class="pts"><li>GPA 5.00, 4th place in the Barishal Board</li></ul>
+      </li>
+    </ol>
   </section>
 
   <section class="blk" id="recognition">
     <h2>Recognition</h2>
-    <ul class="rows">
-      <li><span><b>Grand Finalist</b>, BUET ME Mechathon</span><span class="sub">Top 8 of 25 teams, on NASA's space debris removal problem.</span><span class="when">2026</span></li>
-      <li><span><b>Grand Finalist</b>, BUET CSE Hackathon</span><span class="sub">Top 8 of 20 teams, with a cross-university networking platform.</span><span class="when">2025</span></li>
-      <li><span><b>4th Place</b>, Bangladesh Physics Olympiad</span><span class="when">2024</span></li>
-      <li><span><b>Finalist</b>, International Youth Math Challenge</span><span class="when">2022</span></li>
-      <li><span><b>1st Runner-Up</b>, Bangladesh Biology Olympiad</span><span class="when">2022</span></li>
+    <h3 class="grp">University</h3>
+    <ul class="aw">
+      <li><span class="yr">2026</span><div><b>Grand Finalist, BUET ME Mechathon</b><p>Top 8 of 25 teams, tackling NASA's space debris removal problem.</p></div></li>
+      <li><span class="yr">2025</span><div><b>Grand Finalist, BUET CSE Hackathon</b><p>Top 8 of 20 teams, with a cross-university student networking platform.</p></div></li>
     </ul>
+    <h3 class="grp">Olympiads and national competitions</h3>
+    <ul class="aw">
+      <li><span class="yr">2024</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round.</p></div></li>
+      <li><span class="yr">2022</span><div><b>Finalist, International Youth Math Challenge</b><p>International round.</p></div></li>
+      <li><span class="yr">2022</span><div><b>1st Runner-Up, Bangladesh Biology Olympiad</b><p>Divisional round.</p></div></li>
+    </ul>
+    <details class="more">
+      <summary><span class="o">Show 8 earlier results</span><span class="c">Show fewer</span></summary>
+      <ul class="aw">
+        <li><span class="yr">2022</span><div><b>Selected, Bangladesh Mathematical Olympiad</b><p>Regional round.</p></div></li>
+        <li><span class="yr">2020</span><div><b>4th Place, Bangladesh Physics Olympiad</b><p>Divisional round.</p></div></li>
+        <li><span class="yr">2020</span><div><b>Srijonshil Medha Onneshon</b><p>1st at Upazila level, 1st at Zila level, 3rd at Divisional level.</p></div></li>
+        <li><span class="yr">2019</span><div><b>National Finalist, GEIST Programme on Leadership and Education</b><p>International programme, national round.</p></div></li>
+        <li><span class="yr">2019</span><div><b>1st Runner-Up, Bangladesh Mathematical Olympiad</b><p>Regional round.</p></div></li>
+        <li><span class="yr">2022 – 24</span><div><b>Multiple-time 1st Place, Essay Writing Competition</b><p>Barishal Cadet College.</p></div></li>
+        <li><span class="yr">2022 – 24</span><div><b>Position Holder, Inter-House Math Olympiad</b><p>Barishal Cadet College.</p></div></li>
+        <li><span class="yr">2022</span><div><b>Selected, Inter Cadet College Robotics Workshop</b><p>One of 3 students chosen college-wide.</p></div></li>
+      </ul>
+    </details>
   </section>
 
   <section class="blk" id="stack">
