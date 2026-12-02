@@ -19,6 +19,15 @@
 <link rel="stylesheet" href="../../blog/blog.css">
 </head>
 <body>
+<svg class="pl-defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="pl-bar" x1="0" x2="1" y1="0" y2="0"><stop class="s-acc-deep" offset="0"/><stop class="s-acc" offset="1"/></linearGradient>
+<linearGradient id="pl-bar2" x1="0" x2="1" y1="0" y2="0"><stop class="s-mut-deep" offset="0"/><stop class="s-mut" offset="1"/></linearGradient>
+<linearGradient id="pl-box" x1="0" x2="0" y1="0" y2="1"><stop class="s-box-top" offset="0"/><stop class="s-box-bot" offset="1"/></linearGradient>
+<linearGradient id="pl-hot" x1="0" x2="0" y1="0" y2="1"><stop class="s-hot-top" offset="0"/><stop class="s-hot-bot" offset="1"/></linearGradient>
+<radialGradient id="pl-body" cx="35%" cy="30%" r="75%"><stop class="s-body-in" offset="0"/><stop class="s-body-out" offset="1"/></radialGradient>
+<linearGradient id="pl-shadow" x1="0" x2="1" y1="0" y2="0"><stop class="s-sh-a" offset="0"/><stop class="s-sh-b" offset="1"/></linearGradient>
+<filter id="pl-glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
 <header class="bar" id="bar">
   <div class="col">
     <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
@@ -68,9 +77,9 @@
 <svg class="dia" viewBox="0 0 720 200" role="img" aria-label="Audit of eleven submitted references: two confirmed, one led to an unrelated report, one returned page not found, one would not load, two could not be confirmed, four plausible but unopened at the time">
   <text class="T" x="24" y="30">Only 2 of our 11 references were checked and correct</text>
   <rect class="bar" x="24" y="56" width="120" height="40" rx="4"/>
-  <rect class="ink" x="146" y="56" width="58" height="40" rx="4" fill-opacity=".85"/>
-  <rect class="ink" x="206" y="56" width="58" height="40" rx="4" fill-opacity=".6"/>
-  <rect class="ink" x="266" y="56" width="58" height="40" rx="4" fill-opacity=".4"/>
+  <rect class="hot" x="146" y="56" width="58" height="40" rx="4"/><text class="a" x="175" y="80" text-anchor="middle">wrong</text>
+  <rect class="hot" x="206" y="56" width="58" height="40" rx="4"/><text class="a" x="235" y="80" text-anchor="middle">404</text>
+  <rect class="hot" x="266" y="56" width="58" height="40" rx="4"/><text class="a" x="295" y="80" text-anchor="middle">dead</text>
   <rect class="bar2" x="326" y="56" width="120" height="40" rx="4"/>
   <rect class="box" x="448" y="56" width="248" height="40" rx="4"/>
   <text class="s" x="84" y="80" text-anchor="middle">2 correct</text>
@@ -80,7 +89,7 @@
   <text class="t" x="24" y="152">Wrong paper:</text><text class="s" x="120" y="152">a "NASA tether report" that is about ground-control software</text>
   <text class="t" x="24" y="174">Dead:</text><text class="s" x="70" y="174">one NASA link returns "page not found"; one ESA link won't load at all</text>
 </svg>
-<figcaption><b>Figure 2.</b> An audit of the reference list we submitted. The three middle blocks are the wrong paper and the two dead links. Every source in this blog series is one I've opened, and each post lists its own at the bottom.</figcaption>
+<figcaption><b>Figure 2.</b> An audit of the reference list we submitted. The three outlined blocks are the wrong paper and the two dead links. Every source in this blog series is one I've opened, and each post lists its own at the bottom.</figcaption>
 </figure>
 
 <p>None of us opened those links on the day. The rule I take from it: <strong>open every source you cite, and quote numbers only from pages you've read.</strong> It costs minutes. Not doing it costs credibility in front of the judges.</p>
@@ -167,9 +176,9 @@
   <text class="q" x="24" y="50">Melting point, °C</text>
   <line class="grid" x1="200" y1="64" x2="200" y2="200"/><line class="grid" x1="340" y1="64" x2="340" y2="200"/><line class="grid" x1="480" y1="64" x2="480" y2="200"/><line class="grid" x1="620" y1="64" x2="620" y2="200"/>
   <text class="q" x="200" y="218" text-anchor="middle">0</text><text class="q" x="340" y="218" text-anchor="middle">600</text><text class="q" x="480" y="218" text-anchor="middle">1,200</text><text class="q" x="620" y="218" text-anchor="middle">1,800</text>
-  <text class="t" x="24" y="90">Aluminium</text><rect class="bar" x="200" y="76" width="154" height="24" rx="4"/><text class="s" x="372" y="93">660</text>
-  <text class="t" x="24" y="140">Copper (wiring)</text><rect class="bar2" x="200" y="126" width="253" height="24" rx="4"/><text class="s" x="461" y="143">1,085</text>
-  <text class="t" x="24" y="190">Titanium</text><rect class="bar2" x="200" y="176" width="389" height="24" rx="4"/><text class="s" x="597" y="193">~1,668</text>
+  <text class="t" x="24" y="90">Aluminium</text><rect class="bar" x="200" y="76" width="154" height="24" rx="4"/><text class="v" x="372" y="93">660</text>
+  <text class="t" x="24" y="140">Copper (wiring)</text><rect class="bar2" x="200" y="126" width="253" height="24" rx="4"/><text class="v" x="461" y="143">1,085</text>
+  <text class="t" x="24" y="190">Titanium</text><rect class="bar2" x="200" y="176" width="389" height="24" rx="4"/><text class="v" x="597" y="193">~1,668</text>
   <line class="lnacc" x1="363" y1="62" x2="363" y2="206"/><text class="a" x="370" y="240">furnace target ~700°C</text>
 </svg>
 <figcaption><b>Figure 5.</b> In our final we claimed the furnace would melt aluminium and titanium. Titanium needs more than twice that temperature, so in the corrected design it's cut and stored instead.</figcaption>

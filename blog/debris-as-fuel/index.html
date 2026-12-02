@@ -19,6 +19,15 @@
 <link rel="stylesheet" href="../../blog/blog.css">
 </head>
 <body>
+<svg class="pl-defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="pl-bar" x1="0" x2="1" y1="0" y2="0"><stop class="s-acc-deep" offset="0"/><stop class="s-acc" offset="1"/></linearGradient>
+<linearGradient id="pl-bar2" x1="0" x2="1" y1="0" y2="0"><stop class="s-mut-deep" offset="0"/><stop class="s-mut" offset="1"/></linearGradient>
+<linearGradient id="pl-box" x1="0" x2="0" y1="0" y2="1"><stop class="s-box-top" offset="0"/><stop class="s-box-bot" offset="1"/></linearGradient>
+<linearGradient id="pl-hot" x1="0" x2="0" y1="0" y2="1"><stop class="s-hot-top" offset="0"/><stop class="s-hot-bot" offset="1"/></linearGradient>
+<radialGradient id="pl-body" cx="35%" cy="30%" r="75%"><stop class="s-body-in" offset="0"/><stop class="s-body-out" offset="1"/></radialGradient>
+<linearGradient id="pl-shadow" x1="0" x2="1" y1="0" y2="0"><stop class="s-sh-a" offset="0"/><stop class="s-sh-b" offset="1"/></linearGradient>
+<filter id="pl-glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
 <header class="bar" id="bar">
   <div class="col">
     <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
@@ -181,9 +190,9 @@
   <text class="q" x="24" y="50">Propellant for Δv = 100 m/s on a 200 kg drone, kilograms (my calculation)</text>
   <line class="grid" x1="250" y1="64" x2="250" y2="196"/><line class="grid" x1="400" y1="64" x2="400" y2="196"/><line class="grid" x1="550" y1="64" x2="550" y2="196"/>
   <text class="q" x="250" y="214" text-anchor="middle">0</text><text class="q" x="400" y="214" text-anchor="middle">3 kg</text><text class="q" x="550" y="214" text-anchor="middle">6 kg</text>
-  <text class="t" x="24" y="90">Resistojet</text><text class="q" x="24" y="106">~3 km/s exhaust</text><rect class="bar2" x="250" y="78" width="334" height="24" rx="4"/><text class="s" x="592" y="95">6.7 kg</text>
-  <text class="t" x="24" y="140">Metal plasma, measured</text><text class="q" x="24" y="156">17 km/s (NASA Glenn)</text><rect class="bar" x="250" y="128" width="59" height="24" rx="4"/><text class="s" x="317" y="145">1.2 kg</text>
-  <text class="t" x="24" y="186">Metal plasma, claimed</text><text class="q" x="24" y="202">98 km/s (Neumann, Mg)</text><rect class="bar" x="250" y="174" width="10" height="24" rx="3" fill-opacity=".4"/><text class="s" x="268" y="191">0.2 kg</text>
+  <text class="t" x="24" y="90">Resistojet</text><text class="q" x="24" y="106">~3 km/s exhaust</text><rect class="bar2" x="250" y="78" width="334" height="24" rx="4"/><text class="v" x="592" y="95">6.7 kg</text>
+  <text class="t" x="24" y="140">Metal plasma, measured</text><text class="q" x="24" y="156">17 km/s (NASA Glenn)</text><rect class="bar" x="250" y="128" width="59" height="24" rx="4"/><text class="v" x="317" y="145">1.2 kg</text>
+  <text class="t" x="24" y="186">Metal plasma, claimed</text><text class="q" x="24" y="202">98 km/s (Neumann, Mg)</text><rect class="bar" x="250" y="174" width="10" height="24" rx="3" fill-opacity=".4"/><text class="v" x="268" y="191">0.2 kg</text>
 </svg>
 <figcaption><b>Figure 4.</b> Even at the conservative measured speed, the metal thruster uses about a fifth of the resistojet's propellant. Over dozens of transfers, that decides whether a drone can stay in orbit.</figcaption>
 </figure>
@@ -225,7 +234,7 @@
   <line class="axis" x1="60" y1="150" x2="680" y2="150"/>
   <line class="grid" x1="60" y1="140" x2="60" y2="160"/><line class="grid" x1="215" y1="140" x2="215" y2="160"/><line class="grid" x1="370" y1="140" x2="370" y2="160"/><line class="grid" x1="525" y1="140" x2="525" y2="160"/><line class="grid" x1="680" y1="140" x2="680" y2="160"/>
   <text class="q" x="60" y="180" text-anchor="middle">0.01</text><text class="q" x="215" y="180" text-anchor="middle">0.1</text><text class="q" x="370" y="180" text-anchor="middle">1</text><text class="q" x="525" y="180" text-anchor="middle">10</text><text class="q" x="680" y="180" text-anchor="middle">100</text>
-  <rect class="bar" x="60" y="118" width="310" height="20" rx="4"/><text class="s" x="64" y="110">separation push: about 1 cm/s to 1 m/s (illustrative)</text>
+  <rect class="bar" x="60" y="118" width="310" height="20" rx="4"/><text class="v" x="64" y="110">separation push: about 1 cm/s to 1 m/s (illustrative)</text>
   <circle class="ink" cx="639" cy="150" r="5"/><text class="s" x="632" y="134" text-anchor="end">55 m/s: +100 km</text>
   <circle class="ink" cx="699" cy="150" r="5"/><text class="s" x="696" y="200" text-anchor="end">133 m/s: 1° plane change (off scale)</text>
 </svg>
