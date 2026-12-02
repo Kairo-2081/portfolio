@@ -175,8 +175,16 @@ h2 { font-family: var(--serif); font-variation-settings: "opsz" 144; font-weight
 /* work */
 .rows { border-top: 1px solid var(--rule); }
 .row { display: grid; grid-template-columns: 150px minmax(0, 1.3fr) minmax(0, 1fr) 48px; gap: 12px 24px; padding: 32px 15px; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); align-items: start; }
-.row:hover, .row:focus-visible { background: var(--ink); color: var(--bg); }
-.row:hover .dim, .row:focus-visible .dim { color: inherit; opacity: .72; }
+.row { position: relative; }
+.row:hover, .row:focus-within { background: var(--ink); color: var(--bg); }
+.row:hover .dim, .row:focus-within .dim { color: inherit; opacity: .72; }
+.row .go { text-decoration: none; color: inherit; }
+.row .go::after { content: ""; position: absolute; inset: 0; }
+.row .go:focus-visible { outline: none; }
+.row:has(.go:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.row .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; margin: 0 0 18px; border: 1px solid var(--rule); background: var(--rule); }
+.row .more { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+.row .more a { position: relative; z-index: 1; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .row .num { font-family: var(--mono); font-size: 13px; padding-top: 14px; }
 .row h3 { font-family: var(--serif); font-variation-settings: "opsz" 72; font-weight: 500; font-size: clamp(30px, 2.7vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.005em; }
 .row .sub { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
@@ -260,7 +268,7 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       </div>
     </div>
     <dl class="facts">
-      <div><dt>Now</dt><dd>Building ShopNiro, a multi-vendor marketplace</dd></div>
+      <div><dt>Now</dt><dd>Building LiveNiro and DineNiro</dd></div>
       <div><dt>Studying</dt><dd>BSc CSE, BUET (2nd year)</dd></div>
       <div><dt>Focus</dt><dd>Full-stack web · C++ · DSA</dd></div>
       <div><dt>Also</dt><dd>Teaches math, physics and CS</dd></div>
@@ -292,7 +300,7 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
     <div class="head"><div class="l"><span class="n">( 01 )</span><h2>About</h2></div></div>
     <div class="about-grid">
       <div>
-        <p>I'm a Computer Science and Engineering student at BUET. Right now I'm building ShopNiro, an open-source multi-vendor marketplace with local payments and an AI shopping assistant.</p>
+        <p>I'm a Computer Science and Engineering student at BUET. Right now I'm building LiveNiro, an open-source GitHub Action that shows any project running in its own README, and DineNiro, a restaurant operations platform. Before that came ShopNiro, an open-source multi-vendor marketplace with local payments and an AI shopping assistant.</p>
         <p>I tend to learn things by building them. A library system in JavaFX. A retro game in C++ on OpenGL. Marketplaces from scratch, and a campus platform I forked and heavily optimized with Team Redemption. Each one sharpened my curiosity for how systems come together.</p>
         <p class="dim">I also compete in case-solving events and hackathons, and I teach math, physics and computer science to students at every level.</p>
         <div class="btns">
@@ -349,13 +357,8 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
         <li><div class="d">2026</div><h3>Grand Finalist — BUET ME Mechathon</h3><p>Top 8 of 25 teams, tackling NASA's space debris removal problem.</p></li>
         <li><div class="d">2025</div><h3>Grand Finalist — BUET CSE Hackathon</h3><p>Top 8 of 20 teams, with a cross-university student networking platform.</p></li>
         <li><div class="d">2024</div><h3>4th Place — Bangladesh Physics Olympiad</h3><p>Divisional round.</p></li>
-        <li><div class="d">2022 — 2024</div><h3>Multiple-time 1st Place — Essay Writing Competition</h3><p>Barishal Cadet College.</p></li>
         <li><div class="d">2022</div><h3>Finalist — International Youth Math Challenge</h3><p>International round.</p></li>
         <li><div class="d">2022</div><h3>1st Runner-Up — Bangladesh Biology Olympiad</h3><p>Divisional round.</p></li>
-        <li><div class="d">2022</div><h3>Selected — Inter Cadet College Robotics Workshop</h3><p>One of 3 students chosen college-wide.</p></li>
-        <li><div class="d">2020</div><h3>4th Place — Bangladesh Physics Olympiad</h3><p>Divisional round.</p></li>
-        <li><div class="d">2019</div><h3>National Finalist — GEIST Programme on Leadership and Education</h3><p>International programme, national round.</p></li>
-        <li><div class="d">2019</div><h3>1st Runner-Up — Bangladesh Mathematical Olympiad</h3><p>Regional round.</p></li>
       </ul>
     </div>
   </div>
@@ -370,7 +373,7 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       <div><h3>Data</h3><p><span>PostgreSQL</span><span>Relational schema design</span><span>Data caching</span></p></div>
       <div><h3>Desktop &amp; graphics</h3><p><span>JavaFX</span><span>iGraphics</span><span>OpenGL</span><span>Gradle</span></p></div>
       <div><h3>Integrations</h3><p><span>bKash</span><span>Nagad</span><span>SSLCOMMERZ</span><span>Gemini API</span><span>Resend API</span><span>Capacitor</span><span>Electron</span><span>GitHub Actions</span></p></div>
-      <div><h3>Foundations</h3><p><span>Data structures &amp; algorithms</span><span>Problem solving</span><span>Case solving</span></p></div>
+      <div><h3>Foundations</h3><p><span>Data structures &amp; algorithms</span><span>Object-oriented programming</span></p></div>
     </div>
     <p class="domains cap dim">Domains — Full-stack web · E-commerce · Desktop apps · Game development · Data structures &amp; algorithms</p>
   </div>
@@ -380,48 +383,48 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
   <div class="in">
     <div class="head"><div class="l"><span class="n">( 03 )</span><h2>Work</h2></div><span class="cap dim">Selected · 2025 — 2026</span></div>
     <div class="rows">
-      <a class="row" href="https://github.com/Kairo-2081/LiveNiro">
+      <article class="row">
         <span class="num dim">01</span>
-        <div><h3>LiveNiro</h3><span class="sub dim">Open-source GitHub Action</span><span class="when dim">Nov 2026 — Present</span></div>
-        <div class="desc"><p class="dim">Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p><div class="tags dim"><span>GitHub Actions</span><span>Bash</span><span>MIT</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/DineNiro">
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a></h3><span class="sub dim">Open-source GitHub Action</span><span class="when dim">Nov 2026 — Present</span></div>
+        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/liveniro.jpg" aria-label="LiveNiro recordings of a C++ game, a website, a console program and a desktop app, each built and run on a GitHub runner"><source src="assets/work/liveniro.mp4" type="video/mp4"></video><p class="dim">Puts a project running in its own README. On every push it detects the stack, builds the game, desktop app, web app or console program, runs it on a virtual screen, plays it with a short input script and records a GIF. Zero-config for C/C++, Java, Python, Rust, Go, .NET, Flutter, Godot, iGraphics and most web stacks, with databases started on demand.</p><div class="tags dim"><span>GitHub Actions</span><span>Bash</span><span>MIT</span></div></div>
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">02</span>
-        <div><h3>DineNiro</h3><span class="sub dim">Restaurant operations SaaS</span><span class="when dim">Nov 2026 — Present</span></div>
-        <div class="desc"><p class="dim">One workspace for the owner, floor, kitchen and till: seating, a kitchen display, split bills across cash, card, bKash and Nagad, and reports that match the till. Each restaurant is approved before it trades, and double-booked tables and cross-restaurant data leaks are blocked by PostgreSQL constraints, not just the UI.</p><div class="tags dim"><span>TypeScript</span><span>React</span><span>Express</span><span>PostgreSQL</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/ShopNiro">
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/DineNiro">DineNiro</a></h3><span class="sub dim">Restaurant operations SaaS</span><span class="when dim">Nov 2026 — Present</span></div>
+        <div class="desc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/dineniro-dark.jpg"><img class="shot" src="assets/work/dineniro-light.jpg" alt="DineNiro floor plan beside a paid bill and its printed receipt" loading="lazy" width="1800" height="640"></picture><p class="dim">One workspace for the owner, floor, kitchen and till: seating, a kitchen display, split bills across cash, card, bKash and Nagad, and reports that match the till. Each restaurant is approved before it trades, and double-booked tables and cross-restaurant data leaks are blocked by PostgreSQL constraints, not just the UI.</p><div class="tags dim"><span>TypeScript</span><span>React</span><span>Express</span><span>PostgreSQL</span></div><div class="more"><a href="https://dineniro-xhdy.onrender.com">Live app ↗</a></div></div>
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">03</span>
-        <div><h3>ShopNiro</h3><span class="sub dim">Multi-vendor marketplace</span><span class="when dim">Jun 2026 — Present</span></div>
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/ShopNiro">ShopNiro</a></h3><span class="sub dim">Multi-vendor marketplace</span><span class="when dim">Jun 2026 — Present</span></div>
         <div class="desc"><p class="dim">An open-source marketplace where customers browse and track orders, admin-approved sellers manage stores, and a Gemini assistant helps shoppers find products. Pays through bKash and SSLCOMMERZ, uses httpOnly JWT sessions, and ships to Android, iOS and desktop via Capacitor and Electron.</p><div class="tags dim"><span>Bun</span><span>Vite</span><span>TypeScript</span><span>PostgreSQL</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/GoCart">
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">04</span>
-        <div><h3>GoCart</h3><span class="sub dim">Multi-vendor e-commerce</span><span class="when dim">2026</span></div>
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/GoCart">GoCart</a></h3><span class="sub dim">Multi-vendor e-commerce</span><span class="when dim">2026</span></div>
         <div class="desc"><p class="dim">A full-stack marketplace built for speed and type safety, with separate portals for customers, merchants and admins.</p><div class="tags dim"><span>TypeScript</span><span>Vite</span><span>Bun / Node.js</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/CSB2.0">
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">05</span>
-        <div><h3>CSB 2.0 · Campus Hub</h3><span class="sub dim">Campus community platform</span><span class="when dim">2025</span></div>
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/CSB2.0">CSB 2.0 · Campus Hub</a></h3><span class="sub dim">Campus community platform</span><span class="when dim">2025</span></div>
         <div class="desc"><p class="dim">Unifies students, faculty and administrators. Built with Team Redemption by forking and heavily optimizing an existing codebase: end-to-end type safety, data caching and an embedded AI assistant.</p><div class="tags dim"><span>Full-stack</span><span>Type safety</span><span>AI assistant</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/LibraryManager">
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">06</span>
-        <div><h3>BookVerse</h3><span class="sub dim">Library management</span><span class="when dim">2025</span></div>
-        <div class="desc"><p class="dim">Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><div class="tags dim"><span>JavaFX</span><span>Gradle</span></div></div>
-        <span class="arr">↗</span>
-      </a>
-      <a class="row" href="https://github.com/Kairo-2081/Bounce-Classic">
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/LibraryManager">BookVerse</a></h3><span class="sub dim">Library management</span><span class="when dim">2025</span></div>
+        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/bookverse.jpg" aria-label="BookVerse welcome screen, demo library, dashboard, inventory and members, recorded by LiveNiro"><source src="assets/work/bookverse.mp4" type="video/mp4"></video><p class="dim">Automates library inventory and member workflows. Flat-file storage means small and medium institutions don't need to install a database.</p><div class="tags dim"><span>JavaFX</span><span>Gradle</span></div></div>
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
+      <article class="row">
         <span class="num dim">07</span>
-        <div><h3>Bounce Classic</h3><span class="sub dim">Retro game recreation</span><span class="when dim">2025</span></div>
-        <div class="desc"><p class="dim">A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><div class="tags dim"><span>C++</span><span>iGraphics</span><span>OpenGL</span></div></div>
-        <span class="arr">↗</span>
-      </a>
+        <div><h3><a class="go" href="https://github.com/Kairo-2081/Bounce-Classic">Bounce Classic</a></h3><span class="sub dim">Retro game recreation</span><span class="when dim">2025</span></div>
+        <div class="desc"><video class="shot" muted loop playsinline preload="none" poster="assets/work/bounce-classic.jpg" aria-label="Bounce Classic being played, recorded by LiveNiro"><source src="assets/work/bounce-classic.mp4" type="video/mp4"></video><p class="dim">A ground-up recreation of the retro mobile puzzle-platformer in C++ on a modernized iGraphics framework with OpenGL acceleration, plus developer tools and performance improvements.</p><div class="tags dim"><span>C++</span><span>iGraphics</span><span>OpenGL</span></div></div>
+        <span class="arr" aria-hidden="true">↗</span>
+      </article>
     </div>
   </div>
 </section>
@@ -459,7 +462,6 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       <div class="links">
         <a href="https://github.com/Kairo-2081">GitHub</a>
         <a href="https://www.linkedin.com/in/kairo2081/">LinkedIn</a>
-        <a href="tel:+8801756840340">Phone</a>
       </div>
     </div>
   </div>
@@ -502,6 +504,18 @@ footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap
       navigator.clipboard.writeText(t).then(function () { msg("Copied"); }, pick);
     } else { pick(); }
   });
+
+  var vids = document.querySelectorAll("video.shot");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else { e.target.pause(); }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
 
   var topbtn = document.getElementById("topbtn");
   topbtn.addEventListener("click", function () {
