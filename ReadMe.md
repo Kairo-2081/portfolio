@@ -27,7 +27,7 @@ selected work, teaching and contact, in light and dark.
 
 | | |
 | --- | --- |
-| **What it is** | A one-page personal portfolio: the page is `index.html`, and the DineNiro banner lives in `assets/work/` |
+| **What it is** | A one-page personal portfolio, all in `index.html` |
 | **Sections** | About, Skills, Work, Teaching, Contact |
 | **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each linking to its repository |
 | **Theme** | Follows the system light or dark setting through `prefers-color-scheme` |
