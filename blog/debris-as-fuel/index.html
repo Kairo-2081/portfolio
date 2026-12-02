@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs.">
+<meta name="description" content="How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs in orbit and in watts.">
 <title>Debris as fuel: tethers, Neumann Drives and the energy bill · Raian Rashid Mayel</title>
 <meta name="theme-color" content="#12100e">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Debris as fuel: tethers, Neumann Drives and the energy bill · Raian Rashid Mayel">
-<meta property="og:description" content="How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs.">
+<meta property="og:description" content="How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs in orbit and in watts.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,59 +35,220 @@
 <article class="post">
   <p class="kicker">CASCADE · Part 3 of 5</p>
   <h1>Debris as fuel: tethers, Neumann Drives and the energy bill</h1>
-  <p class="dek">How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs.</p>
+  <p class="dek">How a drone could leave each capture with charged batteries and fresh propellant, and what that really costs in orbit and in watts.</p>
   <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
   <div class="prose">
-<p>The competition brief named the bottleneck directly: chasers run out of propellant after one or two targets. Our answer was to stop treating debris only as a hazard and use it as a resource: a source of electricity while it's being deorbited, and of propellant afterwards. This post covers how that works and what it costs.</p>
+<p class="lede">The competition brief named the bottleneck directly: chasers run out of propellant after one or two targets. Our answer was to stop treating debris only as a hazard and start treating it as a resource: electricity while it's being dragged down, and propellant once it's been cut up. Both work. Neither is free, and our competition version left out what each one costs.</p>
 
-<h2>Four layers of propulsion</h2>
-<p>No single engine covers every phase, so each drone carries a stack:</p>
+<p>This post goes through the drone's four propulsion layers, the physics behind the two clever ones, and an honest energy budget.</p>
+
+<h2>One drone, one cycle, four kinds of thrust</h2>
+
+<p>No single engine suits every phase of a capture. A drone needs strong, quick thrust to close in on a target, patient efficiency between targets, and as many free nudges as it can get. So each chaser carries a stack, and different layers take over at different moments:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Drone mission cycle: leave mothership and intercept on resistojet; capture; tether generates power and drags debris down; strip metal; detach with a separation nudge; cruise to the next target on the Neumann Drive">
+  <defs><marker id="c-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Each phase of a capture uses a different energy source</text>
+  <rect class="box" x="24" y="56" width="120" height="88" rx="8"/><text class="t" x="36" y="80">1 Intercept</text><text class="s" x="36" y="100">Resistojet or</text><text class="s" x="36" y="116">arcjet: quick,</text><text class="s" x="36" y="132">strong thrust</text>
+  <rect class="box" x="164" y="56" width="120" height="88" rx="8"/><text class="t" x="176" y="80">2 Capture</text><text class="s" x="176" y="100">Wrap, despin</text><text class="s" x="176" y="116">(Part 2)</text>
+  <rect class="hot" x="304" y="56" width="120" height="88" rx="8"/><text class="t" x="316" y="80">3 Tether</text><text class="s" x="316" y="100">Generates power,</text><text class="s" x="316" y="116">drags the stack</text><text class="s" x="316" y="132">down</text>
+  <rect class="hot" x="444" y="56" width="120" height="88" rx="8"/><text class="t" x="456" y="80">4 Strip</text><text class="s" x="456" y="100">Shear aluminium</text><text class="s" x="456" y="116">for fuel rods;</text><text class="s" x="456" y="132">take gas if any</text>
+  <rect class="box" x="584" y="56" width="112" height="88" rx="8"/><text class="t" x="596" y="80">5 Detach</text><text class="s" x="596" y="100">Separation</text><text class="s" x="596" y="116">push used as</text><text class="s" x="596" y="132">a free trim</text>
+  <rect class="hot" x="304" y="196" width="260" height="76" rx="8"/><text class="t" x="316" y="222">6 Cruise: Neumann Drive</text><text class="s" x="316" y="242">Burns debris metal with stored</text><text class="s" x="316" y="258">electricity; next target or mothership</text>
+  <path class="ln" d="M144 100H164" marker-end="url(#c-ah)"/><path class="ln" d="M284 100H304" marker-end="url(#c-ah)"/><path class="ln" d="M424 100H444" marker-end="url(#c-ah)"/><path class="ln" d="M564 100H584" marker-end="url(#c-ah)"/>
+  <path class="ln" d="M640 144V234H564" marker-end="url(#c-ah)"/>
+  <path class="ln" d="M304 234H84V144" marker-end="url(#c-ah)"/>
+  <text class="q" x="96" y="226">loop to the next target</text>
+</svg>
+<figcaption><b>Figure 1.</b> A chaser's cycle. The highlighted steps run on what the debris provides; the others draw on the drone's own reserves.</figcaption>
+</figure>
+
 <div class="wide"><table>
-  <thead><tr><th>Layer</th><th>Used for</th><th>Energy comes from</th></tr></thead>
+  <thead><tr><th>Layer</th><th>Used for</th><th>Energy from</th><th>Strength</th><th>Weakness</th></tr></thead>
   <tbody>
-    <tr><td>Resistojet or arcjet</td><td>Intercept and departure, when thrust matters</td><td>Stored propellant, heated electrically</td></tr>
-    <tr><td>Electrodynamic tether</td><td>Power generation and dragging debris down</td><td>The orbit itself</td></tr>
-    <tr><td>Neumann Drive</td><td>Long, efficient transfers between targets</td><td>Metal stripped from debris, plus electricity</td></tr>
-    <tr><td>Separation nudge</td><td>Small trims after detaching</td><td>The push of letting go</td></tr>
+    <tr><td>Resistojet or arcjet</td><td>Intercept, departure, emergencies</td><td>Stored propellant heated electrically</td><td>Real thrust when timing matters</td><td>Uses propellant fastest</td></tr>
+    <tr><td>Electrodynamic tether</td><td>Power, and dragging debris down</td><td>The orbit itself</td><td>No propellant at all</td><td>Lowers the drone's orbit too</td></tr>
+    <tr><td>Neumann Drive</td><td>Long, slow transfers</td><td>Debris metal plus electricity</td><td>Very little mass per m/s</td><td>Tiny thrust, needs lots of power</td></tr>
+    <tr><td>Separation push</td><td>Small trims after detaching</td><td>Letting go</td><td>Free</td><td>Small; only points one way</td></tr>
   </tbody>
 </table></div>
 
-<h2>The tether as a generator</h2>
-<p>The 1–3 km conductive tether from Part 2 has a second job. Any conductor moving through a magnetic field gets a voltage along its length:</p>
+<h2>Layer 1: the boring one that has to be there</h2>
+
+<p>A <strong>resistojet</strong> heats stored propellant with an electric element before it leaves the nozzle. An <strong>arcjet</strong> does the same with an electric arc, which runs hotter. Both are long-flown, well-understood technology. They aren't efficient, but they give real thrust when the drone has to close in, hold station or get out of the way. Everything clever in this post exists to let this layer fire less often. The Power and Supply mothership from Part 1 refills it from propellant launched from the ground.</p>
+
+<h2>Layer 2: the tether as a generator</h2>
+
+<p>The 1–3 km conductive tether from Part 2 has a second job. Any conductor moving through a magnetic field has a voltage induced along its length. A drone in LEO moves through Earth's field at orbital speed:</p>
+
 <p class="eq">EMF = v · B · L</p>
-<p>With orbital speed <em>v</em> ≈ 7.8 km/s and Earth's field <em>B</em> ≈ 30 µT in LEO, that's about <strong>234 V per kilometre</strong>, so roughly 700 V for a 3 km tether. Closing the circuit through the surrounding ionospheric plasma (using a bare tether section or a plasma contactor) lets current flow. That current charges the drone's batteries and supercapacitors. We called this the drone's KERS, after the energy-recovery systems used in motorsport.</p>
 
-<div class="note"><b>The catch we glossed over.</b> The electricity isn't free. Current flowing in the tether feels a Lorentz force that opposes the orbital motion, so the energy you harvest comes out of the orbit. The debris and the drone attached to it both sink. That's exactly what you want for the debris, because you're deorbiting it anyway. The drone has to pay that altitude back after it lets go. Output also varies with the density of the ionosphere, which changes with solar activity, time of day and altitude.</div>
+<p>With <em>v</em> ≈ 7.8 km/s and <em>B</em> ≈ 30 µT, that's about <strong>234 V per kilometre</strong>, so roughly <strong>700 V across a 3 km tether</strong>. These are round numbers. Earth's field varies with latitude, and what counts is the speed relative to the field, so the real value moves around.</p>
 
-<h2>Eating the debris: the Neumann Drive</h2>
-<p>The Neumann Drive, from Australia's Neumann Space, is a pulsed cathodic arc thruster. Short electrical arcs vaporise the tip of a <strong>solid metal rod</strong> into plasma and throw it out the back. It has no tanks, valves or pressurised propellant. Neumann Space built it to run on metals like aluminium, titanium and magnesium, and has pointed to orbital debris as a possible fuel source. That's exactly the loop we wanted.</p>
+<figure>
+<svg class="dia" viewBox="0 0 720 320" role="img" aria-label="Electrodynamic tether: orbital velocity and Earth's magnetic field induce a voltage along the tether; current closes through the ionosphere; the current in the field feels a Lorentz force opposite the motion, which is drag">
+  <defs><marker id="t-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="t-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Motion through Earth's field makes current, and current makes drag</text>
+  <rect class="hot" x="150" y="62" width="70" height="44" rx="6"/><text class="q" x="228" y="102">drone + debris</text>
+  <line class="lnacc" x1="185" y1="106" x2="185" y2="270"/><circle class="fillacc" cx="185" cy="274" r="7"/>
+  <text class="q" x="196" y="196">tether, 1–3 km</text>
+  <path class="ln" d="M240 84H330" marker-end="url(#t-ah)"/><text class="s" x="246" y="76">velocity v ≈ 7.8 km/s</text>
+  <text class="s" x="290" y="150">B (into page)</text><text class="ink" x="296" y="178" font-size="16">⊗ ⊗</text><text class="ink" x="296" y="204" font-size="16">⊗ ⊗</text>
+  <path class="ln" d="M228 250 V130" marker-end="url(#t-ah)"/><text class="s" x="236" y="240">current I (EMF ≈ v·B·L)</text>
+  <path class="dash" d="M185 278 C 60 290, 50 140, 150 104"/><text class="q" x="24" y="300">circuit closes through ionospheric plasma</text>
+  <path class="lnacc" d="M148 74H60" marker-end="url(#t-ac)"/><text class="a" x="24" y="94">Lorentz force = drag</text>
+  <text class="t" x="400" y="150">What you get</text><text class="s" x="400" y="170">Electricity for batteries and</text><text class="s" x="400" y="188">supercapacitors, while current flows</text>
+  <text class="t" x="400" y="226">What it costs</text><text class="s" x="400" y="246">A force against the motion: drag.</text><text class="s" x="400" y="264">The whole stack loses orbital energy</text><text class="s" x="400" y="282">and height. Bad for the drone,</text><text class="s" x="400" y="300">good for the debris.</text>
+</svg>
+<figcaption><b>Figure 2.</b> An electrodynamic tether. Getting current to flow needs electrical contact with the surrounding plasma, through a bare section of tether or a plasma contactor, and how well that works depends on ionospheric density.</figcaption>
+</figure>
 
-<p>The plan:</p>
-<ol>
-  <li>Robotic shears on the chaser cut aluminium from the captured structure.</li>
-  <li>The Recycling mothership casts and machines it into feed rods (Part 5).</li>
-  <li>The drone burns those rods between targets, powered partly by the tether's electricity.</li>
-</ol>
+<p>To turn that voltage into usable current, the circuit has to close through the thin plasma around the spacecraft. That means a bare, uninsulated stretch of tether that collects electrons, or a device called a plasma contactor. The current charges the drone's batteries and supercapacitors. In the competition we called this the drone's <strong>KERS</strong>, after the systems Formula 1 cars use to recover braking energy. It's a good analogy, and it hides the catch.</p>
 
-<p>Our competition deck said exhaust speeds of about 20 km/s. Real measurements are close: NASA Glenn's tests of a metal plasma thruster saw jets around <strong>17 km/s</strong>. Neumann Space reports specific impulse of about <strong>10,000 s for magnesium</strong> and about 5,000 s for molybdenum. Thrust is tiny, in the micronewton-to-millinewton range, but very little mass gets used.</p>
+<h3>The energy bill we left out</h3>
 
-<p>Here's what that efficiency buys. These are illustrative numbers, not a design point: a 200 kg drone making a 100 m/s transfer needs about <strong>1.2 kg</strong> of metal at 17 km/s exhaust speed. The same transfer with a typical resistojet at around 3 km/s needs about <strong>6.7 kg</strong>. Over dozens of transfers, that difference decides whether the drone can stay in orbit.</p>
+<p>Current flowing in a magnetic field feels a force, F = I·L × B. For a generating tether that force points <strong>backwards, against the motion</strong>. The electricity isn't coming from nowhere: it's taken out of the orbit. Every joule in the batteries is a joule the drone-plus-debris stack no longer has in orbital energy, so the stack sinks.</p>
 
-<h3>What could go wrong</h3>
+<p>How much? For a 1,200 kg stack at 500 km altitude (roughly the mass of the rocket stage in Part 4), one kilometre of altitude is worth about 5 MJ of orbital energy, which is <strong>1.4 kWh</strong>. Turned around:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Energy harvested</th><th>Altitude the 1.2 t stack loses at 500 km</th><th>What it would run, roughly</th></tr></thead>
+  <tbody>
+    <tr><td>1 kWh</td><td>~0.7 km</td><td>A 57 W laser (Part 4) for about 17 hours</td></tr>
+    <tr><td>5 kWh</td><td>~3.6 km</td><td>A 1 kW thruster for 5 hours</td></tr>
+    <tr><td>10 kWh</td><td>~7.1 km</td><td>A 1 kW thruster for 10 hours</td></tr>
+  </tbody>
+</table></div>
+<p>(My calculation from the orbital energy of a circular orbit, before conversion losses, which only make it worse.)</p>
+
+<p>For the debris, losing altitude is the point. The tether is deorbiting it without propellant, and the electricity comes along as a bonus. For the drone it's a debt. After it detaches, it has to climb back to its working altitude, and that climb costs propellant. Overall the trade is still good: drag the debris down, keep the energy, pay back only the drone's own share of the climb. But it is a trade, and our competition pitch called it "free".</p>
+
+<p>Two more practical limits:</p>
 <ul>
-  <li>Debris alloys vary and aren't always known, and some metals perform poorly in an arc thruster.</li>
-  <li>Metal plasma can coat nearby optics and sensors over time.</li>
-  <li>Every pulse needs a lot of electrical power.</li>
-  <li>Cutting a debris frame in orbit can produce new fragments, so cutting has to happen inside a contained bay.</li>
+  <li>Tether output rises and falls with ionospheric density, which changes with solar activity, time of day and altitude.</li>
+  <li>Long tethers settle into a vertical line under gravity gradient forces, may not point where you want, and can snag on solar panels and antennas.</li>
 </ul>
 
-<h2>Navigating by letting go</h2>
-<p>The last layer is the cheapest. When a drone separates from a captured object, the push between them sends both apart. If the separation is aimed well, that push points the drone toward its next target. In the competition we called it "no thruster fired, no propellant spent." That overstates it. A separation push gives centimetres to metres per second, while transfers between targets need tens to hundreds of m/s. It's a free trim that saves some correction-burn propellant, not a replacement for an engine.</p>
+<h2>Layer 3: eating the debris with a Neumann Drive</h2>
 
-<h2>What this adds up to</h2>
-<p>None of these layers works alone. Together they mean a drone leaves each capture with charged batteries and fresh propellant made from the last target, and doesn't fly back to Earth for either. That's the closest we got to breaking the one-to-one ratio the brief asked about.</p>
+<p>The <strong>Neumann Drive</strong>, from Australia's Neumann Space, is a <strong>pulsed cathodic arc thruster</strong>. The principle is the same as an arc welder. A capacitor bank discharges through a gap at the tip of a solid metal rod (the cathode). The arc vaporises and ionises a tiny amount of metal, and the plasma jets out the back. Thousands of tiny pulses add up to thrust.</p>
 
-<p>Next is my part of the capture problem: what to do with debris that spins too fast to catch.</p>
+<figure>
+<svg class="dia" viewBox="0 0 720 230" role="img" aria-label="Pulsed cathodic arc thruster: electricity charges a capacitor bank; a short arc at the tip of a solid metal rod turns a little metal into plasma, which is expelled as thrust">
+  <defs><marker id="n-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="n-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Solid metal in, plasma out: no tanks, valves or pumps</text>
+  <rect class="box" x="24" y="70" width="140" height="70" rx="8"/><text class="t" x="36" y="96">Power</text><text class="s" x="36" y="116">Solar or tether</text><text class="s" x="36" y="132">electricity</text>
+  <rect class="box" x="196" y="70" width="140" height="70" rx="8"/><text class="t" x="208" y="96">Capacitor bank</text><text class="s" x="208" y="116">Stores a pulse</text><text class="s" x="208" y="132">of energy</text>
+  <rect class="hot" x="368" y="88" width="150" height="34" rx="4"/><text class="t" x="380" y="110">Metal rod</text>
+  <path class="lnacc" d="M520 92 L530 100 L522 106 L534 114 L524 120"/>
+  <path class="lnacc" d="M540 105 H690" marker-end="url(#n-ac)"/><path class="lnacc" d="M540 95 L680 68" marker-end="url(#n-ac)"/><path class="lnacc" d="M540 115 L680 142" marker-end="url(#n-ac)"/>
+  <text class="a" x="560" y="170">metal plasma, ~17 km/s</text>
+  <path class="ln" d="M164 105H196" marker-end="url(#n-ah)"/><path class="ln" d="M336 105H368" marker-end="url(#n-ah)"/>
+  <text class="q" x="368" y="152">rod is fed forward</text><text class="q" x="368" y="168">as its tip erodes</text>
+  <text class="q" x="24" y="206">Rod metal: magnesium, titanium, aluminium, molybdenum and more. In CASCADE, aluminium cut from debris.</text>
+</svg>
+<figcaption><b>Figure 3.</b> How a pulsed cathodic arc thruster works, simplified. Exhaust speed is the 17 km/s NASA Glenn measured in its own metal plasma thruster tests.</figcaption>
+</figure>
+
+<p>Three things made it the right choice for us:</p>
+<ul>
+  <li><strong>Solid propellant.</strong> No pressurised tanks, no leaks, nothing to slosh. A rod is the simplest possible fuel tank.</li>
+  <li><strong>Many metals work.</strong> Neumann Space designed it to run on metals such as aluminium, titanium and magnesium, and has itself pointed to orbital debris as a possible fuel source.</li>
+  <li><strong>Very fast exhaust.</strong> Faster exhaust means less mass spent per unit of velocity change.</li>
+</ul>
+
+<h3>How fast is fast? The sources disagree</h3>
+
+<p>Our competition deck said about 20 km/s. The published numbers vary a lot, and it's worth being honest about that:</p>
+<div class="wide"><table>
+  <thead><tr><th>Source</th><th>Figure</th><th>Equivalent exhaust speed</th></tr></thead>
+  <tbody>
+    <tr><td>Neumann Space (2017 interview)</td><td>Magnesium ~10,000 s specific impulse; molybdenum ~5,000 s</td><td>~98 km/s; ~49 km/s</td></tr>
+    <tr><td>NASA Glenn thrust-stand tests of a metal plasma thruster (2024)</td><td>Jets of about 17 km/s for molybdenum</td><td>~17 km/s</td></tr>
+    <tr><td>Our competition deck</td><td>"~20,000 m/s"</td><td>20 km/s</td></tr>
+  </tbody>
+</table></div>
+<p>The gap is large, partly because different studies measure different things (ion speed in the plume versus thrust divided by mass flow). For sizing I use the conservative <strong>17 km/s</strong> measured on a NASA thrust stand.</p>
+
+<h3>What that buys</h3>
+
+<p>The rocket equation turns exhaust speed into propellant mass: m<sub>prop</sub> = m<sub>0</sub> (1 − e<sup>−Δv/v<sub>e</sub></sup>). Here's an illustrative case, not a design point: a <strong>200 kg drone making a 100 m/s transfer</strong>, about one 100 km altitude change and back from Part 1's Figure 3.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 230" role="img" aria-label="Propellant for a 100 m/s burn on a 200 kg drone: resistojet about 6.7 kg, metal plasma thruster at 17 km/s about 1.2 kg, at Neumann's claimed 98 km/s about 0.2 kg">
+  <text class="T" x="24" y="30">Faster exhaust, far less propellant</text>
+  <text class="q" x="24" y="50">Propellant for Δv = 100 m/s on a 200 kg drone, kilograms (my calculation)</text>
+  <line class="grid" x1="250" y1="64" x2="250" y2="196"/><line class="grid" x1="400" y1="64" x2="400" y2="196"/><line class="grid" x1="550" y1="64" x2="550" y2="196"/>
+  <text class="q" x="250" y="214" text-anchor="middle">0</text><text class="q" x="400" y="214" text-anchor="middle">3 kg</text><text class="q" x="550" y="214" text-anchor="middle">6 kg</text>
+  <text class="t" x="24" y="90">Resistojet</text><text class="q" x="24" y="106">~3 km/s exhaust</text><rect class="bar2" x="250" y="78" width="334" height="24" rx="4"/><text class="s" x="592" y="95">6.7 kg</text>
+  <text class="t" x="24" y="140">Metal plasma, measured</text><text class="q" x="24" y="156">17 km/s (NASA Glenn)</text><rect class="bar" x="250" y="128" width="59" height="24" rx="4"/><text class="s" x="317" y="145">1.2 kg</text>
+  <text class="t" x="24" y="186">Metal plasma, claimed</text><text class="q" x="24" y="202">98 km/s (Neumann, Mg)</text><rect class="bar" x="250" y="174" width="10" height="24" rx="3" fill-opacity=".4"/><text class="s" x="268" y="191">0.2 kg</text>
+</svg>
+<figcaption><b>Figure 4.</b> Even at the conservative measured speed, the metal thruster uses about a fifth of the resistojet's propellant. Over dozens of transfers, that decides whether a drone can stay in orbit.</figcaption>
+</figure>
+
+<p>The cost is thrust and power. Cathodic arc thrusters push gently, in the micronewton to millinewton range, so transfers take days to weeks instead of minutes, and every pulse needs electrical energy. That's why the tether and the Neumann Drive belong together: one supplies electricity, the other spends it efficiently.</p>
+
+<h3>Closing the loop: debris to fuel rods</h3>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 220" role="img" aria-label="Debris to fuel loop: chaser shears aluminium from captured debris; Recycling mothership melts and casts it into rods; rods are loaded into Neumann Drives; drones fly to the next target">
+  <defs><marker id="l-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">The fuel loop: each target pays toward the next</text>
+  <rect class="box" x="24" y="60" width="150" height="70" rx="8"/><text class="t" x="36" y="86">Captured debris</text><text class="s" x="36" y="106">Aluminium frame,</text><text class="s" x="36" y="122">panels, tanks</text>
+  <rect class="box" x="204" y="60" width="150" height="70" rx="8"/><text class="t" x="216" y="86">Shear in a bay</text><text class="s" x="216" y="106">Contained cutting,</text><text class="s" x="216" y="122">no loose chips</text>
+  <rect class="hot" x="384" y="60" width="150" height="70" rx="8"/><text class="t" x="396" y="86">Recycling ship</text><text class="s" x="396" y="106">Melt, cast, finish</text><text class="s" x="396" y="122">feed rods (Part 5)</text>
+  <rect class="box" x="564" y="60" width="132" height="70" rx="8"/><text class="t" x="576" y="86">Neumann Drive</text><text class="s" x="576" y="106">Rods burned as</text><text class="s" x="576" y="122">propellant</text>
+  <path class="lnacc" d="M174 95H204" marker-end="url(#l-ac)"/><path class="lnacc" d="M354 95H384" marker-end="url(#l-ac)"/><path class="lnacc" d="M534 95H564" marker-end="url(#l-ac)"/>
+  <path class="lnacc" d="M630 130V180H99V130" marker-end="url(#l-ac)"/><text class="a" x="364" y="172" text-anchor="middle">drone reaches the next target</text>
+</svg>
+<figcaption><b>Figure 5.</b> The loop that gives CASCADE its name. In Generation 1, recycled aluminium was meant to cover part of the drones' propellant, not all of it.</figcaption>
+</figure>
+
+<p>What could go wrong:</p>
+<ul>
+  <li><strong>Unknown alloys.</strong> Debris metal isn't pure and its exact alloy isn't always known. Some metals perform poorly in an arc thruster, so recycled rods need sorting and testing.</li>
+  <li><strong>Contamination.</strong> Metal plasma can coat nearby optics and sensors over time, so thruster placement matters.</li>
+  <li><strong>Cutting makes chips.</strong> Shearing a frame in the open can release fragments, which is the one thing a cleanup mission can't do. Cutting has to happen inside an enclosed bay.</li>
+  <li><strong>Hazardous leftovers.</strong> Some debris still holds propellant such as hydrazine, which is toxic and can explode. Our notes treated it as a fuel bonus. Realistically, those tanks are hazards to make safe, not fuel to harvest.</li>
+</ul>
+
+<h2>Layer 4: navigating by letting go</h2>
+
+<p>When the drone releases a captured object, the push between them sends both apart. If the release is aimed well, that push points the drone roughly toward its next target. In the competition we called it "no thruster fired, no propellant spent". That overstates it badly, as the scale shows:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 210" role="img" aria-label="Log scale of speed changes: a separation push gives roughly centimetres to a metre per second; an altitude change needs about 55 m/s; a 1 degree plane change about 133 m/s">
+  <text class="T" x="24" y="30">A separation push is a trim, not a transfer</text>
+  <text class="q" x="24" y="50">Speed change, metres per second, log scale</text>
+  <line class="axis" x1="60" y1="150" x2="680" y2="150"/>
+  <line class="grid" x1="60" y1="140" x2="60" y2="160"/><line class="grid" x1="215" y1="140" x2="215" y2="160"/><line class="grid" x1="370" y1="140" x2="370" y2="160"/><line class="grid" x1="525" y1="140" x2="525" y2="160"/><line class="grid" x1="680" y1="140" x2="680" y2="160"/>
+  <text class="q" x="60" y="180" text-anchor="middle">0.01</text><text class="q" x="215" y="180" text-anchor="middle">0.1</text><text class="q" x="370" y="180" text-anchor="middle">1</text><text class="q" x="525" y="180" text-anchor="middle">10</text><text class="q" x="680" y="180" text-anchor="middle">100</text>
+  <rect class="bar" x="60" y="118" width="310" height="20" rx="4"/><text class="s" x="64" y="110">separation push: about 1 cm/s to 1 m/s (illustrative)</text>
+  <circle class="ink" cx="639" cy="150" r="5"/><text class="s" x="632" y="134" text-anchor="end">55 m/s: +100 km</text>
+  <circle class="ink" cx="699" cy="150" r="5"/><text class="s" x="696" y="200" text-anchor="end">133 m/s: 1° plane change (off scale)</text>
+</svg>
+<figcaption><b>Figure 6.</b> The separation push is two to four orders of magnitude short of a real transfer. Our final round risk table marked "momentum navigation precision" as low risk, with correction burns as backup. Correction burns are the main event here, not the backup.</figcaption>
+</figure>
+
+<p>It's still worth doing. Aiming every release well saves a little correction-burn propellant at no cost. It just isn't an engine.</p>
+
+<h2>Putting it together</h2>
+
+<p>None of these layers works alone, and two of them are less free than we claimed. Together they still achieve what the brief asked for. A drone leaves each capture with recharged batteries and a share of new propellant made from the last target, and flies to the next one without going back to Earth:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Claim in our pitch</th><th>Corrected version</th></tr></thead>
+  <tbody>
+    <tr><td>Tether electricity is free</td><td>Paid for in orbital energy; worth it because the debris is being lowered anyway</td></tr>
+    <tr><td>Infinite fuel: as long as there's junk, there's gas</td><td>A share of the propellant, limited by alloy quality, cutting, processing and power</td></tr>
+    <tr><td>Exhaust at ~20,000 m/s</td><td>~17 km/s measured by NASA Glenn; higher figures reported by Neumann Space</td></tr>
+    <tr><td>No thruster fired when detaching</td><td>A free trim; transfers still need real burns</td></tr>
+  </tbody>
+</table></div>
+
+<p>Next is my own part of the capture problem: what to do about debris that spins too fast to match, and why the answer is a laser.</p>
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
