@@ -27,10 +27,10 @@ teaching and contact. Dark by default, with a light theme one click away.
 
 | | |
 | --- | --- |
-| **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and the LiveNiro walkthrough recordings in `assets/liveniro/` |
+| **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
 | **Sections** | Work, About, Skills, Teaching, Contact |
-| **Work shown** | LiveNiro and DineNiro as featured cards; ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic in a list, each linking to its repository |
-| **LiveNiro walkthrough** | The LiveNiro card opens a panel with four recorded demo steps, a description, View on GitHub, and a Run live button that shows whether the Run live server is online |
+| **Work shown** | LiveNiro and DineNiro as featured cards; ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic in a list |
+| **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, the hosted app for DineNiro, ShopNiro and CSB 2.0, and Not deployed for GoCart |
 | **Theme** | Dark (midnight and brass) by default; the toggle in the top bar switches to light and remembers the choice |
 | **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
 | **JavaScript** | Theme toggle, local-time clock for Dhaka, copy-email button and the walkthrough panel |
@@ -56,7 +56,7 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-walkthrough.jpg" />
 <img src="./.github/assets/readme/portfolio-walkthrough-light.jpg" alt="LiveNiro walkthrough panel: four numbered demo steps beside a recording, a description, and View on GitHub and Run live buttons" width="100%" />
 </picture>
-<p><b>LiveNiro walkthrough.</b> Opens from the LiveNiro card: recorded demo steps, a description, View on GitHub and Run live with its online status.</p>
+<p><b>Project walkthrough.</b> Every project opens one: demo steps, a description, View on GitHub and a live button. LiveNiro is shown.</p>
 </td>
 </tr>
 <tr>
@@ -105,7 +105,7 @@ Captured at 390 x 844. The top bar keeps the name and theme toggle, and the feat
 | Section | What is in it |
 | --- | --- |
 | Hero | Name, a one-line introduction, buttons for work, GitHub and email, and a panel: building, studying, teaching, based in (with Dhaka time) |
-| Work | LiveNiro and DineNiro as featured cards, then ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; LiveNiro opens its walkthrough |
+| Work | LiveNiro and DineNiro as featured cards, then ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
 | About | Introduction, experience, education and recognition |
 | Skills | Languages, frontend and desktop, backend and data, payments and email, AI and testing, ship and run |
 | Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
@@ -123,12 +123,13 @@ flowchart LR
     J --> G[Theme toggle, saved in localStorage]
     J --> C[Clock, Asia/Dhaka, every 30 s]
     J --> M[Copy email button]
-    J --> W[LiveNiro walkthrough panel]
-    W --> V[Recordings in assets/liveniro/, loaded on open]
+    J --> W[Project walkthrough panel]
+    W --> P[Project data in a JSON block]
+    W --> V[Media in assets/, loaded per step]
     W --> S[Run live status from shields.io]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is a native `<dialog>`: Esc or a click outside closes it, and `#liveniro` in the address opens it directly. The Run live button reads the status shields.io reports for the Run live server's health check: green when online, grey and disabled when offline, and a neutral outline if the status can't be read. There is no framework and no build.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#gocart`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the button reads the status shields.io reports for the server's health check: green when online, grey and disabled when offline, and a green outline if the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
 
 ## Run locally
 
@@ -148,7 +149,8 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 ├── index.html          the site: markup, styles and script
 ├── favicon.svg
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
-├── assets/liveniro/    walkthrough recordings (MP4) and their poster frames
+├── assets/liveniro/    LiveNiro walkthrough recordings (MP4) and poster frames
+├── assets/projects/    walkthrough media for the other six projects
 └── README.md
 ```
 
