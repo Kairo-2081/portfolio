@@ -30,9 +30,9 @@ Dark by default, with a light theme one click away.
 | --- | --- |
 | **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
 | **Sections** | Introduction, Work, Experience, Education, Recognition, Stack, Contact |
-| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each with its logo, a screenshot, a one-line summary, tags and a Live badge where the app is hosted |
+| **Work shown** | LiveNiro, DineNiro, ShopNiro, CSB 2.0, BookVerse and Bounce Classic, each with its logo, a screenshot that plays a short clip on hover (or while in view on a phone), a one-line summary, tags and a Live badge where the app is hosted |
 | **Highlights** | Projects and organisations in the intro sit in name chips (with the project logo where there is one, and clicking a project chip opens its walkthrough); technologies are highlighted in green and key details in brass, in the Work list and in every walkthrough |
-| **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, the hosted app for DineNiro, ShopNiro and CSB 2.0, and Not deployed for GoCart |
+| **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, and the hosted app for DineNiro, ShopNiro and CSB 2.0 |
 | **Theme** | Dark (warm midnight and brass) by default, with paper grain, soft brass glows and a vignette; the toggle in the top bar switches to a warm paper light theme and remembers the choice |
 | **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
 | **JavaScript** | Theme toggle, local-time clock for Dhaka, copy-email button and the walkthrough panel |
@@ -47,9 +47,9 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <td colspan="2" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-work.jpg" />
-<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work list: seven projects, each with a screenshot, name, one-line summary, tags and year, with Live badges on DineNiro, ShopNiro and CSB 2.0" width="100%" />
+<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work list: six projects, each with a screenshot, name, one-line summary, tags and year, with Live badges on DineNiro, ShopNiro and CSB 2.0" width="100%" />
 </picture>
-<p><b>Work.</b> Seven projects with screenshots; hovering one shows View walkthrough.</p>
+<p><b>Work.</b> Six projects with screenshots; hovering one shows View walkthrough.</p>
 </td>
 </tr>
 <tr>
@@ -107,7 +107,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Section | What is in it |
 | --- | --- |
 | Introduction | Portrait, name, role, availability and Dhaka time, two short paragraphs, email, GitHub and LinkedIn, and three stats |
-| Work | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
+| Work | LiveNiro, DineNiro, ShopNiro, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
 | Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
 | Education | BUET with its grand finals, and HSC and SSC at Barishal Cadet College with board positions and roles |
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
@@ -132,7 +132,7 @@ flowchart LR
     W --> S[Run live status from shields.io]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#gocart`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the button reads the status shields.io reports for the server's health check: green when online, grey and disabled when offline, and a green outline if the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the button reads the status shields.io reports for the server's health check: green when online, grey and disabled when offline, and a green outline if the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
 
 ## Run locally
 
@@ -154,6 +154,7 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
 ├── assets/portrait.jpg  the portrait at the top of the page
 ├── assets/logos/       small project logos used in chips and the Work list
+├── assets/previews/    7–13 second clips that play in the Work thumbnails
 ├── assets/liveniro/    LiveNiro walkthrough recordings (MP4) and poster frames
 ├── assets/projects/    walkthrough media for the other six projects
 └── README.md
