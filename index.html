@@ -1081,17 +1081,22 @@ html.locked { overflow: hidden; }
     liveLabel.textContent = label; liveNote.textContent = note;
   }
 
-  function checkRunLive(done) {
-    if (runStatus) { done(runStatus); return; }
+  // Run live is served from the owner's PC, so its status is checked from the visitor's own
+  // browser, whatever device that is: when the panel opens, every 30 seconds while it stays
+  // open, when the tab comes back into view, and once more when the button is pressed.
+  var runAt = 0, POLL = 30000, FRESH = 15000, poll = null, runPending = false;
+  function timed(url, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+    return fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function checkRunLive(done, fresh) {
+    if (runStatus && !fresh && Date.now() - runAt < FRESH) { done(runStatus); return; }
     runWaiters.push(done);
-    if (runWaiters.length > 1) return;
-    function timed(url, ms) {
-      var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
-      return fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
-    }
-    function finish(v) { runStatus = v; var w = runWaiters; runWaiters = []; w.forEach(function (f) { f(v); }); }
+    if (runPending) return;
+    runPending = true;
+    function finish(v) { runPending = false; runStatus = v; runAt = Date.now(); var w = runWaiters; runWaiters = []; w.forEach(function (f) { f(v); }); }
     // Ask the launcher itself first: it allows cross-origin checks, so the answer is live.
     // If that fails (PC off, or an older launcher without CORS), fall back to shields.io's cached check.
     timed(HEALTH, 5000)
@@ -1105,20 +1110,38 @@ html.locked { overflow: hidden; }
       });
   }
 
+  function showRunLive(v, L) {
+    if (v === "online") setLive("online", "Run live", "Online now. Opens " + L.what + " in your browser, streamed from my PC.", L.url);
+    else if (v === "offline") setLive("offline", "Run live: offline", "Run live is served from my PC, which is off right now. The recordings show it running. This updates on its own when it comes back.");
+    else setLive("unknown", "Run live", "Run live is served from my PC, so it only works while that PC is on.", L.url);
+  }
+
+  function watchRunLive(slug, L) {
+    stopWatch();
+    function refresh(fresh) {
+      checkRunLive(function (v) { if (dlg.open && dlg.getAttribute("data-slug") === slug) showRunLive(v, L); }, fresh);
+    }
+    refresh(false);
+    poll = setInterval(function () { if (!document.hidden) refresh(true); }, POLL);
+  }
+  function stopWatch() { if (poll) { clearInterval(poll); poll = null; } }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !dlg.open) return;
+    var p = DATA[dlg.getAttribute("data-slug")];
+    if (p && p.live.type === "runlive") checkRunLive(function (v) { showRunLive(v, p.live); }, true);
+  });
+
   function applyLive(p, slug) {
     var L = p.live;
+    stopWatch();
     if (L.type === "web") {
       setLive("web", L.label || "Open live app", "Hosted on Render's free plan, so the first visit can take up to a minute to wake up.", L.url);
     } else if (L.type === "none") {
       setLive("none", "Not deployed", "There's no hosted version yet. The repository has setup steps for running it locally.");
     } else {
-      setLive("checking", "Run live", "Checking whether Run live is online…", L.url);
-      checkRunLive(function (v) {
-        if (dlg.getAttribute("data-slug") !== slug) return;
-        if (v === "online") setLive("online", "Run live", "Online now. Opens " + L.what + " in your browser, streamed from my PC.", L.url);
-        else if (v === "offline") setLive("offline", "Run live: offline", "Run live is served from my PC, which is off right now. The recordings show it running.");
-        else setLive("unknown", "Run live", "Run live is served from my PC, so it only works while that PC is on.", L.url);
-      });
+      if (runStatus && Date.now() - runAt < FRESH) showRunLive(runStatus, L);
+      else setLive("checking", "Run live", "Checking whether my PC is on…", L.url);
+      watchRunLive(slug, L);
     }
   }
 
@@ -1160,7 +1183,19 @@ html.locked { overflow: hidden; }
     applyLive(p, slug);
   }
 
-  liveBtn.addEventListener("click", function (e) { if (liveBtn.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  liveBtn.addEventListener("click", function (e) {
+    if (liveBtn.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+    var p = DATA[dlg.getAttribute("data-slug")];
+    if (!p || p.live.type !== "runlive") return;
+    // The PC may have gone off since the panel opened: check again before sending the visitor there.
+    e.preventDefault();
+    var L = p.live;
+    setLive("checking", "Checking…", "Making sure my PC is still on.", L.url);
+    checkRunLive(function (v) {
+      if (v === "offline") { showRunLive(v, L); return; }
+      location.href = L.url;
+    }, true);
+  });
 
   var opener = null;
   function openDlg(slug, from) {
@@ -1174,7 +1209,7 @@ html.locked { overflow: hidden; }
   }
   function closeDlg() { if (dlg.open) dlg.close(); }
   dlg.addEventListener("close", function () {
-    vid.pause(); root.classList.remove("locked");
+    vid.pause(); stopWatch(); root.classList.remove("locked");
     if (DATA[location.hash.slice(1)]) history.replaceState(null, "", location.pathname + location.search);
     if (opener) opener.focus();
   });
