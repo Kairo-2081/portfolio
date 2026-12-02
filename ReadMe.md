@@ -30,7 +30,8 @@ Dark by default, with a light theme one click away.
 | --- | --- |
 | **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
 | **Sections** | Introduction, Work, Experience, Education, Recognition, Stack, Contact |
-| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each with a screenshot, a one-line summary, tags and a Live badge where the app is hosted |
+| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each with its logo, a screenshot, a one-line summary, tags and a Live badge where the app is hosted |
+| **Highlights** | Projects and organisations in the intro sit in name chips (with the project logo where there is one, and clicking a project chip opens its walkthrough); technologies are highlighted in green and key details in brass |
 | **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, the hosted app for DineNiro, ShopNiro and CSB 2.0, and Not deployed for GoCart |
 | **Theme** | Dark (warm midnight and brass) by default, with paper grain, soft brass glows and a vignette; the toggle in the top bar switches to a warm paper light theme and remembers the choice |
 | **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
@@ -152,6 +153,7 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 ├── favicon.svg
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
 ├── assets/portrait.jpg  the portrait at the top of the page
+├── assets/logos/       small project logos used in chips and the Work list
 ├── assets/liveniro/    LiveNiro walkthrough recordings (MP4) and poster frames
 ├── assets/projects/    walkthrough media for the other six projects
 └── README.md

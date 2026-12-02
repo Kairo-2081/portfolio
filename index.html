@@ -267,6 +267,19 @@ footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wra
   .aw li { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
 }
 
+/* highlights */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 4px; margin: 0 1px; border: 1px solid var(--line); border-radius: 7px; background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--ink); font-weight: 500; line-height: 1.6; white-space: nowrap; text-decoration: none; vertical-align: baseline; transition: border-color .15s, background .15s; }
+.chip img { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; flex: none; }
+.chip.plain { padding: 0 8px; }
+a.chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.bio a.chip { text-decoration: none; }
+.hl { padding: 0 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hl.g { background: var(--live-soft); color: var(--live); }
+.w-line .hl { font-size: .96em; }
+.w-name { display: inline-flex; align-items: center; gap: 10px; }
+.w-logo { display: inline-flex; }
+.w-logo img { width: 22px; height: 22px; border-radius: 6px; }
+
 /* project walkthrough */
 html.locked { overflow: hidden; }
 .proj { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: min(880px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
@@ -351,8 +364,9 @@ html.locked { overflow: hidden; }
       </div>
     </div>
     <div class="bio">
-      <p>Right now I'm building <a href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro">LiveNiro</a>, an open-source GitHub Action that shows any project running in its own README, and <a href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro">DineNiro</a>, which runs a restaurant from the floor plan to the paid bill.</p>
-      <p>I learn by building things from scratch, and I teach what I learn: math, physics and computer science, at Achieve EdTech and to private students.</p>
+      <p>Right now I'm building <a class="chip" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro"><img src="assets/logos/liveniro.png" alt="" width="18" height="18">LiveNiro</a>, an open-source <span class="hl g">GitHub Action</span> that shows any project running in its own README, and <a class="chip" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro"><img src="assets/logos/dineniro.svg" alt="" width="18" height="18">DineNiro</a>, which runs a restaurant from the floor plan to the paid bill.</p>
+      <p>Before that came <a class="chip" href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro"><img src="assets/logos/shopniro.png" alt="" width="18" height="18">ShopNiro</a>, a multi-vendor marketplace with <span class="hl">local payments</span>, and <a class="chip" href="https://github.com/Kairo-2081/CSB2.0" data-open="csb"><img src="assets/logos/csb.svg" alt="" width="18" height="18">CSB 2.0</a>, ten campus services for <span class="chip plain">BUET</span> students.</p>
+      <p>I learn by building things from scratch, and I teach what I learn: math, physics and computer science, at <span class="chip plain">Achieve EdTech</span> and to private students.</p>
     </div>
     <p class="links">
       <a class="solid" href="#contact">Email me</a>
@@ -371,56 +385,56 @@ html.locked { overflow: hidden; }
     <ul class="work">
       <li><a class="w" href="https://github.com/Kairo-2081/LiveNiro" data-open="liveniro" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/liveniro/bounce-classic.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">LiveNiro</span><span class="w-yr">2026</span></span>
-        <span class="w-line">Puts any project running in its own README, on every push.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/liveniro.png" alt="" width="22" height="22"></span>LiveNiro</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Puts any project <span class="hl">running in its own README</span>, on every push.</span>
         <span class="tags"><span>GitHub Actions</span><span>Bash</span><span>Open source</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/DineNiro" data-open="dineniro" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/dineniro/floor.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">DineNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
-        <span class="w-line">Restaurant operations from the floor plan to the paid bill.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/dineniro.svg" alt="" width="22" height="22"></span>DineNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Restaurant operations from the floor plan to the paid bill, with the rules enforced in <span class="hl g">PostgreSQL</span>.</span>
         <span class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/ShopNiro" data-open="shopniro" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/shopniro/tour.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">ShopNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
-        <span class="w-line">A multi-vendor marketplace with local payments and delivery riders.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/shopniro.png" alt="" width="22" height="22"></span>ShopNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
+        <span class="w-line">A multi-vendor marketplace with <span class="hl">bKash and SSLCOMMERZ</span> payments and delivery riders.</span>
         <span class="tags"><span>Bun</span><span>TypeScript</span><span>PostgreSQL</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/gocart/home.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">GoCart</span><span class="w-yr">2026</span></span>
-        <span class="w-line">Multi-vendor e-commerce with the rules in the database.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/gocart.svg" alt="" width="22" height="22"></span>GoCart</span><span class="w-yr">2026</span></span>
+        <span class="w-line">Multi-vendor e-commerce with the rules in <span class="hl g">PostgreSQL</span> itself.</span>
         <span class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/CSB2.0" data-open="csb" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/csb/home.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">CSB 2.0</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2025</span></span>
-        <span class="w-line">Ten campus services behind one BUET sign-in.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/csb.svg" alt="" width="22" height="22"></span>CSB 2.0</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2025</span></span>
+        <span class="w-line">Ten campus services behind one <span class="hl">BUET sign-in</span>.</span>
         <span class="tags"><span>Full-stack</span><span>PL/pgSQL</span><span>Groq</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/LibraryManager" data-open="bookverse" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/bookverse/dashboard.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">BookVerse</span><span class="w-yr">2025</span></span>
-        <span class="w-line">A JavaFX library system with fines and a chat room.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/bookverse.svg" alt="" width="22" height="22"></span>BookVerse</span><span class="w-yr">2025</span></span>
+        <span class="w-line">A <span class="hl g">JavaFX</span> library system with fines and a chat room.</span>
         <span class="tags"><span>Java</span><span>JavaFX</span><span>Gradle</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
       <li><a class="w" href="https://github.com/Kairo-2081/Bounce-Classic" data-open="bounce" aria-haspopup="dialog">
         <span class="w-img"><img src="assets/projects/bounce/menu.jpg" alt="" loading="lazy"></span>
-        <span class="w-body"><span class="w-top"><span class="w-name">Bounce Classic</span><span class="w-yr">2025</span></span>
-        <span class="w-line">A C++ ball platformer with 80 levels.</span>
+        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/bounce.svg" alt="" width="22" height="22"></span>Bounce Classic</span><span class="w-yr">2025</span></span>
+        <span class="w-line">A <span class="hl g">C++</span> ball platformer with <span class="hl">80 levels</span>.</span>
         <span class="tags"><span>C++</span><span>iGraphics</span><span>OpenGL</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
