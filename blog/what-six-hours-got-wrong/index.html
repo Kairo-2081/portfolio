@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
+<title>What a six-hour design got wrong · Raian Rashid Mayel</title>
+<meta name="theme-color" content="#12100e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a six-hour design got wrong · Raian Rashid Mayel">
+<meta property="og:description" content="Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try { var t = localStorage.getItem("theme"); if (t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="col">
+    <a class="mark" href="../../" aria-label="Kairo, back to the portfolio">Kairo</a>
+    <nav aria-label="Sections">
+      <a href="../../#work">Work</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+<article class="post">
+  <p class="kicker">CASCADE · Part 5 of 5</p>
+  <h1>What a six-hour design got wrong</h1>
+  <p class="dek">Checking our competition entry against primary sources, and taking an honest look at recycling debris in orbit.</p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
+  <div class="prose">
+<p>Six hours is not much time to design a spacecraft fleet. Months later, I went back through everything we wrote and checked it against primary sources. This post covers what failed that check, what held up, and the part I'm most invested in: recycling debris in orbit.</p>
+
+<h2>Where our notes went wrong</h2>
+<p>We researched quickly, with search engines and AI assistants, and pasted a lot into shared notes. Some of it was confident and wrong. The clearest example was our reference list. One "NASA report on electrodynamic tethers" turned out to be a paper about ground-control software. Another NASA link led to a page that doesn't exist. None of us opened them on the day. The rule I take away: <strong>open every source you cite, and quote numbers only from pages you've opened.</strong></p>
+
+<p>These are the corrections, all made in the earlier parts of this series:</p>
+<div class="wide"><table>
+  <thead><tr><th>We said</th><th>What's true</th></tr></thead>
+  <tbody>
+    <tr><td>130 million untracked fragments, "millimetre to metre", from NASA</td><td>An ESA model estimate, and only for 1 mm to 1 cm; now about 230 million</td></tr>
+    <tr><td>13,500 t of LEO debris (and 130,000 t in one speech)</td><td>More than 14,000 t of all objects in all orbits, working satellites included</td></tr>
+    <tr><td>Grapple band grips aluminium by "magnetic friction"</td><td>Eddy currents slow spin; grip comes from the wrap and electroadhesion</td></tr>
+    <tr><td>A long tether "eliminates" spin</td><td>It slows spin; the momentum leaves only when the weight is released</td></tr>
+    <tr><td>Tether power is free</td><td>It comes out of the orbit, and the drone has to climb back up</td></tr>
+    <tr><td>Separation steers the drone to its next target</td><td>A small trim, not a replacement for an engine</td></tr>
+    <tr><td>Lasers push debris with photon momentum</td><td>Ablation does the pushing; light pressure is negligible</td></tr>
+    <tr><td>A solar furnace at 700°C melts aluminium and titanium</td><td>Aluminium melts at 660°C, titanium at about 1,668°C</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What held up</h2>
+<ul>
+  <li><strong>The target rate.</strong> Removing about five large objects a year, the NASA result from Part 1, is the right goal. It's far easier to defend than "clear all debris".</li>
+  <li><strong>Sorting before spending fuel.</strong> Sort first, then send the cheapest suitable tool.</li>
+  <li><strong>Two harpoons that cancel each other's recoil.</strong> Plain momentum conservation.</li>
+  <li><strong>Contactless detumbling</strong>, by eddy currents or by laser, both backed by published research.</li>
+  <li><strong>Solid metal as propellant.</strong> Metal plasma thrusters already exist and have been tested.</li>
+  <li><strong>Building in generations</strong>, so each piece is proven before the next one depends on it.</li>
+</ul>
+
+<h2>Recycling in orbit</h2>
+<p>I designed the Recycling mothership. This is where our pitch was most ambitious, so it needs the most care.</p>
+
+<h3>Melting metal with sunlight</h3>
+<p>Parabolic mirrors concentrate sunlight onto captured scrap. Aluminium, the most common structural metal in debris, melts at 660°C, which concentrated sunlight can reach without burning any propellant. Titanium can't be melted this way. It gets cut and stored, not melted. The furnace also stops working in Earth's shadow for a large part of every orbit, so it needs heat storage to keep going.</p>
+
+<h3>Turning melt into parts</h3>
+<p>Molten aluminium is cast into feed rods and finished by <strong>additive friction stir deposition</strong>, a solid-state metal 3D printing process that stirs metal into place without fully melting it, which avoids typical casting defects. The rods go two ways: into Neumann Drives as propellant (Part 3), or into brackets, panels and shielding for later stations.</p>
+
+<h3>Using what isn't metal</h3>
+<p>In the final round we added a path for carbon fibre, ceramics and plastic, which earlier proposals ignored. That scrap is ground up and sintered below its melting point into dense blocks for radiation shielding. Shielding doesn't need pure material, so mixed waste is acceptable for it. Nobody has demonstrated sintering in microgravity yet; it needs a ground prototype first.</p>
+
+<h3>Who pays for it</h3>
+<p>Here we cut claims rather than fixed them. Our notes estimated the value of all debris at hundreds of billions of dollars, and I couldn't trace that to any source. The honest version: no market for propellant made in orbit exists today. Generation 1 would run on government payments for reducing collision risk. Selling recycled fuel and parts is a bet on in-orbit servicing growing over the next decade, not something to count on now.</p>
+
+<figure>
+<img src="../images/ogs-round-one.jpg" alt="Early mission diagram: a scout spacecraft classifies debris, a collector captures it with an origami mechanism, an orbital processing station recycles it with a solar furnace, and materials go to a lunar base." width="1280" height="823" loading="lazy">
+<figcaption>Our Round 1 diagram. Origami capture and shipping material to a lunar base were both dropped by the final. Delivering to the Moon costs far more per kilogram than anything else in the plan.</figcaption>
+</figure>
+
+<h2>What I'd do differently</h2>
+<ol>
+  <li>Check the numbers before writing a word of the pitch. One shared, verified fact sheet would have prevented every row in the table above.</li>
+  <li>Be honest about costs early. Every "free" energy source in our design had a cost we only named later.</li>
+  <li>Present half as many subsystems, each defended better. The judges asked about physics, not about how many features we had.</li>
+</ol>
+
+<p>Even so, we reached the grand final, and the core idea still holds up: a fleet that sorts debris, captures only what's worth it, and turns some of it into its own fuel.</p>
+
+  </div>
+  <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA Space Debris Office, Space environment statistics</a></li><li><a href="https://ntrs.nasa.gov/citations/20120013266">J.-C. Liou, Active Debris Removal and the Challenges for Environment Remediation, NASA Orbital Debris Program Office</a></li></ol></section>
+  <nav class="pager" aria-label="Series"><a href="../nudging-debris-with-light/"><span>Previous</span><b>Nudging debris with light: laser ablation and de-tumbling</b></a></nav>
+</article>
+</main>
+
+<footer><div class="col"><span>© 2026 Raian Rashid Mayel</span><span>Dhaka, Bangladesh</span></div></footer>
+<script src="../../blog/blog.js"></script>
+</body>
+</html>
