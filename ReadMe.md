@@ -6,19 +6,19 @@
 
 **Raian Rashid Mayel: CSE student at BUET and full-stack developer.**
 
-A single static page with no build step: a hero, an about section, skills,
-selected work, teaching and contact, in light and dark.
+A single static page with no build step: a hero, selected work, about, skills,
+teaching and contact. Dark by default, with a light theme one click away.
 
-![HTML](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-single%20file-e34f26?logo=html5&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20framework-e34f26?logo=html5&logoColor=white)
 ![Build](https://img.shields.io/badge/build%20step-none-555555)
-![Theme](https://img.shields.io/badge/theme-light%20%2B%20dark-1b1815)
+![Theme](https://img.shields.io/badge/theme-dark%20%2B%20light-c9a46a)
 ![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222?logo=github)
 
 [Screens](#screens) · [Sections](#sections) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Deploy](#deploy-on-github-pages)
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-hero.jpg" />
-<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Portfolio hero: the name in large serif type, a tagline, a short introduction and a facts list" width="900" />
+<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Portfolio hero: the name in large Bodoni type, a one-line introduction, three buttons and a panel listing what is being built, studied and taught" width="900" />
 </picture>
 
 </div>
@@ -27,26 +27,45 @@ selected work, teaching and contact, in light and dark.
 
 | | |
 | --- | --- |
-| **What it is** | A one-page personal portfolio, all in `index.html` |
-| **Sections** | About, Skills, Work, Teaching, Contact |
-| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each linking to its repository |
-| **Theme** | Follows the system light or dark setting through `prefers-color-scheme` |
-| **Fonts** | Fraunces, Inter and JetBrains Mono from Google Fonts, with system fallbacks |
-| **JavaScript** | A local-time clock for Dhaka, a copy-email button and a back-to-top button |
+| **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and the LiveNiro walkthrough recordings in `assets/liveniro/` |
+| **Sections** | Work, About, Skills, Teaching, Contact |
+| **Work shown** | LiveNiro and DineNiro as featured cards; ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic in a list, each linking to its repository |
+| **LiveNiro walkthrough** | The LiveNiro card opens a panel with four recorded demo steps, a description, View on GitHub, and a Run live button that shows whether the Run live server is online |
+| **Theme** | Dark (midnight and brass) by default; the toggle in the top bar switches to light and remembers the choice |
+| **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
+| **JavaScript** | Theme toggle, local-time clock for Dhaka, copy-email button and the walkthrough panel |
 | **Dependencies** | None to install; open the file |
 
 ## Screens
 
-These are real captures of `index.html` rendered in Chromium at 1440 px wide, in dark and light, taken from the file in this repository. The capture machine could not reach Google Fonts, so headings appear in the serif fallback rather than Fraunces.
+These are real captures of `index.html` rendered in Chromium at 1600 px wide, in dark and light, with the self-hosted fonts.
 
 <table>
+<tr>
+<td colspan="2" valign="top">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-work.jpg" />
+<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work section with LiveNiro and DineNiro as featured cards above a list of five more projects" width="100%" />
+</picture>
+<p><b>Work.</b> LiveNiro and DineNiro featured, then five more projects.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-walkthrough.jpg" />
+<img src="./.github/assets/readme/portfolio-walkthrough-light.jpg" alt="LiveNiro walkthrough panel: four numbered demo steps beside a recording, a description, and View on GitHub and Run live buttons" width="100%" />
+</picture>
+<p><b>LiveNiro walkthrough.</b> Opens from the LiveNiro card: recorded demo steps, a description, View on GitHub and Run live with its online status.</p>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-about.jpg" />
-<img src="./.github/assets/readme/portfolio-about-light.jpg" alt="About section with experience and education lists" width="100%" />
+<img src="./.github/assets/readme/portfolio-about-light.jpg" alt="About section with an introduction beside experience, education and recognition" width="100%" />
 </picture>
-<p><b>About.</b> Experience and education, laid out as a ruled list.</p>
+<p><b>About.</b> The introduction stays in view beside experience, education and recognition.</p>
 </td>
 <td width="50%" valign="top">
 <picture>
@@ -56,20 +75,11 @@ These are real captures of `index.html` rendered in Chromium at 1440 px wide, in
 <p><b>Skills.</b> Six groups, from languages to shipping.</p>
 </td>
 </tr>
-<tr>
-<td colspan="2" valign="top">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-work.jpg" />
-<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work section listing five projects with descriptions and tags" width="100%" />
-</picture>
-<p><b>Work.</b> Seven projects, each row linking to its repository.</p>
-</td>
-</tr>
 </table>
 
 ### On a phone
 
-Captured at 390 x 844. The section navigation wraps and the project rows stack.
+Captured at 390 x 844. The top bar keeps the name and theme toggle, and the featured cards stack.
 
 <table>
 <tr>
@@ -92,34 +102,37 @@ Captured at 390 x 844. The section navigation wraps and the project rows stack.
 
 ## Sections
 
-| # | Section | What is in it |
-| --- | --- | --- |
-| Hero | Name, tagline, introduction | Links to GitHub and to the email address, plus a facts list: now, studying, focus, also |
-| 01 | About | Experience and education |
-| 02 | Skills | Languages, frontend and desktop, backend and data, payments and email, AI and testing, ship and run |
-| 03 | Work | Seven selected projects with a short description, stack tags and a link each |
-| 04 | Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
-| 05 | Contact | Email with a copy button, GitHub and LinkedIn |
+| Section | What is in it |
+| --- | --- |
+| Hero | Name, a one-line introduction, buttons for work, GitHub and email, and a panel: building, studying, teaching, based in (with Dhaka time) |
+| Work | LiveNiro and DineNiro as featured cards, then ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; LiveNiro opens its walkthrough |
+| About | Introduction, experience, education and recognition |
+| Skills | Languages, frontend and desktop, backend and data, payments and email, AI and testing, ship and run |
+| Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
+| Contact | Email with a copy button, GitHub and LinkedIn |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    B[Browser opens index.html] --> F[Loads Google Fonts]
-    B --> T{System theme}
-    T -- dark --> D[Dark variables]
-    T -- light --> L[Light variables]
-    B --> J[Small inline script]
+    B[Browser opens index.html] --> F[Self-hosted fonts in fonts/]
+    B --> T{Saved theme}
+    T -- none or dark --> D[Midnight and brass]
+    T -- light --> L[Ivory and dark brass]
+    B --> J[Inline script]
+    J --> G[Theme toggle, saved in localStorage]
     J --> C[Clock, Asia/Dhaka, every 30 s]
     J --> M[Copy email button]
-    J --> U[Back to top button]
+    J --> W[LiveNiro walkthrough panel]
+    W --> V[Recordings in assets/liveniro/, loaded on open]
+    W --> S[Run live status from shields.io]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--muted`, `--rule`), so the dark theme is a second set of values for the same names. There is no framework and no build.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is a native `<dialog>`: Esc or a click outside closes it, and `#liveniro` in the address opens it directly. The Run live button reads the status shields.io reports for the Run live server's health check: green when online, grey and disabled when offline, and a neutral outline if the status can't be read. There is no framework and no build.
 
 ## Run locally
 
-Open `index.html` in a browser. The fonts load from Google Fonts, so offline the page falls back to system fonts and looks slightly different.
+Open `index.html` in a browser. The fonts are in the repository, so the page looks the same offline; only the Run live status check needs a connection.
 
 ## Deploy on GitHub Pages
 
@@ -132,7 +145,10 @@ Open `index.html` in a browser. The fonts load from Google Fonts, so offline the
 
 ```text
 .
-├── index.html    the whole site: markup, styles and script
+├── index.html          the site: markup, styles and script
+├── favicon.svg
+├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
+├── assets/liveniro/    walkthrough recordings (MP4) and their poster frames
 └── README.md
 ```
 
