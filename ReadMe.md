@@ -114,6 +114,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
 | Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
+| Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card |
 
 ## How it works
 
@@ -133,7 +134,7 @@ flowchart LR
     W --> S[Run live status: the launcher first, shields.io as fallback]
 ```
 
-All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the visitor's own browser asks the launcher's `/healthz` on the host PC, whatever device it runs on, and falls back to shields.io if that fails. It checks when the panel opens, every 30 seconds while it stays open, when the tab comes back into view, and once more when the button is pressed, so a visitor is never sent to a PC that has just gone off. Green means online, grey and disabled means offline, and a green outline means the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build.
+All styling is in one `<style>` block and driven by CSS variables (`--bg`, `--ink`, `--accent`, `--live` and friends), so the light theme is a second set of values for the same names. The walkthrough is one native `<dialog>` filled from a JSON block of project data, so adding a project means adding an entry, its media and `data-open` on its card. Esc or a click outside closes it, and a project's slug in the address (`#liveniro`, `#dineniro`, `#shopniro`, `#csb`, `#bookverse`, `#bounce`) opens it directly. For projects on Run live, the visitor's own browser asks the launcher's `/healthz` on the host PC, whatever device it runs on, and falls back to shields.io if that fails. It checks when the panel opens, every 30 seconds while it stays open, when the tab comes back into view, and once more when the button is pressed, so a visitor is never sent to a PC that has just gone off. Green means online, grey and disabled means offline, and a green outline means the status can't be read. Hosted apps on Render always stay green, with a note that a sleeping app can take a minute to wake. There is no framework and no build. The blog pages under `blog/` are plain HTML too: they share `blog/blog.css`, which repeats the site's colour tokens and fonts, and `blog/blog.js` for the theme toggle.
 
 ## Run locally
 
@@ -237,6 +238,7 @@ Delete `assets/portrait.jpg` and everything in `assets/projects/`, `assets/liven
 ```text
 .
 ├── index.html          the site: markup, styles and script
+├── blog/               the blog: index.html, one folder per post, shared blog.css and blog.js, images/
 ├── favicon.svg
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
 ├── assets/portrait.jpg  the portrait at the top of the page
