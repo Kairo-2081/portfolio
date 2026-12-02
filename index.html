@@ -113,9 +113,9 @@ body { font-size: 16px; line-height: 1.65; }
 .links .solid:hover { color: var(--accent-ink); filter: brightness(1.06); }
 
 /* sections */
-.blk { padding-top: 64px; }
-.blk > h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
-.blk > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.blk { padding-top: 80px; }
+.blk > h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 38px); line-height: 1.05; letter-spacing: -.005em; color: var(--ink); margin-bottom: 18px; display: flex; align-items: baseline; gap: 16px; font-optical-sizing: none; font-variation-settings: "opsz" 28; }
+.blk > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-.28em); }
 
 /* work */
 .w { display: block; padding: 16px 14px; margin: 0 -14px; border-radius: 12px; text-decoration: none; transition: background .2s; }
