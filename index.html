@@ -393,7 +393,7 @@ html.locked { overflow: hidden; }
       <a href="https://www.linkedin.com/in/kairo2081/">LinkedIn ↗</a>
     </p>
     <dl class="stats">
-      <div><dt>7</dt><dd>projects built</dd></div>
+      <div><dt>6</dt><dd>projects built</dd></div>
       <div><dt>2</dt><dd>BUET grand finals</dd></div>
       <div><dt>3+</dt><dd>years teaching</dd></div>
     </dl>
@@ -423,14 +423,6 @@ html.locked { overflow: hidden; }
         <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/shopniro.png" alt="" width="22" height="22"></span>ShopNiro</span> <span class="badge"><i aria-hidden="true"></i>Live</span><span class="w-yr">2026</span></span>
         <span class="w-line">A multi-vendor marketplace with <span class="hl">bKash and SSLCOMMERZ</span> payments and delivery riders.</span>
         <span class="tags"><span>Bun</span><span>TypeScript</span><span>PostgreSQL</span></span>
-          <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
-        </span>
-      </a></li>
-      <li><a class="w" href="https://github.com/Kairo-2081/GoCart" data-open="gocart" aria-haspopup="dialog">
-        <span class="w-img"><img src="assets/projects/gocart/home.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/previews/gocart.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="w-body"><span class="w-top"><span class="w-name"><span class="w-logo"><img src="assets/logos/gocart.svg" alt="" width="22" height="22"></span>GoCart</span><span class="w-yr">2026</span></span>
-        <span class="w-line">Multi-vendor e-commerce with the rules in <span class="hl g">PostgreSQL</span> itself.</span>
-        <span class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span></span>
           <span class="w-cue">View walkthrough <span aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -820,67 +812,6 @@ html.locked { overflow: hidden; }
     "image",
     "Admin console",
     "Marketplace totals, seller approvals and governance in one place."
-   ]
-  ]
- },
- "gocart": {
-  "kind": "Multi-vendor e-commerce",
-  "title": "GoCart",
-  "tag": "Shop. Sell. Govern.",
-  "github": "https://github.com/Kairo-2081/GoCart",
-  "live": {
-   "type": "none"
-  },
-  "paras": [
-   "A multi-vendor marketplace where customers buy, sellers run their own stores and admins keep the platform honest, all on one {{PostgreSQL}} schema.",
-   "Customers browse products from many sellers and check out in one order; sellers manage their catalogue and move orders along; admins approve merchants, curate categories and watch the marketplace. The rules that matter live in {{PostgreSQL}} itself, so [[the API cannot step around them]]."
-  ],
-  "features": [
-   [
-    "Three roles, one data set.",
-    "Customers, sellers and admins each get a workspace on [[the same tables]]."
-   ],
-   [
-    "Rules in the database.",
-    "13 tables, [[58 SQL functions]], 8 triggers and a stored procedure keep stock, seller status and order history consistent."
-   ],
-   [
-    "Safe checkout.",
-    "[[One transaction]] locks the cart and products, checks stock, creates the order, takes the stock and empties the cart."
-   ],
-   [
-    "Trust built in.",
-    "Admins approve merchants before they can list, and a [[database trigger]] blocks suspended or rejected sellers."
-   ],
-   [
-    "Sessions you can revoke.",
-    "HttpOnly, SameSite=Strict JWT cookies whose IDs are stored, so logging out [[invalidates them on the server]]."
-   ]
-  ],
-  "steps": [
-   [
-    "assets/projects/gocart/home",
-    "image",
-    "The landing page",
-    "Separate entrances for customers, merchants and admins."
-   ],
-   [
-    "assets/projects/gocart/checkout",
-    "image",
-    "Checkout",
-    "Shipping, payment and the order summary in one step, committed in a single transaction."
-   ],
-   [
-    "assets/projects/gocart/seller",
-    "image",
-    "Merchant workspace",
-    "Sellers see their own catalogue, orders and revenue."
-   ],
-   [
-    "assets/projects/gocart/admin",
-    "image",
-    "Governance console",
-    "Admins approve, suspend or reject sellers and watch platform totals."
    ]
   ]
  },
