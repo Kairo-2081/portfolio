@@ -38,53 +38,214 @@
   <p class="dek">Harpoon, then origami, then a grapple band: how our capture design changed three times, and the physics we had to correct.</p>
   <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
   <div class="prose">
-<p>Capture is where active debris removal usually breaks down. Our capture design changed three times in one competition, and each change came from finding a real flaw in the version before it.</p>
+<p class="lede">Every proposal for cleaning up orbit eventually has to answer one question: how do you take hold of something that was never designed to be held? Our answer changed three times in a single competition. Each change came from finding a real flaw in the version before it, and the version we presented in the final still had a physics mistake of its own.</p>
+
+<p>This post goes through all three versions, why each one was replaced, and the corrections I made to our final design afterwards.</p>
 
 <h2>Why debris is hard to grab</h2>
-<p>A dead satellite has no handles, no docking port and no attitude control. It tumbles at whatever rate it was left with. Years of thermal cycling and atomic oxygen can make its panels brittle. It is also mostly aluminium and titanium, and magnets don't stick to either one. ELSA-D's magnetic plate worked because the target had been built carrying a matching plate. Real debris won't have one.</p>
 
-<h2>Version 1: two harpoons</h2>
-<p>The first idea was a harpoon on a tether, as RemoveDEBRIS demonstrated. Firing a harpoon pushes the chaser backwards, though, which is the opposite of what you want during a careful approach. Our fix was to fire <strong>two harpoons at the same moment in opposite directions</strong>. The two equal and opposite impulses cancel, so the drone stays put while both lines anchor. We kept that idea.</p>
-<p>We dropped harpoons themselves. Firing a spike into a cold, brittle panel risks shattering it, and every piece that breaks off is new debris, which defeats the purpose. Hollow or composite areas also don't give a reliable anchor.</p>
+<p>The missions in Part 1 caught targets they had launched themselves. Real debris has three properties that make capture hard, and any capture design has to deal with all three:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 250" role="img" aria-label="Three problems: debris tumbles uncontrolled, ageing surfaces can be brittle, and most structural metal is not magnetic">
+  <defs><marker id="p-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Three problems every capture method has to handle</text>
+  <rect class="box" x="24" y="52" width="216" height="180" rx="10"/>
+  <rect class="surf" x="92" y="78" width="80" height="34" rx="6" transform="rotate(-20 132 95)"/>
+  <path class="lnacc" d="M76 132 A62 40 0 0 0 190 128" marker-end="url(#p-ah)"/>
+  <text class="t" x="38" y="168">It tumbles</text><text class="s" x="38" y="188">No attitude control; spin left</text><text class="s" x="38" y="206">over from break-up or venting,</text><text class="s" x="38" y="224">often about more than one axis</text>
+  <rect class="box" x="252" y="52" width="216" height="180" rx="10"/>
+  <rect class="surf" x="310" y="76" width="100" height="56" rx="4"/>
+  <path class="lnacc" d="M330 76 L345 96 L338 108 L356 132"/><path class="lnacc" d="M380 76 L372 100 L390 112"/>
+  <text class="t" x="266" y="168">It may be brittle</text><text class="s" x="266" y="188">Years of heating, cooling and</text><text class="s" x="266" y="206">atomic oxygen; a spike can</text><text class="s" x="266" y="224">crack it into new fragments</text>
+  <rect class="box" x="480" y="52" width="216" height="180" rx="10"/>
+  <rect class="surf" x="540" y="84" width="96" height="40" rx="4"/><text class="q" x="588" y="109" text-anchor="middle">Al / Ti</text>
+  <text class="a" x="588" y="74" text-anchor="middle">magnet: no grip</text>
+  <text class="t" x="494" y="168">It isn't magnetic</text><text class="s" x="494" y="188">Mostly aluminium, titanium,</text><text class="s" x="494" y="206">composites; ELSA-d's plate only</text><text class="s" x="494" y="224">worked on a fitted target</text>
+</svg>
+<figcaption><b>Figure 1.</b> The three properties that rule out the easy answers. A good capture design deals with all three without needing anything fitted to the target in advance.</figcaption>
+</figure>
+
+<p>There's also a fourth constraint that's easy to forget: <strong>don't create more debris while removing it.</strong> A capture that sheds even a few fragments makes the problem worse.</p>
+
+<h2>Version 1: two harpoons fired at once</h2>
+
+<p>Our first instinct was a harpoon on a tether. RemoveDEBRIS showed it works: in February 2019 it fired a tethered harpoon at 20 m/s into a target panel made of satellite panel material. A harpoon needs no grip point and no matching spin, only something solid to hit.</p>
+
+<p>A harpoon also has recoil. Firing one pushes the chaser backwards, away from the debris, at exactly the moment you want it to hold position. Our fix was to fire <strong>two harpoons at the same moment in opposite directions</strong>:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 250" role="img" aria-label="One harpoon pushes the chaser backwards; two harpoons fired in opposite directions cancel the recoil">
+  <defs><marker id="h-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker><marker id="h-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Two equal, opposite shots leave the chaser where it was</text>
+  <rect class="box" x="24" y="52" width="324" height="180" rx="10"/>
+  <text class="t" x="40" y="78">One harpoon</text>
+  <rect class="surf" x="150" y="122" width="52" height="40" rx="6"/><text class="q" x="176" y="182" text-anchor="middle">chaser</text>
+  <path class="ln" d="M202 142H318" marker-end="url(#h-ah)"/><text class="s" x="300" y="132" text-anchor="end">harpoon</text>
+  <path class="lnacc" d="M148 142H62" marker-end="url(#h-ac)"/><text class="a" x="64" y="132">recoil</text>
+  <text class="s" x="40" y="214">Chaser drifts away mid-capture</text>
+  <rect class="box" x="372" y="52" width="324" height="180" rx="10"/>
+  <text class="t" x="388" y="78">Two harpoons, opposite</text>
+  <rect class="hot" x="508" y="122" width="52" height="40" rx="6"/>
+  <path class="ln" d="M560 142H676" marker-end="url(#h-ah)"/>
+  <path class="ln" d="M508 142H392" marker-end="url(#h-ah)"/>
+  <text class="a" x="534" y="104" text-anchor="middle">net recoil = 0</text>
+  <text class="s" x="388" y="214">Chaser holds position; two anchor points</text>
+</svg>
+<figcaption><b>Figure 2.</b> Momentum conservation in its simplest form: equal and opposite impulses sum to zero. Two lines also give a steadier tow than one.</figcaption>
+</figure>
+
+<p>That idea survived every later version. Harpoons themselves didn't. A spike fired into a cold, ageing panel can crack it, and every flake that breaks off is new debris. Hollow sections, honeycomb panels and composites also don't give a reliable anchor, so a harpoon that fails to hold leaves the drone tangled in its own line.</p>
 
 <h2>Version 2: origami</h2>
-<p>Our Round 1 proposal swapped harpoons for an origami structure based on the Kresling folding pattern. It packs flat and unfolds to close around the target like a flower closing, so it doesn't need a specific grip point. It deals with irregular shapes well. But nobody has tested such mechanisms at this scale in orbit, they are mechanically complex, and they still need the target to be spinning slowly before they close. We kept looking.</p>
 
-<h2>Version 3: the Electrodynamic Grapple Band</h2>
-<p>The final design was the <strong>Electrodynamic Grapple Band (EGB)</strong>: a flexible, segmented band with lockable joints, lined with AC electromagnet coils. It is loose while it wraps around the widest part of the target, then its joints lock rigid.</p>
+<p>Our Round 1 report replaced harpoons with an origami structure based on the <strong>Kresling</strong> folding pattern. It packs flat during transit and then unfolds to close around the target like a flower closing over an insect. It doesn't need a grip point, so it handles odd shapes: round tanks, jagged fragment clusters, broken satellite frames.</p>
 
-<p>We have to correct our own competition version here. We claimed the coils create "magnetic friction" that clamps the band onto aluminium. That is not what eddy currents do.</p>
-
-<div class="note"><b>What eddy currents can and can't do.</b> A changing magnetic field near a conductor induces swirling currents in it, and those currents push back against the <em>relative motion</em> that caused them. That makes them very good at slowing a spinning metal object without touching it. Ortiz Gómez and Walker modelled exactly this for debris detumbling from a chaser-mounted coil. Eddy currents don't hold a still object in place, though, and they don't pull it in.</div>
-
-<p>So the band's coils are for <strong>detumbling</strong>. The <strong>grip</strong> comes from two other things:</p>
+<p>It went through the same check as the harpoon, and failed it for different reasons:</p>
 <ul>
-  <li><strong>Mechanical wrap:</strong> once rigid, the band's teeth sit in panel gaps, rims and structural rings.</li>
-  <li><strong>Electroadhesion:</strong> an electrostatic layer that sticks to almost any surface. We added it in the final round to answer the obvious objection: a lot of debris is carbon fibre, ceramic, glass or plastic, where eddy currents don't help at all.</li>
+  <li>Nobody has tested a mechanism like this at full scale in orbit.</li>
+  <li>Large deployable folding structures have many joints, and each one is a way to fail.</li>
+  <li>It still needs the target to be nearly still before it closes, so it doesn't solve tumbling at all.</li>
 </ul>
 
-<h2>Two ways in</h2>
 <figure>
-<img src="../images/egb-mission-flow.jpg" alt="Flowchart: a drone approaches debris and checks if it is rotating. If yes, it matches RPM, attaches the EGB tape and unspools a 1 to 3 km tether to reduce spin. If no, it fires the tether directly and reels itself in. Both paths then harvest electricity, extract resources, and send debris to recycling or reentry." width="700" height="1111" loading="lazy">
-<figcaption>Our submitted capture flow. One correction: where it says "eddy-current adhesion", read "wrap plus electroadhesion".</figcaption>
+<svg class="dia" viewBox="0 0 720 220" role="img" aria-label="Evolution of the capture design: harpoon rejected for fragmentation risk, origami rejected as untested and needing a still target, grapple band adopted">
+  <defs><marker id="v-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">What each version taught us</text>
+  <rect class="box" x="24" y="52" width="204" height="150" rx="10"/>
+  <text class="q" x="38" y="76">Version 1 · brainstorm</text><text class="t" x="38" y="98">Dual harpoons</text>
+  <text class="a" x="38" y="124">Kept: recoil cancelling</text><text class="s" x="38" y="148">Dropped: can shatter</text><text class="s" x="38" y="166">brittle panels; poor anchor</text><text class="s" x="38" y="184">in hollow or composite areas</text>
+  <rect class="box" x="258" y="52" width="204" height="150" rx="10"/>
+  <text class="q" x="272" y="76">Version 2 · Round 1 report</text><text class="t" x="272" y="98">Origami envelope</text>
+  <text class="a" x="272" y="124">Kept: no grip point needed</text><text class="s" x="272" y="148">Dropped: untested at scale,</text><text class="s" x="272" y="166">many joints, still needs</text><text class="s" x="272" y="184">a nearly still target</text>
+  <rect class="hot" x="492" y="52" width="204" height="150" rx="10"/>
+  <text class="q" x="506" y="76">Version 3 · final</text><text class="t" x="506" y="98">Grapple band</text>
+  <text class="a" x="506" y="124">Wraps any shape</text><text class="s" x="506" y="148">Coils slow the spin;</text><text class="s" x="506" y="166">wrap + electroadhesion</text><text class="s" x="506" y="184">hold it (corrected below)</text>
+  <path class="ln" d="M228 126H258" marker-end="url(#v-ah)"/><path class="ln" d="M462 126H492" marker-end="url(#v-ah)"/>
+</svg>
+<figcaption><b>Figure 3.</b> The capture decision log. Each version kept one good idea from the last.</figcaption>
 </figure>
-<h3>Stable debris</h3>
-<p>If the target barely rotates, the drone doesn't approach it at all. It fires a blunt, non-penetrating pad on a tether, the pad locks on, and a motor reels the drone in. No spin-matching means far less propellant per target.</p>
 
-<h3>Rotating debris</h3>
-<p>The drone first matches the target's rotation so the target looks still from where the drone sits, then wraps the band. Now the drone and the debris spin together. To slow them down, the drone unspools a <strong>1–3 km conductive tether with a weight on the end</strong>.</p>
-<p class="eq">L = I · ω</p>
-<p>Angular momentum <em>L</em> is conserved. Moving mass far from the spin axis makes the moment of inertia <em>I</em> much larger, so the spin rate <em>ω</em> drops: the ice-skater effect in reverse. That is <strong>yo-yo despin</strong>, a technique real spacecraft have used for decades.</p>
-<p>Our second correction: in the competition we said this "eliminates" the spin. It doesn't. The momentum is still in the system, just spread over a longer arm. It only leaves if you <strong>release the weight</strong>, which is how the classic yo-yo works. We keep the tether, because a conducting tether moving through Earth's magnetic field is also a generator (Part 3). So in our version, despin is a combination of slower spin from the long arm, eddy braking and electrodynamic drag.</p>
+<h2>Version 3: the Electrodynamic Grapple Band</h2>
+
+<p>The final design was the <strong>Electrodynamic Grapple Band (EGB)</strong>. Think of a robotic snake, not a strip of sticky tape: hundreds of short segments on a flexible spine, with joints that can be locked rigid, lined on the inside with alternating-current electromagnet coils. It goes around the widest part of the target loose, pulls tight, then locks.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 300" role="img" aria-label="Grapple band cross-section: locking segmented spine, AC coils for eddy-current braking, electroadhesive inner layer and teeth that seat in panel gaps, wrapped around a debris body">
+  <text class="T" x="24" y="30">One band, three layers, each with one job</text>
+  <rect class="surf" x="100" y="96" width="200" height="150" rx="14"/>
+  <text class="q" x="200" y="176" text-anchor="middle">debris body</text>
+  <rect class="lnacc" x="86" y="82" width="228" height="178" rx="22"/>
+  <rect class="ln" x="78" y="74" width="244" height="194" rx="26"/>
+  <circle class="fillacc" cx="150" cy="82" r="4"/><circle class="fillacc" cx="200" cy="82" r="4"/><circle class="fillacc" cx="250" cy="82" r="4"/><circle class="fillacc" cx="86" cy="170" r="4"/><circle class="fillacc" cx="314" cy="170" r="4"/><circle class="fillacc" cx="200" cy="260" r="4"/>
+  <path class="ln" d="M322 110H380"/><text class="t" x="390" y="104">Segmented spine</text><text class="s" x="390" y="122">Loose to wrap, joints lock rigid to hold</text>
+  <path class="ln" d="M250 82 V60 H380"/><text class="t" x="390" y="54">AC coils (dots)</text><text class="s" x="390" y="72">Induce eddy currents: slow the spin</text>
+  <path class="lnacc" d="M314 200H380"/><text class="t" x="390" y="194">Inner electroadhesive layer</text><text class="s" x="390" y="212">Electrostatic grip on metal, carbon fibre,</text><text class="s" x="390" y="228">ceramic, glass and plastic</text>
+  <text class="t" x="390" y="262">Teeth</text><text class="s" x="390" y="280">Seat in panel gaps, rims and rings</text>
+</svg>
+<figcaption><b>Figure 4.</b> The grapple band as corrected after the competition. In our final we said the coils also did the gripping. They don't, as the next section explains.</figcaption>
+</figure>
+
+<h3>The physics we got wrong</h3>
+
+<p>In the final we said the coils create "magnetic friction" that clamps the band to aluminium without touching it. It sounded convincing, and it's wrong. This is what eddy currents actually do:</p>
+
+<p>A changing magnetic field near a conductor induces loops of current in the metal. By Lenz's law, those currents create their own field that <strong>opposes the change that caused them</strong>. If the metal is moving through the field (a spinning panel past a coil, say), the result is a force against that relative motion. That's how magnetic brakes on roller coasters work, and it's why a magnet falls slowly through a copper pipe.</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 270" role="img" aria-label="Eddy-current braking: a coil's field threads a spinning aluminium body; induced current loops oppose the motion and produce a braking torque proportional to spin rate">
+  <defs><marker id="ec-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-acc" d="M0 0L10 5L0 10z"/></marker><marker id="ec-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="T" x="24" y="30">Eddy currents brake motion; they don't hold still objects</text>
+  <circle class="surf" cx="190" cy="150" r="80"/>
+  <path class="ln" d="M120 104 A84 84 0 0 1 260 104" marker-end="url(#ec-ah)"/><text class="s" x="190" y="58" text-anchor="middle">spin</text>
+  <ellipse class="lnacc" cx="232" cy="150" rx="22" ry="34"/><ellipse class="lnacc" cx="148" cy="150" rx="22" ry="34"/>
+  <rect class="hot" x="300" y="122" width="40" height="56" rx="6"/><text class="q" x="320" y="196" text-anchor="middle">coil</text>
+  <path class="dash" d="M300 140 C 270 140, 262 136, 250 140"/><path class="dash" d="M300 160 C 270 160, 262 164, 250 160"/>
+  <path class="lnacc" d="M120 196 A84 84 0 0 0 260 196" marker-end="url(#ec-ac)"/><text class="a" x="190" y="252" text-anchor="middle">braking torque</text>
+  <text class="t" x="396" y="84">Torque ∝ spin rate</text><text class="s" x="396" y="104">Strong when spinning fast, fading</text><text class="s" x="396" y="122">as it slows: the spin decays</text><text class="s" x="396" y="140">roughly exponentially, never to zero</text>
+  <text class="t" x="396" y="176">Needs a conductor</text><text class="s" x="396" y="196">Works on aluminium and titanium;</text><text class="s" x="396" y="214">nothing on carbon fibre or plastic</text>
+  <text class="t" x="396" y="248">At rest: no force</text>
+</svg>
+<figcaption><b>Figure 5.</b> Contactless eddy-current detumbling. Ortiz Gómez and Walker (2015) modelled exactly this for debris, with a coil on a boom from a chaser spacecraft.</figcaption>
+</figure>
+
+<p>So eddy currents are a very good <strong>detumbling</strong> tool. They slow a spinning metal object without touching it, which means no contact shock and no fragments. Researchers at Southampton modelled this specifically for space debris, using a coil on a chaser's boom, and concluded it's a promising way to reduce rotation before capture. Experiments elsewhere have measured despin torque rising in proportion to spin speed, up to several hundred rpm.</p>
+
+<p>The same physics shows why they can't grip. Once the debris stops moving relative to the band, the induced currents disappear and so does the force. A magnetic brake doesn't hold a parked roller coaster.</p>
+
+<p>So in the corrected design, <strong>the coils detumble and something else grips:</strong></p>
+<ul>
+  <li><strong>Mechanical wrap.</strong> Pulled tight and locked rigid, the band's teeth sit in panel gaps, rims and structural rings. Geometry does the holding.</li>
+  <li><strong>Electroadhesion.</strong> An electrostatic layer that clings to almost any surface. We added it in the final round to answer the obvious objection: plenty of debris is carbon fibre, ceramic, glass or plastic, which eddy currents can't touch.</li>
+</ul>
+
+<h2>How the capture methods compare</h2>
+
+<div class="wide"><table>
+  <thead><tr><th>Method</th><th>Needs anything fitted to target?</th><th>Fragment risk</th><th>Handles tumbling?</th><th>Reusable</th></tr></thead>
+  <tbody>
+    <tr><td>Net (RemoveDEBRIS)</td><td>No</td><td>Low</td><td>Somewhat</td><td>No, one per target</td></tr>
+    <tr><td>Harpoon (RemoveDEBRIS)</td><td>No</td><td>High on brittle panels</td><td>Poorly</td><td>Only if it can be pulled out</td></tr>
+    <tr><td>Magnetic plate (ELSA-d)</td><td>Yes, a docking plate</td><td>Low</td><td>Yes, if fitted</td><td>Yes</td></tr>
+    <tr><td>Origami envelope (our v2)</td><td>No</td><td>Low</td><td>No, needs a still target</td><td>In principle</td></tr>
+    <tr><td>Grapple band (our v3, corrected)</td><td>No</td><td>Low</td><td>Slow tumblers, after spin matching</td><td>Yes</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Two ways in</h2>
+
+<p>The band is one tool, but a chaser approaches a quiet target and a spinning one differently.</p>
+
+<figure>
+<img style="max-width:460px;margin:0 auto" src="../images/egb-mission-flow.jpg" alt="Flowchart: a drone approaches debris and checks if it is rotating. If yes, it matches RPM, attaches the EGB tape and unspools a 1 to 3 km tether to reduce spin. If no, it fires the tether directly and reels itself in. Both paths then harvest electricity, extract resources, and send debris to recycling or reentry." width="700" height="1111" loading="lazy">
+<figcaption><b>Figure 6.</b> Our submitted capture flow. One correction: where it says "eddy-current adhesion", read "wrap plus electroadhesion".</figcaption>
+</figure>
+
+<h3>Stable debris: let the tether do the travelling</h3>
+<p>If the target barely rotates, the drone doesn't fly up to it. It fires a <strong>blunt, non-penetrating pad</strong> on a tether, the pad's band locks on, and a motor reels the drone in. Approaching under its own thrust is the expensive part of capture, and here a motor does it instead. This is also where the dual-harpoon idea returns: two pads, fired in opposite directions, so the shot doesn't push the drone away.</p>
+
+<h3>Rotating debris: match, wrap, then slow down</h3>
+<p>For a spinning target, the drone first matches its rotation so the target looks still from where the drone sits, much as an astronaut would match a slowly turning object before reaching out. Then it wraps the band. Now the drone and the debris are one spinning object, and the next problem is slowing that combined spin.</p>
+
+<h2>Slowing the spin with a weighted tether</h2>
+
+<p>The drone unspools a <strong>1–3 km conductive tether with a weight on the end</strong>. This is the ice-skater effect in reverse:</p>
+
+<p class="eq">L = I · ω &nbsp;&nbsp;→&nbsp;&nbsp; ω<sub>after</sub> = ω<sub>before</sub> · I / (I + m r²)</p>
+
+<p>Angular momentum <em>L</em> stays constant. Moving a mass <em>m</em> out to distance <em>r</em> adds <em>m r²</em> to the moment of inertia <em>I</em>, so the spin rate <em>ω</em> has to fall. Because <em>r</em> is squared, a small weight a long way out has a huge effect. Here's an illustrative example, using the inertia of the rocket stage from the laser study in Part 4:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 260" role="img" aria-label="Yo-yo despin example: a stage with inertia 28,000 kilogram metres squared spinning at 10 degrees per second slows to about 1.2 degrees per second with 20 kg at 100 m, and to about 0.014 degrees per second with 20 kg at 1 km">
+  <text class="T" x="24" y="30">Distance does the work: r is squared</text>
+  <text class="q" x="24" y="50">Spin rate of a 28,000 kg·m² stage, starting at 10°/s, with a 20 kg end-weight (my calculation)</text>
+  <line class="grid" x1="260" y1="66" x2="260" y2="226"/><line class="grid" x1="420" y1="66" x2="420" y2="226"/><line class="grid" x1="580" y1="66" x2="580" y2="226"/>
+  <text class="q" x="260" y="244" text-anchor="middle">0°/s</text><text class="q" x="420" y="244" text-anchor="middle">5°/s</text><text class="q" x="580" y="244" text-anchor="middle">10°/s</text>
+  <text class="t" x="24" y="96">No tether</text><rect class="bar2" x="260" y="82" width="320" height="24" rx="4"/><text class="s" x="588" y="99">10°/s</text>
+  <text class="t" x="24" y="146">Weight at 100 m</text><text class="q" x="24" y="162">inertia × 8</text><rect class="bar" x="260" y="132" width="39" height="24" rx="4"/><text class="s" x="307" y="149">1.2°/s</text>
+  <text class="t" x="24" y="196">Weight at 1 km</text><text class="q" x="24" y="212">inertia × 715</text><rect class="bar" x="260" y="182" width="2" height="24" rx="1"/><text class="s" x="270" y="199">0.014°/s, about one turn per 7 hours</text>
+</svg>
+<figcaption><b>Figure 7.</b> Illustrative numbers from ω·I/(I + m·r²). They ignore the tether's own mass and the forces while it pays out, so treat them as the shape of the effect, not a design.</figcaption>
+</figure>
+
+<p>Here's the second correction. In the competition we said this "eliminates the spin". It doesn't. The angular momentum is still in the system, now stored in a slowly turning arm a kilometre long. It only leaves if you <strong>cut the weight loose</strong>. That's how classic yo-yo despin works, and real spacecraft have used it for decades: the weights fly off carrying the momentum with them.</p>
+
+<p>We chose to keep the tether, because a long conductor moving through Earth's magnetic field is also a generator, and its current produces drag that slows the whole stack and lowers its orbit (Part 3). So in our design the spin is brought down by three things working together: the long arm slows it, the coils brake it, and electrodynamic forces absorb the rest.</p>
 
 <h2>Where it stops working</h2>
-<p>Matching a tumbling object's rotation is the most demanding step in the whole design. It is realistic for slow tumblers, around 10° a second. It isn't realistic for objects spinning at hundreds of degrees a second, or tumbling about more than one axis. Those need to be slowed from a distance first, and that is what the laser work in Part 4 is for.</p>
 
-<p>Once the drone is attached, the debris becomes useful: it supplies power and propellant. Part 3 covers how.</p>
+<ul>
+  <li><strong>Fast tumblers.</strong> Matching rotation is realistic for slow spinners, around 10° a second. It isn't realistic for objects spinning at hundreds of degrees a second, or tumbling about several axes at once. Those need to be slowed from a distance first, and that's the subject of Part 4.</li>
+  <li><strong>Tether tangles.</strong> A long line near solar panels and antennas can snag, and a cut tether is itself new debris.</li>
+  <li><strong>Non-conductive targets.</strong> They get no eddy braking, so the grip has to come from wrap and electroadhesion alone.</li>
+  <li><strong>Autonomy.</strong> Ground contact windows are too short and too infrequent for an operator to fly a capture in real time, so the matching, wrapping and despin have to run on board, with fault handling that can't make things worse.</li>
+</ul>
+
+<p>Once the drone is attached, the debris stops being only a hazard and becomes a source of power and propellant. Part 3 covers how that works, and what it really costs.</p>
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://eprints.soton.ac.uk/376906">N. Ortiz Gómez and S. J. I. Walker, Eddy currents applied to de-tumbling of space debris, Acta Astronautica 114 (2015)</a></li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://eprints.soton.ac.uk/376906">N. Ortiz Gómez and S. J. I. Walker, Eddy currents applied to de-tumbling of space debris, Acta Astronautica 114 (2015)</a></li><li><a href="https://scholar.hit.edu.cn/en/publications/an-application-of-eddy-current-effect-on-the-active-detumble-of-u/">An application of eddy current effect on the active detumble of uncontrolled satellite, IEEE Transactions on Magnetics 55(12), 2019</a></li><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../why-one-at-a-time-cant-win/"><span>Previous</span><b>Why removing debris one piece at a time can&#x27;t win</b></a><a class="next" href="../debris-as-fuel/"><span>Next</span><b>Debris as fuel: tethers, Neumann Drives and the energy bill</b></a></nav>
 </article>
 </main>
