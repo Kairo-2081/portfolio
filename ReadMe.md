@@ -114,7 +114,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
 | Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
-| Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card |
+| Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card. A full Bangla edition, diagrams included, lives under `blog/bn/`, and every page links to its counterpart in the other language |
 
 ## How it works
 
@@ -238,7 +238,7 @@ Delete `assets/portrait.jpg` and everything in `assets/projects/`, `assets/liven
 ```text
 .
 ├── index.html          the site: markup, styles and script
-├── blog/               the blog: index.html, one folder per post, shared blog.css and blog.js, images/
+├── blog/               the blog: index.html, one folder per post, bn/ (Bangla edition), shared blog.css and blog.js, images/
 ├── favicon.svg
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
 ├── assets/portrait.jpg  the portrait at the top of the page
