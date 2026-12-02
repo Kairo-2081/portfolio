@@ -6,8 +6,9 @@
 
 **Raian Rashid Mayel: CSE student at BUET and full-stack developer.**
 
-A single static page with no build step: a hero, selected work, about, skills,
-teaching and contact. Dark by default, with a light theme one click away.
+A single static page with no build step: a short introduction, selected work,
+experience, education, recognition, stack and contact, in one calm column.
+Dark by default, with a light theme one click away.
 
 ![HTML](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20framework-e34f26?logo=html5&logoColor=white)
 ![Build](https://img.shields.io/badge/build%20step-none-555555)
@@ -18,7 +19,7 @@ teaching and contact. Dark by default, with a light theme one click away.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-hero.jpg" />
-<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Portfolio hero: the name in large Bodoni type over two lines, with the second line indented to the content column, an introduction and three buttons beside a column listing what is being built, studied and taught" width="900" />
+<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Top of the portfolio: a round portrait beside the name in Bodoni type, the role and availability, a two-paragraph introduction, email, GitHub and LinkedIn buttons, and three stats" width="900" />
 </picture>
 
 </div>
@@ -28,8 +29,8 @@ teaching and contact. Dark by default, with a light theme one click away.
 | | |
 | --- | --- |
 | **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
-| **Sections** | Work, About, Skills, Teaching, Contact, each with its heading in a left column that stays in view while the content scrolls |
-| **Work shown** | LiveNiro and DineNiro as featured cards; ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic in a list |
+| **Sections** | Introduction, Work, Experience, Education, Recognition, Stack, Contact |
+| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each with a screenshot, a one-line summary, tags and a Live badge where the app is hosted |
 | **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, the hosted app for DineNiro, ShopNiro and CSB 2.0, and Not deployed for GoCart |
 | **Theme** | Dark (warm midnight and brass) by default, with paper grain, soft brass glows and a vignette; the toggle in the top bar switches to a warm paper light theme and remembers the choice |
 | **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
@@ -45,9 +46,9 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <td colspan="2" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-work.jpg" />
-<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work section with LiveNiro and DineNiro as featured cards above a list of five more projects" width="100%" />
+<img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work list: seven projects, each with a screenshot, name, one-line summary, tags and year, with Live badges on DineNiro, ShopNiro and CSB 2.0" width="100%" />
 </picture>
-<p><b>Work.</b> LiveNiro and DineNiro featured, then five more projects.</p>
+<p><b>Work.</b> Seven projects with screenshots; hovering one shows View walkthrough.</p>
 </td>
 </tr>
 <tr>
@@ -56,39 +57,39 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-walkthrough.jpg" />
 <img src="./.github/assets/readme/portfolio-walkthrough-light.jpg" alt="LiveNiro walkthrough panel: four numbered demo steps beside a recording, a description, and View on GitHub and Run live buttons" width="100%" />
 </picture>
-<p><b>Project walkthrough.</b> Every project opens one: demo steps, a description, View on GitHub and a live button. LiveNiro is shown.</p>
+<p><b>Project walkthrough.</b> Pressing any project opens one: demo steps, a description, View on GitHub and a live button. LiveNiro is shown.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-about.jpg" />
-<img src="./.github/assets/readme/portfolio-about-light.jpg" alt="About section: the heading in the left column, the introduction and the experience list in the right" width="100%" />
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-experience.jpg" />
+<img src="./.github/assets/readme/portfolio-experience-light.jpg" alt="Experience, education and recognition as quiet lists with dates on the right" width="100%" />
 </picture>
-<p><b>About.</b> The heading stays in its column while the introduction, experience, education and recognition scroll beside it.</p>
+<p><b>Experience to recognition.</b> Roles, schooling and awards, each with its dates.</p>
 </td>
 <td width="50%" valign="top">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-skills.jpg" />
-<img src="./.github/assets/readme/portfolio-skills-light.jpg" alt="Skills section grouped into languages, frontend and desktop, backend and data, payments and email, AI and testing, and ship and run" width="100%" />
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-contact.jpg" />
+<img src="./.github/assets/readme/portfolio-contact-light.jpg" alt="Stack in four lines, then the contact line with the email address and copy, GitHub and LinkedIn buttons" width="100%" />
 </picture>
-<p><b>Skills.</b> Six groups, from languages to shipping.</p>
+<p><b>Stack and contact.</b> Four lines of tools, then the email address.</p>
 </td>
 </tr>
 </table>
 
 ### On a phone
 
-Captured at 390 x 844. The top bar keeps the name and theme toggle, and the featured cards stack.
+Captured at 390 x 844. The portrait sits beside the name, the stats stay in three columns, and each project's screenshot moves above its text.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-mobile-hero.jpg" />
-<img src="./.github/assets/readme/portfolio-mobile-hero-light.jpg" alt="Mobile view of the hero" width="100%" />
+<img src="./.github/assets/readme/portfolio-mobile-hero-light.jpg" alt="Mobile view of the introduction" width="100%" />
 </picture>
-<p><b>Hero.</b></p>
+<p><b>Introduction.</b></p>
 </td>
 <td width="50%" valign="top">
 <picture>
@@ -104,11 +105,12 @@ Captured at 390 x 844. The top bar keeps the name and theme toggle, and the feat
 
 | Section | What is in it |
 | --- | --- |
-| Hero | Name, a one-line introduction, buttons for work, GitHub and email, and a panel: building, studying, teaching, based in (with Dhaka time) |
-| Work | LiveNiro and DineNiro as featured cards, then ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
-| About | Introduction, experience, education and recognition |
-| Skills | Languages, frontend and desktop, backend and data, payments and email, AI and testing, ship and run |
-| Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
+| Introduction | Portrait, name, role, availability and Dhaka time, two short paragraphs, email, GitHub and LinkedIn, and three stats |
+| Work | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
+| Experience | Achieve EdTech, private tutoring and a computer science course for a UCLA student |
+| Education | BUET, and HSC and SSC at Barishal Cadet College |
+| Recognition | Two BUET grand finals and three olympiad and math-challenge results |
+| Stack | Languages, frontend, backend and data, ship and run |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 
 ## How it works
@@ -149,6 +151,7 @@ Open `index.html` in a browser. The fonts are in the repository, so the page loo
 ├── index.html          the site: markup, styles and script
 ├── favicon.svg
 ├── fonts/              Bodoni Moda and Manrope (woff2) and their licence, OFL.txt
+├── assets/portrait.jpg  the portrait at the top of the page
 ├── assets/liveniro/    LiveNiro walkthrough recordings (MP4) and poster frames
 ├── assets/projects/    walkthrough media for the other six projects
 └── README.md
