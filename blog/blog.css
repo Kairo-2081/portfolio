@@ -107,36 +107,53 @@ p, h1, h2, h3, ul, ol, figure { margin: 0; }
 .prose th { color: var(--ink); font-weight: 650; font-size: 14px; }
 .prose td:first-child { color: var(--ink); }
 
-/* diagram */
-.dia text { font-family: var(--font); }
+/* diagram plates: technical-drawing frames with brass registration marks */
+.prose figure { position: relative; padding: 22px 22px 16px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(110% 70% at 0% 0%, var(--accent-soft), transparent 60%), radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%), color-mix(in srgb, var(--surface) 72%, transparent); }
+.prose figure::before, .prose figure::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--accent); border-style: solid; opacity: .7; }
+.prose figure::before { top: 9px; left: 9px; border-width: 1px 0 0 1px; }
+.prose figure::after { bottom: 9px; right: 9px; border-width: 0 1px 1px 0; }
+.prose figure > svg { border: 0; background: none; border-radius: 0; }
+.prose figure figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--line); }
+.prose figcaption b { font-family: var(--display); font-weight: 500; font-size: 16px; color: var(--accent); margin-right: 4px; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+
+.dia text { font-family: var(--font); font-variant-numeric: lining-nums tabular-nums; }
+.dia .T { fill: var(--ink); font-family: var(--display); font-size: 21px; font-weight: 500; font-optical-sizing: none; font-variation-settings: "opsz" 24; }
 .dia .t { fill: var(--ink); font-size: 13px; font-weight: 650; }
 .dia .s { fill: var(--soft); font-size: 11.5px; }
 .dia .q { fill: var(--muted); font-size: 11.5px; }
-.dia .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
-.dia .hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
-.dia .zone { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--line); }
-.dia .ln { fill: none; stroke: var(--muted); stroke-width: 1.25; }
-.dia .head-fill { fill: var(--muted); }
-.dia .head-acc { fill: var(--accent); }
-.dia .T { fill: var(--ink); font-size: 15px; font-weight: 650; }
-.dia .big { fill: var(--ink); font-family: var(--display); font-size: 22px; }
 .dia .a { fill: var(--accent); font-size: 12px; font-weight: 650; }
-.dia .bar { fill: var(--accent); fill-opacity: .8; }
-.dia .bar2 { fill: var(--muted); fill-opacity: .55; }
-.dia .grid { stroke: var(--line); stroke-width: 1; }
-.dia .axis { stroke: var(--muted); stroke-width: 1; }
-.dia .lnacc { fill: none; stroke: var(--accent); stroke-width: 2; }
-.dia .dash { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 4 4; }
-.dia .fillacc { fill: var(--accent); }
-.dia .fillsoft { fill: var(--accent-soft); stroke: none; }
+.dia .v { fill: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 500; font-variant-numeric: lining-nums; font-optical-sizing: none; font-variation-settings: "opsz" 18; }
+.dia .box { fill: url(#pl-box); stroke: var(--line); stroke-width: 1; }
+.dia .hot { fill: url(#pl-hot); stroke: var(--accent); stroke-width: 1.5; }
+.dia .zone { fill: color-mix(in srgb, var(--bg) 35%, transparent); stroke: var(--line); stroke-dasharray: 3 4; }
+.dia .surf { fill: url(#pl-body); stroke: color-mix(in srgb, var(--accent) 35%, var(--line)); stroke-width: 1; }
+.dia .bar { fill: url(#pl-bar); }
+.dia .bar2 { fill: url(#pl-bar2); }
+.dia .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+.dia .axis { stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: 1; }
+.dia .ln { fill: none; stroke: color-mix(in srgb, var(--muted) 85%, transparent); stroke-width: 1.2; }
+.dia .lnacc { fill: none; stroke: var(--accent); stroke-width: 1.8; filter: url(#pl-glow); }
+.dia .dash { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 4; }
+.dia .head-fill { fill: color-mix(in srgb, var(--muted) 85%, transparent); }
+.dia .head-acc { fill: var(--accent); }
+.dia .fillacc { fill: var(--accent); filter: url(#pl-glow); }
+.dia .fillsoft { fill: url(#pl-shadow); stroke: none; }
 .dia .ink { fill: var(--ink); }
-.dia .surf { fill: var(--surface); stroke: var(--line); }
-.prose figcaption b { color: var(--ink); font-weight: 650; }
-.prose .lede { font-size: 19px; line-height: 1.6; color: var(--ink); }
-.prose .stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-.prose .stat div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
-.prose .stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.1; color: var(--ink); }
-.prose .stat span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.dia .track { fill: color-mix(in srgb, var(--ink) 4%, transparent); }
+.pl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pl-defs .s-acc { stop-color: var(--accent); }
+.pl-defs .s-acc-deep { stop-color: color-mix(in srgb, var(--accent) 62%, var(--bg)); }
+.pl-defs .s-mut { stop-color: var(--muted); stop-opacity: .55; }
+.pl-defs .s-mut-deep { stop-color: var(--muted); stop-opacity: .22; }
+.pl-defs .s-box-top { stop-color: color-mix(in srgb, var(--surface) 92%, var(--ink)); stop-opacity: .9; }
+.pl-defs .s-box-bot { stop-color: var(--surface); stop-opacity: .35; }
+.pl-defs .s-hot-top { stop-color: var(--accent); stop-opacity: .2; }
+.pl-defs .s-hot-bot { stop-color: var(--accent); stop-opacity: .04; }
+.pl-defs .s-body-in { stop-color: color-mix(in srgb, var(--surface) 80%, var(--ink)); }
+.pl-defs .s-body-out { stop-color: var(--bg); }
+.pl-defs .s-sh-a { stop-color: var(--accent); stop-opacity: .14; }
+.pl-defs .s-sh-b { stop-color: var(--accent); stop-opacity: 0; }
+@media (max-width: 560px) { .prose figure { padding: 14px 10px 12px; } }
 
 /* end of post */
 .team { margin-top: 56px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 80%, transparent); font-size: 15px; color: var(--soft); }
