@@ -18,7 +18,7 @@ teaching and contact. Dark by default, with a light theme one click away.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-hero.jpg" />
-<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Portfolio hero: the name in large Bodoni type, a one-line introduction, three buttons and a panel listing what is being built, studied and taught" width="900" />
+<img src="./.github/assets/readme/portfolio-hero-light.jpg" alt="Portfolio hero: the name in large Bodoni type over two lines, with the second line indented to the content column, an introduction and three buttons beside a column listing what is being built, studied and taught" width="900" />
 </picture>
 
 </div>
@@ -28,10 +28,10 @@ teaching and contact. Dark by default, with a light theme one click away.
 | | |
 | --- | --- |
 | **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
-| **Sections** | Work, About, Skills, Teaching, Contact |
+| **Sections** | Work, About, Skills, Teaching, Contact, each with its heading in a left column that stays in view while the content scrolls |
 | **Work shown** | LiveNiro and DineNiro as featured cards; ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic in a list |
 | **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, the hosted app for DineNiro, ShopNiro and CSB 2.0, and Not deployed for GoCart |
-| **Theme** | Dark (midnight and brass) by default; the toggle in the top bar switches to light and remembers the choice |
+| **Theme** | Dark (warm midnight and brass) by default, with paper grain, soft brass glows and a vignette; the toggle in the top bar switches to a warm paper light theme and remembers the choice |
 | **Fonts** | Bodoni Moda for display and Manrope for text, self-hosted under the SIL Open Font License |
 | **JavaScript** | Theme toggle, local-time clock for Dhaka, copy-email button and the walkthrough panel |
 | **Dependencies** | None to install; open the file |
@@ -63,9 +63,9 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-about.jpg" />
-<img src="./.github/assets/readme/portfolio-about-light.jpg" alt="About section with an introduction beside experience, education and recognition" width="100%" />
+<img src="./.github/assets/readme/portfolio-about-light.jpg" alt="About section: the heading in the left column, the introduction and the experience list in the right" width="100%" />
 </picture>
-<p><b>About.</b> The introduction stays in view beside experience, education and recognition.</p>
+<p><b>About.</b> The heading stays in its column while the introduction, experience, education and recognition scroll beside it.</p>
 </td>
 <td width="50%" valign="top">
 <picture>
