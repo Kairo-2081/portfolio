@@ -64,9 +64,9 @@ These are real captures of `index.html` rendered in Chromium at 1600 px wide, in
 <td width="50%" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-experience.jpg" />
-<img src="./.github/assets/readme/portfolio-experience-light.jpg" alt="Experience, education and recognition as quiet lists with dates on the right" width="100%" />
+<img src="./.github/assets/readme/portfolio-experience-light.jpg" alt="Experience and education as timelines with descriptions and key points, then recognition grouped by university and olympiads" width="100%" />
 </picture>
-<p><b>Experience to recognition.</b> Roles, schooling and awards, each with its dates.</p>
+<p><b>Experience to recognition.</b> Timelines with details, and awards grouped with older results behind a toggle.</p>
 </td>
 <td width="50%" valign="top">
 <picture>
@@ -107,9 +107,9 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | --- | --- |
 | Introduction | Portrait, name, role, availability and Dhaka time, two short paragraphs, email, GitHub and LinkedIn, and three stats |
 | Work | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
-| Experience | Achieve EdTech, private tutoring and a computer science course for a UCLA student |
-| Education | BUET, and HSC and SSC at Barishal Cadet College |
-| Recognition | Two BUET grand finals and three olympiad and math-challenge results |
+| Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
+| Education | BUET (admission rank, grade, grand finals), and HSC and SSC at Barishal Cadet College with board positions and roles |
+| Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
 | Stack | Languages, frontend, backend and data, ship and run |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 
