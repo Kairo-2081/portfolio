@@ -29,7 +29,7 @@ selected work, teaching and contact, in light and dark.
 | --- | --- |
 | **What it is** | A one-page personal portfolio, all in `index.html` |
 | **Sections** | About, Skills, Work, Teaching, Contact |
-| **Work shown** | ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each linking to its repository |
+| **Work shown** | LiveNiro, DineNiro, ShopNiro, GoCart, CSB 2.0, BookVerse and Bounce Classic, each linking to its repository |
 | **Theme** | Follows the system light or dark setting through `prefers-color-scheme` |
 | **Fonts** | Fraunces, Inter and JetBrains Mono from Google Fonts, with system fallbacks |
 | **JavaScript** | A local-time clock for Dhaka, a copy-email button and a back-to-top button |
@@ -62,7 +62,7 @@ These are real captures of `index.html` rendered in Chromium at 1440 px wide, in
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme/portfolio-work.jpg" />
 <img src="./.github/assets/readme/portfolio-work-light.jpg" alt="Work section listing five projects with descriptions and tags" width="100%" />
 </picture>
-<p><b>Work.</b> Five projects, each row linking to its repository.</p>
+<p><b>Work.</b> Seven projects, each row linking to its repository.</p>
 </td>
 </tr>
 </table>
@@ -97,7 +97,7 @@ Captured at 390 x 844. The section navigation wraps and the project rows stack.
 | Hero | Name, tagline, introduction | Links to GitHub and to the email address, plus a facts list: now, studying, focus, also |
 | 01 | About | Experience and education |
 | 02 | Skills | Languages, web, data, desktop and graphics, integrations, foundations |
-| 03 | Work | Five selected projects with a short description, stack tags and a link each |
+| 03 | Work | Seven selected projects with a short description, stack tags and a link each |
 | 04 | Teaching | Three-plus years of mentoring: mathematics, physics, chemistry, general science and computer science |
 | 05 | Contact | Email with a copy button, GitHub and LinkedIn |
 
