@@ -45,7 +45,7 @@
   <p class="kicker">CASCADE · Part 2 of 5</p>
   <h1>Grabbing something that&#x27;s spinning</h1>
   <p class="dek">Harpoon, then origami, then a grapple band: how our capture design changed three times, and the physics we had to correct.</p>
-  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>7 min read</span></p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 December 2026</time><span>16 min read</span></p>
   <div class="prose">
 <p class="lede">Every proposal for cleaning up orbit eventually has to answer one question: how do you take hold of something that was never designed to be held? Our answer changed three times in a single competition. Each change came from finding a real flaw in the version before it, and the version we presented in the final still had a physics mistake of its own.</p>
 
@@ -76,6 +76,18 @@
 </figure>
 
 <p>There's also a fourth constraint that's easy to forget: <strong>don't create more debris while removing it.</strong> A capture that sheds even a few fragments makes the problem worse.</p>
+
+<h2>How fast does real debris spin?</h2>
+
+<p>"Tumbling" can sound like wild spinning. Measured debris is usually slower than that, but it isn't constant, and that matters for capture design. The best-studied large object is <strong>Envisat</strong>, ESA's 8-tonne Earth-observation satellite, which went silent in 2012 at about 770 km.</p>
+
+<ul>
+  <li><strong>Laser ranging</strong> works because Envisat carries retroreflectors. Stations of the International Laser Ranging Service timed pulses bounced off them and measured a spin period of <strong>134.74 s</strong> in September 2013, about <strong>2.7° a second</strong>.</li>
+  <li><strong>Light curves and radar</strong> from the University of Bern's Zimmerwald observatory and partners, analysed in 2016, put the main rotation at about <strong>1.65° a second</strong>, with smaller wobbles about the other two axes.</li>
+  <li>Other observers saw the spin <strong>speed up in 2013 and then slow down</strong> afterwards.</li>
+</ul>
+
+<p>So a target's spin is something to <em>measure just before capture</em>, not something to look up in a catalogue. It also explains our 10°/s design point. It sits comfortably above what large, well-studied objects like Envisat actually do, while still being realistic for a chaser to match. Faster, messier tumblers exist, especially fragments, and they're the case for contactless despin (Part 4).</p>
 
 <h2>Version 1: two harpoons fired at once</h2>
 
@@ -188,6 +200,31 @@
   <li><strong>Electroadhesion.</strong> An electrostatic layer that clings to almost any surface. We added it in the final round to answer the obvious objection: plenty of debris is carbon fibre, ceramic, glass or plastic, which eddy currents can't touch.</li>
 </ul>
 
+<h2>Electroadhesion, in numbers</h2>
+
+<p>Electroadhesion was the late addition to our design, and it turns out to have more evidence behind it than anything else in the band. A pad of thin electrodes under a polymer skin is charged to a high voltage. The field induces opposite charges in whatever it touches, so the pad clings. It works on conductors and on insulators, through slightly different mechanisms, and it needs no pushing force to engage, which is exactly what you want against something fragile.</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Evidence</th><th>What it showed</th></tr></thead>
+  <tbody>
+    <tr><td>NASA Marshall (2015)</td><td>Shear clamping pressures above <strong>3 N/cm²</strong> on a range of materials, using under 20 microwatts per newton held; still worked with strong UV, atomic oxygen and free electrons</td></tr>
+    <tr><td>NASA JPL and USC (2020)</td><td>"REACCH", an octopus-like tentacle gripper lined with electroadhesive and gecko-style material, for soft capture of objects of any shape or surface</td></tr>
+    <tr><td>ESA Orbital Robotics Lab (2026)</td><td>Electro-active adhesive pads about the size of two credit cards captured an uncooperative floating target; tests covered anodised aluminium, an aluminium cylinder and insulation blanket (MLI)</td></tr>
+  </tbody>
+</table></div>
+
+<p>To get a feel for the scale: 3 N/cm² is 30 kPa. A band with just <strong>0.1 m²</strong> of pad in contact could resist roughly <strong>3,000 N</strong> of shear (my arithmetic, assuming NASA's figure holds on debris surfaces). That's far more than a slow despin or a gentle tow needs. The open questions are the ones in its test reports: how well it grips dirty, pitted, sun-baked surfaces, and how it behaves on curved edges rather than flat panels.</p>
+
+<h2>The capture methods we didn't pick</h2>
+
+<p>We weren't the first to think about non-cooperative capture. Here's the wider field and why each option didn't become our main tool:</p>
+<ul>
+  <li><strong>Robotic arms.</strong> ClearSpace-1 will use four arms that close around PROBA-1. Arms are precise and well understood, but they need a target that's nearly still and the right size for the arms. That's fine for a 95 kg satellite and harder for a 3-tonne rocket stage.</li>
+  <li><strong>Nets.</strong> RemoveDEBRIS showed that nets work, and they wrap odd shapes naturally. But each net is used once, so they don't fit a fleet that aims to reuse its drones.</li>
+  <li><strong>Gecko and tentacle grippers.</strong> Like JPL's REACCH, these are the closest relatives of our band. We combined their idea, a soft grip over a large area, with a wrap that locks rigid.</li>
+  <li><strong>Ion beam shepherd.</strong> Proposed by Claudio Bombardelli and Jesús Peláez in Madrid, this has no capture step at all. A shepherd spacecraft flies about 10–20 m away and points an ion beam at the debris, pushing it down without touching it. The catch is that the beam pushes the shepherd backwards too, so it needs a second thruster firing the other way the whole time. It's elegant for lowering orbits, but it can't recycle anything, which our design needed.</li>
+</ul>
+
 <h2>How the capture methods compare</h2>
 
 <div class="wide"><table>
@@ -196,10 +233,44 @@
     <tr><td>Net (RemoveDEBRIS)</td><td>No</td><td>Low</td><td>Somewhat</td><td>No, one per target</td></tr>
     <tr><td>Harpoon (RemoveDEBRIS)</td><td>No</td><td>High on brittle panels</td><td>Poorly</td><td>Only if it can be pulled out</td></tr>
     <tr><td>Magnetic plate (ELSA-d)</td><td>Yes, a docking plate</td><td>Low</td><td>Yes, if fitted</td><td>Yes</td></tr>
+    <tr><td>Robotic arms (ClearSpace-1)</td><td>No</td><td>Low</td><td>Needs a near-still target</td><td>Yes</td></tr>
+    <tr><td>Ion beam shepherd</td><td>No</td><td>None (no contact)</td><td>Yes, from 10–20 m</td><td>Yes, but can't recycle</td></tr>
     <tr><td>Origami envelope (our v2)</td><td>No</td><td>Low</td><td>No, needs a still target</td><td>In principle</td></tr>
     <tr><td>Grapple band (our v3, corrected)</td><td>No</td><td>Low</td><td>Slow tumblers, after spin matching</td><td>Yes</td></tr>
   </tbody>
 </table></div>
+
+<h2>The last 50 metres</h2>
+
+<p>Before any capture method works, the chaser has to get close without hitting anything. ADRAS-J's 2024 campaign is the best public record of how slow and careful that is with a real, uncooperative rocket stage:</p>
+
+<figure>
+<svg class="dia" viewBox="0 0 720 352" role="img" aria-label="ADRAS-J approach in 2024, log scale: hundreds of kilometres in April, several hundred metres by mid April, 50 metres in May, about 20 metres in July fly-arounds, about 15 metres on 30 November before an autonomous abort">
+  <text class="T" x="24" y="34">Eight months to close from hundreds of kilometres to 15 metres</text>
+  <text class="q" x="24" y="56">ADRAS-J distance to an H-IIA upper stage in 2024, log scale. "Several hundred" values are drawn at 300.</text>
+  <g transform="translate(0,22)">
+  <line class="grid" x1="80" y1="73" x2="690" y2="73"/><line class="grid" x1="80" y1="117" x2="690" y2="117"/><line class="grid" x1="80" y1="161" x2="690" y2="161"/><line class="grid" x1="80" y1="205" x2="690" y2="205"/><line class="grid" x1="80" y1="249" x2="690" y2="249"/>
+  <text class="q" x="72" y="77" text-anchor="end">100 km</text><text class="q" x="72" y="121" text-anchor="end">10 km</text><text class="q" x="72" y="165" text-anchor="end">1 km</text><text class="q" x="72" y="209" text-anchor="end">100 m</text><text class="q" x="72" y="253" text-anchor="end">10 m</text>
+  <line class="axis" x1="80" y1="280" x2="690" y2="280"/>
+  <text class="q" x="80" y="300" text-anchor="middle">Apr</text><text class="q" x="155" y="300" text-anchor="middle">May</text><text class="q" x="230" y="300" text-anchor="middle">Jun</text><text class="q" x="305" y="300" text-anchor="middle">Jul</text><text class="q" x="380" y="300" text-anchor="middle">Aug</text><text class="q" x="455" y="300" text-anchor="middle">Sep</text><text class="q" x="530" y="300" text-anchor="middle">Oct</text><text class="q" x="605" y="300" text-anchor="middle">Nov</text><text class="q" x="680" y="300" text-anchor="middle">Dec</text>
+  <path class="lnacc" d="M100 52 H120 V184 H208 V218 H339 V236 H677 V241"/>
+  <circle class="fillacc" cx="100" cy="52" r="4"/><circle class="fillacc" cx="120" cy="184" r="4"/><circle class="fillacc" cx="208" cy="218" r="4"/><circle class="fillacc" cx="339" cy="236" r="4"/><circle class="fillacc" cx="677" cy="241" r="5"/>
+  <text class="s" x="132" y="52">angles-only navigation</text>
+  <text class="s" x="132" y="178">model-matching navigation</text>
+  <text class="s" x="216" y="210">50 m, held station</text>
+  <text class="s" x="347" y="228">fly-arounds, ~20 m</text>
+  <text class="a" x="670" y="226" text-anchor="end">15 m, then autonomous abort</text>
+  </g>
+</svg>
+<figcaption><b>Figure 6.</b> Dates and distances from Astroscale's and JAXA's published timeline. The long flat stretch is deliberate: months of observation and fly-arounds before anything closer was attempted.</figcaption>
+</figure>
+
+<p>Three lessons carry straight over to CASCADE:</p>
+<ol>
+  <li><strong>Navigation changes with range.</strong> Far away, the chaser only knows the direction to the target. Close in, it recognises the target's shape. Our scanner drones exist to build that shape model before a chaser arrives.</li>
+  <li><strong>Approach is measured in weeks, not hours.</strong> A fleet can afford that patience because it isn't racing an empty tank.</li>
+  <li><strong>The abort is the feature.</strong> ADRAS-J backed off on its own when the stage's attitude didn't match expectations. Every CASCADE capture needs the same ability to stop and retreat.</li>
+</ol>
 
 <h2>Two ways in</h2>
 
@@ -229,11 +300,26 @@
   <path class="ln" d="M236 468H119V482" marker-end="url(#f-ah)"/><path class="ln" d="M484 468H601V482" marker-end="url(#f-ah)"/>
   <text class="q" x="360" y="520" text-anchor="middle">then the drone moves on</text><text class="q" x="360" y="536" text-anchor="middle">to its next target</text>
 </svg>
-<figcaption><b>Figure 6.</b> Our capture flow, redrawn and corrected: the coils brake, and the wrap holds.</figcaption>
+<figcaption><b>Figure 7.</b> Our capture flow, redrawn and corrected: the coils brake, and the wrap holds.</figcaption>
 </figure>
 
 <h3>Stable debris: let the tether do the travelling</h3>
 <p>If the target barely rotates, the drone doesn't fly up to it. It fires a <strong>blunt, non-penetrating pad</strong> on a tether, the pad's band locks on, and a motor reels the drone in. Approaching under its own thrust is the expensive part of capture, and here a motor does it instead. This is also where the dual-harpoon idea returns: two pads, fired in opposite directions, so the shot doesn't push the drone away.</p>
+
+<h3>Why match the spin at all?</h3>
+
+<p>Here's the number that decides it: <strong>rim speed</strong>. A point on a spinning body moves at its spin rate multiplied by its distance from the axis. That's the speed a band, a pad or an arm meets when it makes contact:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>Target</th><th>Spin</th><th>Distance from axis</th><th>Speed at that point</th></tr></thead>
+  <tbody>
+    <tr><td>Small satellite</td><td>10°/s</td><td>2 m</td><td>0.35 m/s</td></tr>
+    <tr><td>Rocket stage, our design point</td><td>10°/s</td><td>5 m</td><td>0.87 m/s</td></tr>
+    <tr><td>Envisat-like, end of the body</td><td>2.7°/s</td><td>13 m</td><td>0.61 m/s</td></tr>
+  </tbody>
+</table></div>
+
+<p>(My arithmetic: speed = ω × r, with ω in radians per second.) Under a metre per second sounds gentle, but at the end of a long body the contact point is moving, so contact turns into a sliding, twisting impact. Matching the spin brings that relative speed close to zero and turns capture into a gentle touch. It's also why we wrap the <em>widest</em> part near the middle rather than an end.</p>
 
 <h3>Rotating debris: match, wrap, then slow down</h3>
 <p>For a spinning target, the drone first matches its rotation so the target looks still from where the drone sits, much as an astronaut would match a slowly turning object before reaching out. Then it wraps the band. Now the drone and the debris are one spinning object, and the next problem is slowing that combined spin.</p>
@@ -256,12 +342,51 @@
   <text class="t" x="24" y="146">Weight at 100 m</text><text class="q" x="24" y="162">inertia × 8</text><rect class="bar" x="260" y="132" width="39" height="24" rx="4"/><text class="v" x="307" y="149">1.2°/s</text>
   <text class="t" x="24" y="196">Weight at 1 km</text><text class="q" x="24" y="212">inertia × 715</text><rect class="bar" x="260" y="182" width="2" height="24" rx="1"/><text class="v" x="270" y="199">0.014°/s, about one turn per 7 hours</text>
 </svg>
-<figcaption><b>Figure 7.</b> Illustrative numbers from ω·I/(I + m·r²). They ignore the tether's own mass and the forces while it pays out, so treat them as the shape of the effect, not a design.</figcaption>
+<figcaption><b>Figure 8.</b> Illustrative numbers from ω·I/(I + m·r²). They ignore the tether's own mass and the forces while it pays out, so treat them as the shape of the effect, not a design.</figcaption>
 </figure>
 
 <p>Here's the second correction. In the competition we said this "eliminates the spin". It doesn't. The angular momentum is still in the system, now stored in a slowly turning arm a kilometre long. It only leaves if you <strong>cut the weight loose</strong>. That's how classic yo-yo despin works, and real spacecraft have used it for decades: the weights fly off carrying the momentum with them.</p>
 
 <p>We chose to keep the tether, because a long conductor moving through Earth's magnetic field is also a generator, and its current produces drag that slows the whole stack and lowers its orbit (Part 3). So in our design the spin is brought down by three things working together: the long arm slows it, the coils brake it, and electrodynamic forces absorb the rest.</p>
+
+<h2>One capture, phase by phase</h2>
+
+<p>Put the pieces together and a single capture runs through six phases. Each one has its own sensors, its own decision, and its own way to back out:</p>
+
+<ol>
+  <li><strong>Far approach.</strong> The chaser leaves the Drone Carrier and closes from tens or hundreds of kilometres using the catalogue orbit and camera bearings, the angles-only navigation ADRAS-J used. Thrust comes from the resistojet layer (Part 3).</li>
+  <li><strong>Observation.</strong> At a safe standoff, the drone circles the target and builds a shape and spin model from LIDAR and cameras, refining what the scanner drone measured earlier. Decision: is the spin slow enough to match, and is the surface metal? If not, hand the target to the laser.</li>
+  <li><strong>Spin match.</strong> The drone enters a slow orbit around the target and starts rotating with it until the relative motion at the contact point is nearly zero. Decision: hold the match for long enough to commit, or abort.</li>
+  <li><strong>Contact and wrap.</strong> The loose band closes around the widest section. Electroadhesive pads engage, the band tightens and the joints lock. Decision: grip confirmed by load sensors, or release and retry.</li>
+  <li><strong>Despin.</strong> Eddy braking and the paying-out tether slow the combined spin. The tether begins generating power and drag as it reaches length.</li>
+  <li><strong>Deorbit or delivery.</strong> Valuable targets are stripped and towed to the Recycling mothership. Everything else is lowered by tether drag until the drone releases it above about 200 km and climbs back.</li>
+</ol>
+
+<p>Notice where the human approval sits: before phase 3. Once a drone is matched and closing, the timescales are too short for a ground team to fly it in real time. The decision to commit is made on the ground. Everything after that is onboard autonomy with an abort always available.</p>
+
+<h3>Tumbling about more than one axis</h3>
+
+<p>A real complication: many objects don't spin neatly about one axis. Envisat's measurements show this. Its main rotation was steady, but its roll and pitch wobbled with a period of about 451 seconds. Physics explains why. A rigid body spins stably about its longest and shortest axes. Spin about the middle axis is unstable, and energy losses gradually push most objects into a slow tumble about the axis with the largest moment of inertia, typically a "flat spin" end over end.</p>
+
+<p>For capture, that means the drone may be matching a rotation whose axis itself traces a slow cone. Matching that motion is much harder than matching a simple spin. It's the strongest argument for despinning such targets from a distance first, with eddy currents if they're metal or a laser if they're not.</p>
+
+<h2>When capture goes wrong</h2>
+
+<p>Every capture method in the literature spends as much effort on failure as on success, and ADRAS-J's abort shows why. These are the failure cases we'd design the drone's onboard logic around:</p>
+
+<div class="wide"><table>
+  <thead><tr><th>What goes wrong</th><th>Why it's dangerous</th><th>What the drone does</th></tr></thead>
+  <tbody>
+    <tr><td>Spin match is lost during approach</td><td>Contact becomes an impact</td><td>Abort to a safe standoff orbit; re-measure; retry or hand to the laser</td></tr>
+    <tr><td>Pad or band fails to stick</td><td>The drone drifts with a loose line attached</td><td>Reel in immediately; never leave a free tether</td></tr>
+    <tr><td>Band slips while locked</td><td>Abrasion can release flakes</td><td>Stop the despin; re-wrap at a different section</td></tr>
+    <tr><td>Tether snags on an antenna or panel</td><td>Tangling; a cut tether is new debris</td><td>Stop paying out; cut only at the drone end so the tether stays with the debris it's lowering</td></tr>
+    <tr><td>Contact with the ground is lost</td><td>No human approval available</td><td>Hold a safe orbit; never start a new capture without approval</td></tr>
+    <tr><td>Target attitude doesn't match the model</td><td>The plan is based on the wrong object state</td><td>Autonomous abort, exactly as ADRAS-J did</td></tr>
+  </tbody>
+</table></div>
+
+<p>One principle ties these together: <strong>anything the drone lets go of must either come back or go down with the debris.</strong> A capture system that can leave parts of itself in orbit is just a slower way to make debris.</p>
 
 <h2>Where it stops working</h2>
 
@@ -276,7 +401,7 @@
 
   </div>
   <aside class="team"><b>CASCADE</b> was Team Expectro Petroleum's entry to <b>BUET ME MechaThon 2026</b>, where we were grand finalists (top 8 of 25). The team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> and <b>Raian Rashid Mayel</b>. My parts were the mothership architecture, in-orbit recycling, and laser ablation and de-tumbling.</aside>
-  <section class="sources"><h2>Sources</h2><ol><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://eprints.soton.ac.uk/376906">N. Ortiz Gómez and S. J. I. Walker, Eddy currents applied to de-tumbling of space debris, Acta Astronautica 114 (2015)</a></li><li><a href="https://scholar.hit.edu.cn/en/publications/an-application-of-eddy-current-effect-on-the-active-detumble-of-u/">An application of eddy current effect on the active detumble of uncontrolled satellite, IEEE Transactions on Magnetics 55(12), 2019</a></li><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li></ol></section>
+  <section class="sources"><h2>Sources</h2><ol><li><a href="https://satnews.com/2019/02/18/sstls-removedebris-satellite-has-removed-debris-successful-capture-mission/">SatNews, RemoveDEBRIS harpoon capture (February 2019)</a></li><li><a href="https://eprints.soton.ac.uk/376906">N. Ortiz Gómez and S. J. I. Walker, Eddy currents applied to de-tumbling of space debris, Acta Astronautica 114 (2015)</a></li><li><a href="https://scholar.hit.edu.cn/en/publications/an-application-of-eddy-current-effect-on-the-active-detumble-of-u/">An application of eddy current effect on the active detumble of uncontrolled satellite, IEEE Transactions on Magnetics 55(12), 2019</a></li><li><a href="https://boris-portal.unibe.ch/handle/20.500.12422/154494">D. Kucharski, G. Kirchner et al., Attitude and spin period of space debris Envisat measured by satellite laser ranging, IEEE TGRS (2014)</a></li><li><a href="https://ntrs.nasa.gov/citations/20220000823">USC SERC and JPL, REACCH: Reactive Electro-Adhesive Capture Cloth for grappling space debris (2020)</a></li><li><a href="https://arxiv.org/abs/1102.1289">C. Bombardelli and J. Peláez, Ion Beam Shepherd for contactless space debris removal, Journal of Guidance, Control, and Dynamics 34(3), 2011</a></li><li><a href="https://www.astroscale.com/news/astroscales-adras-j-achieves-historic-15-meter-approach-to-space-debris">Astroscale, ADRAS-J achieves historic 15-meter approach to space debris (December 2024)</a></li><li>D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li></ol></section>
   <nav class="pager" aria-label="Series"><a href="../why-one-at-a-time-cant-win/"><span>Previous</span><b>Why removing debris one piece at a time can&#x27;t win</b></a><a class="next" href="../debris-as-fuel/"><span>Next</span><b>Debris as fuel: tethers, Neumann Drives and the energy bill</b></a></nav>
 </article>
 </main>
