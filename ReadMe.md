@@ -116,7 +116,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 | Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card. A full Bangla edition, diagrams included, lives under `blog/bn/`, and every page links to its counterpart in the other language |
-| Notebook (`notebook/`) | A web edition of the CASCADE notebook with light and dark themes, highlighted code in JetBrains Mono with a copy button, the blog diagrams and both theme versions of every chart. Built from the `.ipynb` in [Space-Debris-Removal-System](https://github.com/Kairo-2081/Space-Debris-Removal-System) |
+| Notebook (`notebook/`) | The CASCADE marimo notebook exported to run in the browser (Python via WebAssembly, no install), with sliders for every calculation and light and dark themes. Exported from `cascade.py` in [Space-Debris-Removal-System](https://github.com/Kairo-2081/Space-Debris-Removal-System) with `marimo export html-wasm --mode run --show-code --single-file --execute` |
 
 ## How it works
 
