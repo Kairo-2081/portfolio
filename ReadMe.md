@@ -30,7 +30,7 @@ Dark by default, with a light theme one click away.
 | | |
 | --- | --- |
 | **What it is** | A one-page personal portfolio: the page is `index.html`, with fonts in `fonts/` and walkthrough media in `assets/` |
-| **Sections** | Introduction, Work, Experience, Education, Recognition, Stack, Contact |
+| **Sections** | Introduction, Work, Experience, Education, Recognition, Writing, Stack, Contact |
 | **Work shown** | LiveNiro, DineNiro, ShopNiro, CSB 2.0, BookVerse and Bounce Classic, each with its logo, a screenshot that plays a short clip on hover (or while in view on a phone), a one-line summary, tags and a Live badge where the app is hosted |
 | **Highlights** | Projects and organisations in the intro sit in name chips (with the project logo where there is one, and clicking a project chip opens its walkthrough); technologies are highlighted in green and key details in brass, in the Work list and in every walkthrough |
 | **Walkthroughs** | Every project opens a panel with four or five demo steps (recordings or screenshots), a description, View on GitHub and a live button: Run live with its online status for LiveNiro, BookVerse and Bounce Classic, and the hosted app for DineNiro, ShopNiro and CSB 2.0 |
@@ -112,6 +112,7 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
 | Education | BUET with its grand finals, and HSC and SSC at Barishal Cadet College with board positions and roles |
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
+| Writing | The CASCADE blog series as a numbered list of parts with read times, plus links to the blog, the Bangla edition and the notebook repo |
 | Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 | Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card. A full Bangla edition, diagrams included, lives under `blog/bn/`, and every page links to its counterpart in the other language |
@@ -168,6 +169,7 @@ Everything lives in one file. Work through it top to bottom:
 | Work, `ul.work` | One `<li>` per project; see [Projects](#3-add-your-projects) |
 | Experience, Education | One `<li>` per entry in each `ol.cv`: dates on the left, title, organisation and a paragraph on the right. Add `<span class="cur"><i></i>Current</span>` under the dates for a current role |
 | Recognition | Your two biggest results as the cards in `.wins`, the rest as rows in `ul.aw`, and older ones inside `details.more` |
+| Writing | One `<li>` per post inside `.writing ol`; the part numbers come from a CSS counter |
 | Stack | One `<li>` per tool; see [Stack icons](#stack-icons) |
 | Contact and footer | Your email address (it appears twice in the Contact section), links, name and city |
 
