@@ -109,13 +109,14 @@ Captured at 390 x 844. The portrait sits beside the name, the stats stay in thre
 | --- | --- |
 | Introduction | Portrait, name, role, availability and Dhaka time, two short paragraphs, email, GitHub and LinkedIn, and three stats |
 | Work | LiveNiro, DineNiro, ShopNiro, CSB 2.0, BookVerse and Bounce Classic; each opens its walkthrough |
-| Writing | The CASCADE blog series as a numbered list of parts with read times, plus links to the blog, the Bangla edition and the notebook repo |
+| Writing | The CASCADE blog series as a numbered list of parts with read times, plus links to the blog, the Bangla edition and the web notebook |
 | Experience | A timeline of Achieve EdTech, private tutoring, a computer science course for a UCLA student and peer tutoring at Barishal Cadet College, each with a description and key points |
 | Education | BUET with its grand finals, and HSC and SSC at Barishal Cadet College with board positions and roles |
 | Recognition | Grouped into University and Olympiads, with eight earlier results behind a "Show 8 earlier results" toggle |
 | Stack | Languages, frontend, backend, and ship and run, each tool with its icon ([Simple Icons](https://simpleicons.org), CC0) |
 | Contact | Email with a copy button, GitHub and LinkedIn |
 | Blog (`blog/`) | Separate static pages: the five-part CASCADE series on space debris removal, linked from the top bar and the MechaThon card. A full Bangla edition, diagrams included, lives under `blog/bn/`, and every page links to its counterpart in the other language |
+| Notebook (`notebook/`) | A web edition of the CASCADE notebook with light and dark themes, highlighted code in JetBrains Mono with a copy button, the blog diagrams and both theme versions of every chart. Built from the `.ipynb` in [Space-Debris-Removal-System](https://github.com/Kairo-2081/Space-Debris-Removal-System) |
 
 ## How it works
 
