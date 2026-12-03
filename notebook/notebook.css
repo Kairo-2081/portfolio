@@ -62,13 +62,18 @@ main.nb { max-width: 860px; }
 .in { border: 1px solid var(--code-edge); border-radius: 12px; background: var(--code-bg); overflow: hidden; box-shadow: inset 3px 0 0 var(--accent); }
 .in-head { display: flex; align-items: center; gap: 12px; padding: 7px 10px 7px 18px; background: var(--code-head); border-bottom: 1px solid var(--code-edge); font-family: var(--mono); font-size: 12px; }
 .in-head .prompt { color: var(--accent); font-weight: 600; }
-.in-head .lang { color: var(--muted); }
+.in-head .title { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--ink); }
+.in-head .title::before { content: "▶"; color: var(--accent); font-size: 10px; margin-right: 8px; vertical-align: 2px; }
+.in .try { margin: 0; padding: 9px 18px; font-size: 14px; line-height: 1.5; color: var(--muted); border-bottom: 1px dashed var(--code-edge); }
+.in .try b { color: var(--soft); font-weight: 600; }
+.prose .in .try code { font-family: var(--mono); font-size: 12.5px; color: var(--c-text); }
 .in-head .copy { margin-left: auto; font: 500 12px var(--mono); color: var(--soft); background: transparent; border: 1px solid var(--code-edge); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
 .in-head .copy:hover { color: var(--ink); border-color: var(--accent); }
 .in pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; }
 .in code, pre.out { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; font-variant-ligatures: none; tab-size: 4; }
 .prose .in code, .prose pre.out { background: none; border: 0; border-radius: 0; padding: 0; }
-.prose .in code { display: block; color: var(--c-text); }
+.prose .in pre code { display: block; color: var(--c-text); }
+.prose .in .try code { display: inline; }
 .prose pre.out { padding: 4px 0 4px 16px; }
 
 pre.out { margin: 12px 0 0; padding: 4px 0 4px 16px; border-left: 2px solid var(--line); color: var(--out-ink); white-space: pre; overflow-x: auto; }
