@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="নকশায় আমার অংশ: অ্যাবলেশন কেন আলোর চাপকে ছাড়িয়ে যায়, 1,200 kg-এর একটি রকেট-স্টেজের ঘূর্ণন থামাতে কী লাগে, আর তাকে বিদ্ধ করে ফেলার ঝুঁকি।">
-<title>আলোর স্পর্শে আবর্জনা: লেজার অ্যাবলেশন ও ঘূর্ণন-নিরোধ · রায়ান রশিদ মায়েল</title>
+<meta name="description" content="Design-এ আমার অংশ: ablation কেন photon pressure-কে হারায়, 1,200 kg-এর একটা rocket stage-এর spin থামাতে কী লাগে, আর laser দিয়ে সেটা ফুটো করে ফেলার risk।">
+<title>আলো দিয়ে debris সরানো: laser ablation আর detumbling · Raian Rashid Mayel</title>
 <meta name="theme-color" content="#12100e">
 <meta property="og:type" content="article">
-<meta property="og:title" content="আলোর স্পর্শে আবর্জনা: লেজার অ্যাবলেশন ও ঘূর্ণন-নিরোধ · রায়ান রশিদ মায়েল">
-<meta property="og:description" content="নকশায় আমার অংশ: অ্যাবলেশন কেন আলোর চাপকে ছাড়িয়ে যায়, 1,200 kg-এর একটি রকেট-স্টেজের ঘূর্ণন থামাতে কী লাগে, আর তাকে বিদ্ধ করে ফেলার ঝুঁকি।">
+<meta property="og:title" content="আলো দিয়ে debris সরানো: laser ablation আর detumbling · Raian Rashid Mayel">
+<meta property="og:description" content="Design-এ আমার অংশ: ablation কেন photon pressure-কে হারায়, 1,200 kg-এর একটা rocket stage-এর spin থামাতে কী লাগে, আর laser দিয়ে সেটা ফুটো করে ফেলার risk।">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,289 +32,289 @@
 </defs></svg>
 <header class="bar" id="bar">
   <div class="col">
-    <a class="mark" href="../../../" aria-label="Kairo, পোর্টফোলিওতে ফিরে যান">Kairo</a>
-    <nav aria-label="বিভাগ">
-      <a href="../../../#work">কাজ</a>
-      <a href="../../../blog/bn/">ব্লগ</a>
-      <a href="../../../#contact">যোগাযোগ</a>
+    <a class="mark" href="../../../" aria-label="Kairo, portfolio-তে ফিরে যান">Kairo</a>
+    <nav aria-label="Sections">
+      <a href="../../../#work">Work</a>
+      <a href="../../../blog/bn/">Blog</a>
+      <a href="../../../#contact">Contact</a>
       <a class="lang" href="../../nudging-debris-with-light/" hreflang="en" lang="en">English</a>
-      <button class="theme" id="theme" type="button" aria-label="লাইট ও ডার্ক থিম বদলান"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="theme" id="theme" type="button" aria-label="Light আর dark theme বদলান"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </nav>
   </div>
 </header>
 
 <main class="col">
 <article class="post">
-  <p class="kicker">CASCADE · পর্ব 4 / 5</p>
-  <h1>আলোর স্পর্শে আবর্জনা: লেজার অ্যাবলেশন ও ঘূর্ণন-নিরোধ</h1>
-  <p class="dek">নকশায় আমার অংশ: অ্যাবলেশন কেন আলোর চাপকে ছাড়িয়ে যায়, 1,200 kg-এর একটি রকেট-স্টেজের ঘূর্ণন থামাতে কী লাগে, আর তাকে বিদ্ধ করে ফেলার ঝুঁকি।</p>
-  <p class="meta"><span>রায়ান রশিদ মায়েল</span><time datetime="2026-12-03">3 ডিসেম্বর 2026</time><span>পাঠ 15 মিনিট</span></p>
+  <p class="kicker">CASCADE · Part 4 / 5</p>
+  <h1>আলো দিয়ে debris সরানো: laser ablation আর detumbling</h1>
+  <p class="dek">Design-এ আমার অংশ: ablation কেন photon pressure-কে হারায়, 1,200 kg-এর একটা rocket stage-এর spin থামাতে কী লাগে, আর laser দিয়ে সেটা ফুটো করে ফেলার risk।</p>
+  <p class="meta"><span>Raian Rashid Mayel</span><time datetime="2026-12-03">3 ডিসেম্বর 2026</time><span>15 মিনিটের read</span></p>
   <div class="prose">
-<p class="note">ইংরেজি মূল লেখার বাংলা রূপ, আক্ষরিক অনুবাদ নয়। পরিভাষার প্রথম ব্যবহারে বন্ধনীতে ইংরেজি শব্দটি দেওয়া হয়েছে; চিত্রের সঙ্গে সংগতি রাখতে সংখ্যা, একক ও সূত্র ইংরেজি অঙ্কে, আর তথ্যসূত্রগুলো মূল ভাষায় রাখা হয়েছে।</p>
-<p class="lede">ধরার সমস্যায় এটি ছিল আমার দায়িত্ব। পর্ব 2-এর গ্র্যাপল-ব্যান্ড কার্যকর ধাতব, ধীর-ঘূর্ণনের বস্তুর ক্ষেত্রে। অথচ বহু আবর্জনা এর কোনোটিই নয়: হয় তাল মেলানোর পক্ষে অতি দ্রুত ঘোরে, নয়তো কার্বন ফাইবারে তৈরি, যাকে ঘূর্ণি প্রবাহ থামাতে পারে না। এমন বস্তুর জন্য একমাত্র নিরাপদ হাতিয়ার সেটিই, যা দূর থেকে কাজ করে। আমার অনুসন্ধানে সবচেয়ে যোগ্য প্রার্থী একটি লেজার।</p>
-<p>এই পর্বে ব্যাখ্যা করব লেজার কীভাবে আবর্জনাকে আদৌ সরাতে পারে, একটি বিশদ সিমুলেশন অনুযায়ী প্রকৃত একটি রকেট-স্টেজের ঘূর্ণন থামাতে কী প্রয়োজন, আমি কীভাবে একে CASCADE-এ স্থান দিয়েছি, আর অনিশ্চয়তা কোথায়। পথে আমাদের নিজেদের একটি ভুলও সংশোধিত হবে।</p>
-<h2>আলোর চাপে নয়, অ্যাবলেশনে</h2>
-<p>সহজ ধারণাটি, এবং প্রতিযোগিতার বক্তৃতায় আমি যেটি ব্যবহার করেছিলাম, হলো আলোর নিজস্ব ভরবেগ দিয়ে আবর্জনা সরানো। সংখ্যাগুলো এ ধারণাকে নাকচ করে দেয়। একটি রশ্মির ভরবেগ তার শক্তিকে আলোর বেগ দিয়ে ভাগ করার সমান; ফলে পুরো এক কিলোওয়াট আলোর চাপ মাত্র প্রায় <strong>3.3 মাইক্রোনিউটন</strong>। এক টন অ্যালুমিনিয়ামের বিপরীতে তা নগণ্য।</p>
-<p>যা কার্যকর, তা হলো <strong>লেজার অ্যাবলেশন</strong> (laser ablation)। অতি ক্ষণস্থায়ী, অতি তীব্র একটি পালস তলের একটি আণুবীক্ষণিক স্তরকে এত দ্রুত উত্তপ্ত করে যে তা সরাসরি বাষ্প ও প্লাজমার একটি স্রোতে পরিণত হয়। সেই প্লুম উচ্চ বেগে তল ছেড়ে যায়, আর নিউটনের তৃতীয় সূত্র অনুসারে বস্তুটি বিপরীত দিকে প্রতিক্ষিপ্ত হয়। লেজার তখন আর আলো দিয়ে চাপ দিচ্ছে না; লক্ষ্যের নিজের ত্বককেই রকেটের নির্গমনে রূপান্তরিত করছে।</p>
+<p class="note">এটা English লেখাটার বাংলা version, word-by-word translation না। Technical term-গুলো English-এই রাখা হয়েছে; সংখ্যা, unit আর formula diagram-এর সাথে মিল রেখে English অঙ্কে, আর source-গুলো original ভাষায়।</p>
+<p class="lede">Capture problem-এ এটা ছিল আমার অংশ। Part 2-এর grapple band কাজ করে metal-এর তৈরি ধীর tumbler-এ। অনেক debris এর কোনোটাই না: হয় match করার জন্য বেশি দ্রুত ঘোরে, নয়তো carbon fibre-এর তৈরি, যাকে eddy current brake করতে পারে না। এসব object-এর জন্য একমাত্র safe tool হলো যা দূর থেকে কাজ করে। আমার খুঁজে পাওয়া সবচেয়ে ভালো candidate একটা laser।</p>
+<p>এই লেখায় দেখব laser কেন debris-কে আদৌ push করতে পারে, একটা detailed simulation অনুযায়ী একটা আসল rocket stage-এর spin থামাতে কী লাগে, আমি কীভাবে এটা CASCADE-এ বসিয়েছি, আর uncertainty কোথায়। পথে আমাদের নিজেদের একটা ভুলও ঠিক করা হবে।</p>
+<h2>Light pressure দিয়ে হবে না, ablation দিয়ে হবে</h2>
+<p>সহজ idea, আর competition speech-এ আমি যেটা বলেছিলাম, হলো আলোর নিজের momentum দিয়ে debris push করা। সংখ্যাগুলো এটা বাতিল করে দেয়। একটা beam-এর momentum হলো তার energy ভাগ light speed। তাই পুরো এক kilowatt আলো push করে মাত্র প্রায় <strong>3.3 micronewton</strong>। এক টন aluminium-এর উপর সেটা কিছুই না।</p>
+<p>যা কাজ করে তা হলো <strong>laser ablation</strong>। খুব ছোট, খুব তীব্র একটা pulse surface-এর microscopic পাতলা একটা layer-কে এত দ্রুত গরম করে যে সেটা সরাসরি vapour আর plasma-র jet হয়ে যায়। সেই plume high speed-এ surface ছেড়ে যায়, আর Newton-এর third law অনুযায়ী object উল্টো দিকে recoil করে। Laser তখন আর আলো দিয়ে push করছে না; target-এর নিজের skin-কেই rocket exhaust বানাচ্ছে।</p>
 <figure>
-<svg aria-label="অ্যাবলেশন: একটি ক্ষণস্থায়ী লেজার-পালস তলের সূক্ষ্ম স্তরকে বাষ্পীভূত করে প্লাজমা প্লুমে পরিণত করে, যা তল ছেড়ে যায়; বস্তুটি বিপরীত দিকে প্রতিক্ষিপ্ত হয়" class="dia" role="img" viewbox="0 0 720 240">
+<svg aria-label="Ablation: একটা ছোট laser pulse surface-এর পাতলা layer-কে vaporise করে plasma plume বানায়, যা surface ছেড়ে যায়; object উল্টো দিকে recoil করে" class="dia" role="img" viewbox="0 0 720 240">
 <defs><marker id="a-ah" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-fill" d="M0 0L10 5L0 10z"></path></marker><marker id="a-ac" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-acc" d="M0 0L10 5L0 10z"></path></marker></defs>
-<text class="T" x="24" y="30">লক্ষ্যের নিজের তলই রকেটের নির্গমন</text>
-<rect class="surf" height="150" rx="6" width="140" x="330" y="60"></rect><text class="q" text-anchor="middle" x="400" y="140">আবর্জনা</text>
-<path class="lnacc" d="M40 135H322" marker-end="url(#a-ac)"></path><text class="a" x="40" y="124">10 ns পালস, 1064 nm</text>
+<text class="T" x="24" y="30">Target-এর নিজের surface-ই rocket exhaust হয়ে যায়</text>
+<rect class="surf" height="150" rx="6" width="140" x="330" y="60"></rect><text class="q" text-anchor="middle" x="400" y="140">debris</text>
+<path class="lnacc" d="M40 135H322" marker-end="url(#a-ac)"></path><text class="a" x="40" y="124">10 ns pulse, 1064 nm</text>
 <path class="dash" d="M326 130 L250 92"></path><path class="dash" d="M326 135 L240 135"></path><path class="dash" d="M326 140 L250 178"></path>
-<text class="s" x="200" y="74">প্লাজমা প্লুম নির্গত হয়</text><text class="s" x="200" y="90">লেজারের অভিমুখে</text>
-<path class="ln" d="M478 135H600" marker-end="url(#a-ah)"></path><text class="t" x="490" y="124">প্রতিক্ষেপ</text>
-<text class="s" x="490" y="160">ঘাত তলের লম্ব বরাবর,</text><text class="s" x="490" y="176">রশ্মি বরাবর নয়</text>
+<text class="s" x="200" y="74">Plasma plume বেরিয়ে যায়</text><text class="s" x="200" y="90">laser-এর দিকে</text>
+<path class="ln" d="M478 135H600" marker-end="url(#a-ah)"></path><text class="t" x="490" y="124">recoil</text>
+<text class="s" x="490" y="160">Push surface normal বরাবর,</text><text class="s" x="490" y="176">beam বরাবর না</text>
 </svg>
-<figcaption><b>চিত্র 1.</b> অ্যাবলেশনের প্রতিক্ষেপ। ঘাতের দিক তলের লম্ব বরাবর, আলোকিত পৃষ্ঠ থেকে দূরে; এজন্যই লেজার একটি ঘূর্ণমান দেহে টর্ক প্রয়োগ করতে পারে (চিত্র 4)।</figcaption>
+<figcaption><b>চিত্র 1.</b> Ablation recoil। Push-টা surface normal বরাবর, আলো পড়া face থেকে দূরে, আর এজন্যই একটা laser ঘুরন্ত body-তে torque দিতে পারে (চিত্র 4)।</figcaption>
 </figure>
-<p>প্রতি জুল লেজার-শক্তিতে প্রাপ্ত ঘাতকে বলে <strong>ইমপালস কাপলিং সহগ</strong> (impulse coupling coefficient), সাধারণত <em>c<sub>m</sub></em> দিয়ে চিহ্নিত এবং মাইক্রোনিউটন-সেকেন্ড প্রতি জুলে প্রকাশিত। কেবল আলোর চাপের জন্য এর মান 1/c, প্রায় 0.0033 µN·s/J; অ্যাবলেশনের পরিমাপিত মান এর হাজার গুণ:</p>
+<p>প্রতি joule laser energy-তে কতটা push পাওয়া যায়, তাকে বলে <strong>impulse coupling coefficient</strong>, সাধারণত লেখা হয় <em>c<sub>m</sub></em>, unit micronewton-second per joule। শুধু light pressure-এর জন্য এটা 1/c, প্রায় 0.0033 µN·s/J। Ablation-এর measured value এর হাজার গুণ:</p>
 <figure>
-<svg aria-label="লগ স্কেলে জুলপ্রতি ঘাত: আলোর চাপ 0.0033 মাইক্রোনিউটন-সেকেন্ড প্রতি জুল; অ্যাবলেশনের পরিমাপ DLR-এ 7 থেকে 40 এবং অ্যালুমিনিয়াম সংকরে প্রায় 20" class="dia" role="img" viewbox="0 0 720 230">
-<text class="T" x="24" y="30">জুলপ্রতি অ্যাবলেশনের ঘাত 2,000 থেকে 12,000 গুণ</text>
-<text class="q" x="24" y="50">ইমপালস কাপলিং, µN·s প্রতি জুল, লগ স্কেল</text>
+<svg aria-label="Log scale-এ প্রতি joule-এ impulse: light pressure 0.0033 µN·s/J; ablation measurement DLR-এ 7 থেকে 40 আর aluminium alloy-তে প্রায় 20" class="dia" role="img" viewbox="0 0 720 230">
+<text class="T" x="24" y="30">Ablation প্রতি joule-এ 2,000 থেকে 12,000 গুণ বেশি push দেয়</text>
+<text class="q" x="24" y="50">Impulse coupling, µN·s per joule, log scale</text>
 <line class="grid" x1="240" x2="240" y1="64" y2="184"></line><line class="grid" x1="328" x2="328" y1="64" y2="184"></line><line class="grid" x1="416" x2="416" y1="64" y2="184"></line><line class="grid" x1="504" x2="504" y1="64" y2="184"></line><line class="grid" x1="592" x2="592" y1="64" y2="184"></line><line class="grid" x1="680" x2="680" y1="64" y2="184"></line>
 <text class="q" text-anchor="middle" x="240" y="202">0.001</text><text class="q" text-anchor="middle" x="328" y="202">0.01</text><text class="q" text-anchor="middle" x="416" y="202">0.1</text><text class="q" text-anchor="middle" x="504" y="202">1</text><text class="q" text-anchor="middle" x="592" y="202">10</text><text class="q" text-anchor="middle" x="680" y="202">100</text>
-<text class="t" x="24" y="90">আলোর চাপ</text><text class="q" x="24" y="106">1/c</text><rect class="bar2" height="24" rx="4" width="46" x="240" y="78"></rect><text class="s" x="294" y="95">0.0033</text>
-<text class="t" x="24" y="140">অ্যাবলেশন, বিভিন্ন ধাতু</text><text class="q" x="24" y="156">DLR, 60 J পালস (2023)</text><rect class="bar" height="24" rx="4" width="67" x="578" y="128"></rect><text class="s" text-anchor="end" x="570" y="145">7 থেকে 40</text>
-<text class="t" x="24" y="180">অ্যাবলেশন, Al সংকর A7075</text><circle class="fillacc" cx="618" cy="176" r="6"></circle><text class="s" text-anchor="end" x="608" y="181">~20 (স্থিতমান)</text>
+<text class="t" x="24" y="90">Light pressure</text><text class="q" x="24" y="106">1/c</text><rect class="bar2" height="24" rx="4" width="46" x="240" y="78"></rect><text class="s" x="294" y="95">0.0033</text>
+<text class="t" x="24" y="140">Ablation, বিভিন্ন metal</text><text class="q" x="24" y="156">DLR, 60 J pulse (2023)</text><rect class="bar" height="24" rx="4" width="67" x="578" y="128"></rect><text class="s" text-anchor="end" x="570" y="145">7 থেকে 40</text>
+<text class="t" x="24" y="180">Ablation, Al alloy A7075</text><circle class="fillacc" cx="618" cy="176" r="6"></circle><text class="s" text-anchor="end" x="608" y="181">~20 (plateau)</text>
 </svg>
-<figcaption><b>চিত্র 2.</b> আলোর চাপের তুলনায় অ্যাবলেশন-প্রতিক্ষেপের পরীক্ষাগার-পরিমাপ। DLR-এর পরিসর ফ্লুয়েন্স, তলের অমসৃণতা ও উপাদানের ওপর নির্ভরশীল। A7075-এর মানটি ওয়াদা ও সহকর্মীদের Nd:YAG পরীক্ষা থেকে।</figcaption>
+<figcaption><b>চিত্র 2.</b> Plain light pressure-এর তুলনায় ablation recoil-এর lab measurement। DLR-এর range নির্ভর করে fluence, surface roughness আর material-এর উপর। A7075-এর value-টা Wada ও সহকর্মীদের Nd:YAG experiment থেকে।</figcaption>
 </figure>
-<p>পরিমাপগুলো একটি সমস্যাও উন্মোচন করে, যা পরে আবার ফিরে আসবে: এরা <strong>পরস্পরের সঙ্গে সংগতিপূর্ণ নয়</strong>। একই রকম ধাতুতে একই 1064 nm লেজার ভিন্ন পরীক্ষাগারে ভিন্ন সহগ দেয়। এই পর্ব যে গবেষণা-অভিসন্দর্ভের ওপর নির্ভরশীল, তা-ও উল্লেখ করে যে এটি পরিমাপের কোনো প্রমিত পদ্ধতি এখনো নেই।</p>
-<h2>তিন দশকের পুরোনো একটি ধারণা</h2>
-<p>আবর্জনায় লেজারের প্রয়োগ নতুন নয়, আর এর ইতিহাস জানা থাকায় লেজারটি কোথায় বসবে, সে সিদ্ধান্ত সহজ হয়েছে। প্রথম গুরুত্বপূর্ণ গবেষণা নাসার <strong>প্রজেক্ট ওরিয়ন (ORION)</strong>, 1990-এর দশকের মাঝামাঝি মার্শাল স্পেস ফ্লাইট সেন্টার থেকে পরিচালিত এবং 1996–97-এ প্রকাশিত। পদার্থবিদ ক্লড ফিপস ও সহকর্মীরা প্রায় 20–30 kW গড় ক্ষমতার একটি <strong>ভূমিভিত্তিক</strong> পালসড লেজারের প্রস্তাব করেন, যা বিষুবরেখার কাছে একটি উঁচু পর্বতে স্থাপিত হবে এবং অভিযোজী আলোকবিজ্ঞানে (adaptive optics) বায়ুমণ্ডলের বিকৃতি সংশোধন করবে। প্রতিটি অতিক্রমণে পাশ দিয়ে যাওয়া একটি খণ্ডের তল সামান্য অ্যাবলেট করে তার কক্ষপথ নামানো হবে। তাঁদের অনুমান, এমন একটি লেজার প্রায় দুই বছরের নিরবচ্ছিন্ন কাজে বিপজ্জনক 1–20 cm খণ্ডগুলো পরিষ্কার করতে পারে।</p>
-<p>তারপর থেকে ভাবনা দুটি ধারায় বিভক্ত:</p>
+<p>Measurement-গুলো একটা সমস্যাও দেখায়, যা পরে ফিরে আসবে: এরা <strong>একে অপরের সাথে মেলে না</strong>। একই রকম metal-এ একই 1064 nm laser আলাদা lab-এ আলাদা coefficient দেয়। এই লেখা যে thesis-এর উপর ভর করে, সেটাও বলে যে এটা মাপার এখনো কোনো standard method নেই।</p>
+<h2>তিরিশ বছরের পুরোনো একটা idea</h2>
+<p>Debris-এ laser ব্যবহার নতুন না, আর এর history জানা থাকায় laser কোথায় বসবে সেটা ঠিক করা সহজ হয়েছে। প্রথম serious study ছিল NASA-র <strong>Project ORION</strong>, 1990-এর মাঝামাঝি Marshall Space Flight Center থেকে চালানো আর 1996–97-এ published। Physicist Claude Phipps আর সহকর্মীরা প্রায় 20–30 kW average power-এর একটা <strong>ground-based</strong> pulsed laser propose করেন। এটা equator-এর কাছে একটা উঁচু পাহাড়ে বসবে আর adaptive optics দিয়ে atmosphere-এর distortion ঠিক করবে। প্রতিটা pass-এ পাশ দিয়ে যাওয়া একটা fragment-এর surface একটু ablate করে তার orbit নামাবে। তাঁদের estimate ছিল, এমন একটা laser প্রায় দুই বছর একটানা চালালে বিপজ্জনক 1–20 cm fragment-গুলো পরিষ্কার করতে পারবে।</p>
+<p>এরপর থেকে চিন্তাভাবনা দুটো family-তে ভাগ হয়েছে:</p>
 <figure>
-<svg aria-label="দুটি লেজার-কাঠামো: ভূমিভিত্তিক লেজার ক্ষণিক অতিক্রমণে বায়ুমণ্ডল ভেদ করে কয়েকশো কিলোমিটার দূরের খণ্ডে আঘাত করে; রেনডেজভু লেজার একটি লক্ষ্যের কয়েক দশ মিটার দূরে থেকে সপ্তাহের পর সপ্তাহ কাজ করে" class="dia" role="img" viewbox="0 0 720 320">
+<svg aria-label="দুটো laser architecture: একটা ground-based laser ক্ষণিক pass-এ atmosphere ভেদ করে কয়েকশো km দূরের fragment-এ আঘাত করে; একটা rendezvous laser একটা target থেকে কয়েক দশ মিটার দূরে থেকে কয়েক সপ্তাহ কাজ করে" class="dia" role="img" viewbox="0 0 720 320">
 <defs><marker id="lz-ac" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-acc" d="M0 0L10 5L0 10z"></path></marker></defs>
-<text class="T" x="24" y="34">দূর ও ক্ষণিক, নাকি নিকট ও ধৈর্যশীল</text>
+<text class="T" x="24" y="34">দূরে আর ক্ষণিক, নাকি কাছে আর ধৈর্যশীল</text>
 <rect class="box" height="246" rx="10" width="328" x="24" y="56"></rect>
-<text class="t" x="40" y="82">ভূমিভিত্তিক (ওরিয়ন-ধারা)</text>
+<text class="t" x="40" y="82">Ground-based (ORION-style)</text>
 <path class="surf" d="M40 270 Q188 236 336 270 L336 286 L40 286 Z"></path>
-<rect class="fillsoft" height="48" width="296" x="40" y="196"></rect><text class="q" x="48" y="214">বায়ুমণ্ডল: বিক্ষোভ,</text><text class="q" x="48" y="230">অভিযোজী আলোকবিজ্ঞান আবশ্যক</text>
+<rect class="fillsoft" height="48" width="296" x="40" y="196"></rect><text class="q" x="48" y="214">Atmosphere: turbulence,</text><text class="q" x="48" y="230">adaptive optics লাগে</text>
 <rect class="hot" height="18" rx="3" width="30" x="170" y="250"></rect>
 <path class="lnacc" d="M185 250 L282 108" marker-end="url(#lz-ac)"></path><circle class="fillacc" cx="288" cy="100" r="4"></circle>
 <text class="s" x="252" y="172">কয়েকশো km</text>
-<text class="s" x="40" y="112">কয়েক দশ kW; বহু ক্ষুদ্র</text><text class="s" x="40" y="128">খণ্ড; অতিক্রমণপ্রতি কয়েক মিনিট</text>
+<text class="s" x="40" y="112">কয়েক দশ kW; অনেক ছোট</text><text class="s" x="40" y="128">fragment; প্রতি pass-এ কয়েক মিনিট</text>
 <rect class="box" height="246" rx="10" width="328" x="368" y="56"></rect>
-<text class="t" x="384" y="82">রেনডেজভু (কক্ষপথে)</text>
-<rect class="surf" height="48" rx="14" width="110" x="560" y="170"></rect><text class="q" text-anchor="middle" x="615" y="198">লক্ষ্য</text>
-<rect class="hot" height="28" rx="4" width="34" x="400" y="180"></rect><text class="q" text-anchor="middle" x="417" y="226">সেবাযান</text>
+<text class="t" x="384" y="82">Rendezvous (orbit-এ)</text>
+<rect class="surf" height="48" rx="14" width="110" x="560" y="170"></rect><text class="q" text-anchor="middle" x="615" y="198">target</text>
+<rect class="hot" height="28" rx="4" width="34" x="400" y="180"></rect><text class="q" text-anchor="middle" x="417" y="226">servicer</text>
 <path class="lnacc" d="M434 194 L552 194" marker-end="url(#lz-ac)"></path><text class="s" text-anchor="middle" x="493" y="184">~80 m</text>
-<text class="s" x="384" y="112">গড়ে কয়েক দশ ওয়াট; একটি</text><text class="s" x="384" y="128">লক্ষ্য; সপ্তাহ থেকে মাস;</text><text class="s" x="384" y="144">মাঝে বায়ুমণ্ডল নেই</text>
-<text class="a" x="384" y="270">CASCADE-এর পছন্দ</text>
+<text class="s" x="384" y="112">Average কয়েক দশ watt; একটা</text><text class="s" x="384" y="128">target; কয়েক সপ্তাহ থেকে মাস;</text><text class="s" x="384" y="144">মাঝে কোনো atmosphere নেই</text>
+<text class="a" x="384" y="270">CASCADE-এর choice</text>
 </svg>
-<figcaption><b>চিত্র 3.</b> লেজারে আবর্জনা অপসারণের দুটি ধারা। আমাদের মাদারশিপ ও লেজার-ড্রোন রেনডেজভু ধারার।</figcaption>
+<figcaption><b>চিত্র 3.</b> Laser debris removal-এর দুটো family। আমাদের mothership আর laser drone rendezvous type।</figcaption>
 </figure>
 <div class="wide"><table>
-<thead><tr><th></th><th>ভূমিভিত্তিক লেজার</th><th>রেনডেজভু লেজার (rendezvous)</th></tr></thead>
+<thead><tr><th></th><th>Ground-based laser</th><th>Rendezvous laser</th></tr></thead>
 <tbody>
-<tr><td>লক্ষ্যের দূরত্ব</td><td>কয়েকশো কিলোমিটার</td><td>কয়েক দশ মিটার (বারালের গবেষণায় 80 m ফোকাস)</td></tr>
-<tr><td>ক্ষমতা</td><td>কয়েক দশ কিলোওয়াট (ওরিয়ন: 20–30 kW)</td><td>কয়েক দশ থেকে কয়েকশো ওয়াট</td></tr>
-<tr><td>লক্ষ্যে অবস্থানকাল</td><td>অতিক্রমণপ্রতি কয়েক মিনিট</td><td>নিরবচ্ছিন্ন, কয়েক সপ্তাহ বা মাস</td></tr>
-<tr><td>সবচেয়ে উপযোগী</td><td>অসংখ্য ক্ষুদ্র খণ্ড</td><td>একটি বৃহৎ বস্তু, ঘূর্ণন-নিরোধসহ</td></tr>
-<tr><td>প্রতিবন্ধকতা</td><td>বায়ুমণ্ডলীয় বিকৃতি; উপগ্রহে আঘাতে সক্ষম শক্তিশালী ভূমি-লেজার স্পষ্টতই নিরাপত্তা-উদ্বেগ জাগায়</td><td>পৌঁছানো; অবস্থান রক্ষা; ক্ষুদ্র মহাকাশযানে তাপ ও লক্ষ্যভেদ</td></tr>
+<tr><td>Target-এর দূরত্ব</td><td>কয়েকশো km</td><td>কয়েক দশ মিটার (Baral-এর study-তে 80 m focus)</td></tr>
+<tr><td>Power</td><td>কয়েক দশ kilowatt (ORION: 20–30 kW)</td><td>কয়েক দশ থেকে কয়েকশো watt</td></tr>
+<tr><td>Target-এ সময়</td><td>প্রতি pass-এ কয়েক মিনিট</td><td>একটানা, কয়েক সপ্তাহ বা মাস</td></tr>
+<tr><td>সবচেয়ে ভালো</td><td>অনেক ছোট fragment</td><td>একটা বড় object, detumbling-সহ</td></tr>
+<tr><td>কঠিন দিক</td><td>Atmospheric distortion; satellite-এ আঘাত করতে পারে এমন শক্তিশালী ground laser স্পষ্টতই security concern তোলে</td><td>সেখানে পৌঁছানো; station-keeping; ছোট spacecraft-এ heat আর pointing</td></tr>
 </tbody>
 </table></div>
-<p>একটি সরল কারণে রেনডেজভু লেজার CASCADE-এর জন্য অধিক উপযোগী: আবর্জনার নিকটে উড্ডয়নক্ষম মহাকাশযান আমাদের ইতিমধ্যেই আছে। ক্ষুদ্র-উপগ্রহ সংস্করণ নিয়ে কর্মরত ওয়াদা ও সহকর্মীদের হিসাবে, লেজার দীর্ঘ সময় কাছে থাকতে পারলে প্রায় 100 kg-এর একটি আবর্জনা-উপগ্রহ নামাতে মোটামুটি 100 W গড় লেজার-ক্ষমতা যথেষ্ট, যা একটি ক্ষুদ্র মহাকাশযানের সামর্থ্যের মধ্যে।</p>
-<h2>কেন ক্ষণস্থায়ী পালস, কেন 1064 nm?</h2>
-<p>গবেষণাটির দুটি নকশা-সিদ্ধান্ত বোঝা প্রয়োজন, কারণ লেজারে অপসারণ বিষয়ক প্রতিটি গবেষণাপত্রে এগুলো ঘুরে ফিরে আসে।</p>
+<p>একটা সরল কারণে rendezvous laser CASCADE-এ বেশি মানায়: debris-এর কাছে উড়ে যাওয়া spacecraft আমাদের আগেই আছে। Small-satellite version নিয়ে কাজ করা Wada আর সহকর্মীদের estimate, laser অনেকক্ষণ কাছে থাকতে পারলে প্রায় 100 kg-এর একটা debris satellite নামাতে মোটামুটি 100 W average laser power লাগে। একটা ছোট spacecraft এই scale-এর power দিতে পারে।</p>
+<h2>কেন short pulse, আর কেন 1064 nm?</h2>
+<p>Study-র দুটো design choice বোঝা দরকার, কারণ laser-removal-এর প্রতিটা paper-এ এগুলো আসে।</p>
 <ul>
-<li><strong>ন্যানোসেকেন্ড পালস।</strong> নিরবচ্ছিন্ন রশ্মি মূলত তলকে উত্তপ্ত করে, আর সেই তাপ ধাতুর ভেতরে ছড়িয়ে বিকিরিত হয়ে যায়। কয়েক ন্যানোসেকেন্ডের পালস তাপ ছড়ানোর আগেই শক্তি পৌঁছে দেয়, ফলে তলের একটি সূক্ষ্ম স্তর সরাসরি বাষ্প ও প্লাজমায় রূপ নেয়। প্রতিক্ষেপের উৎস এটিই।</li>
-<li><strong>1064 nm।</strong> এটি নিওডিমিয়াম-মিশ্রিত YAG লেজারের তরঙ্গদৈর্ঘ্য, উচ্চ-ক্ষমতার পালসড লেজারের মধ্যে অন্যতম পরিণত প্রযুক্তি। DLR ও ওয়াদার পরিমাপসহ অধিকাংশ কাপলিং-পরীক্ষা এটিই ব্যবহার করে, তাই এর মডেলগুলোই সবচেয়ে নিখুঁতভাবে যাচাইকৃত। ওরিয়নের মতো ভূমিভিত্তিক ধারণাগুলো প্রায় 530 nm-এর ক্ষুদ্রতর তরঙ্গদৈর্ঘ্যও বিবেচনা করেছিল, যা বায়ুমণ্ডলে ভিন্নভাবে সঞ্চারিত হয়। কক্ষপথে, যেখানে মাঝে বায়ু নেই, পরিণত লেজারটিই শ্রেয়।</li>
+<li><strong>Nanosecond pulse।</strong> Continuous beam মূলত surface গরম করে, আর heat metal-এ ঢুকে radiate হয়ে চলে যায়। কয়েক nanosecond-এর pulse heat ছড়ানোর আগেই energy দিয়ে দেয়, তাই পাতলা একটা surface layer সরাসরি vapour আর plasma হয়ে যায়। Recoil আসে এখান থেকেই।</li>
+<li><strong>1064 nm।</strong> এটা neodymium-doped YAG laser-এর wavelength, সবচেয়ে mature high-power pulsed laser-গুলোর একটা। DLR আর Wada-র measurement-সহ বেশিরভাগ coupling experiment এটাই ব্যবহার করে, তাই এর model-গুলোই সবচেয়ে ভালোভাবে calibrated। ORION-এর মতো ground-based concept প্রায় 530 nm-এর ছোট wavelength-ও দেখেছিল, যা atmosphere-এ অন্যভাবে যায়। Orbit-এ, মাঝে বাতাস না থাকায়, mature laser-টাই জেতে।</li>
 </ul>
-<h2>একটি লেজার, দুটি দায়িত্ব</h2>
+<h2>এক laser-এর দুটো কাজ</h2>
 <div class="wide"><table>
-<thead><tr><th>দায়িত্ব</th><th>লক্ষ্য</th><th>ঘাতের দিক</th><th>সাফল্যের লক্ষণ</th></tr></thead>
+<thead><tr><th>কাজ</th><th>Target</th><th>Push কোন দিকে</th><th>Success দেখতে কেমন</th></tr></thead>
 <tbody>
-<tr><td>ক্ষুদ্র আবর্জনা নামানো</td><td>ড্রোন পাঠানোর অযোগ্য ক্ষুদ্র খণ্ড</td><td>গতির বিপরীতে</td><td>কক্ষপথের নিম্নবিন্দু নামতে থাকে, বাকিটা বায়ুমণ্ডলের</td></tr>
-<tr><td>বৃহৎ আবর্জনার ঘূর্ণন-নিরোধ</td><td>ঘূর্ণমান রকেট-স্টেজ বা উপগ্রহ, যার সঙ্গে যান তাল মেলাতে পারে না</td><td>কেন্দ্রচ্যুত, ঘূর্ণনের বিপরীতে</td><td>যান কাছে যাওয়ার মতো ধীর ঘূর্ণন (পর্ব 2)</td></tr>
+<tr><td>ছোট debris নামানো</td><td>Drone পাঠানোর মতো মূল্য নেই এমন ছোট fragment</td><td>চলার দিকের উল্টো</td><td>Orbit-এর low point নামতে থাকে, বাকিটা drag শেষ করে</td></tr>
+<tr><td>বড় debris detumble করা</td><td>ঘুরন্ত rocket stage বা satellite, যার spin chaser match করতে পারে না</td><td>Off-centre, spin-এর উল্টো দিকে</td><td>Chaser কাছে যাওয়ার মতো ধীর spin (Part 2)</td></tr>
 </tbody>
 </table></div>
-<p>আমাদের ফাইনালের স্লাইডে কেবল প্রথম দায়িত্বটি ছিল: মাদারশিপের লেজার ক্ষুদ্র খণ্ড পরিষ্কার করবে। এই পর্ব দ্বিতীয়টির পক্ষে যুক্তি দেয়, কারণ পর্ব 2 যে শূন্যস্থান রেখে গিয়েছিল, এটি তা পূরণ করে।</p>
-<h2>ঘাত কীভাবে ব্রেকে পরিণত হয়</h2>
-<p>ঘূর্ণন-নিরোধ নির্ভর করে ঘাত তলের লম্ব বরাবর হওয়ার ওপর। লেজার যদি ঘূর্ণন-অক্ষের এক পাশে থাকা কোনো তলে আঘাত করে, প্রতিক্ষেপ অক্ষ থেকে একটি দূরত্বে ক্রিয়া করে, আর সেটিই টর্ক। যে পাশ লেজারের দিকে ঘুরে আসছে, সেদিকে লক্ষ্যভেদ করলে টর্ক ঘূর্ণনের বিরোধিতা করে।</p>
+<p>আমাদের final deck-এ শুধু প্রথম কাজটা ছিল: mothership-এর laser ছোট fragment পরিষ্কার করবে। এই লেখা দ্বিতীয়টার পক্ষে যুক্তি দেয়, কারণ Part 2 যে gap রেখে গিয়েছিল, এটা সেটা পূরণ করে।</p>
+<h2>Push কীভাবে brake হয়ে যায়</h2>
+<p>Detumbling নির্ভর করে push-টা surface normal বরাবর হওয়ার উপর। Laser যদি spin axis-এর এক পাশে থাকা কোনো face-এ আঘাত করে, recoil axis থেকে একটা দূরত্বে কাজ করে, আর সেটাই torque। যে পাশ আপনার দিকে ঘুরে আসছে সেদিকে aim করলে torque spin-কে oppose করে।</p>
 <figure>
-<svg aria-label="ঘূর্ণমান রকেট-দেহের ঊর্ধ্বদৃশ্য: লেজার কেন্দ্রচ্যুত বিন্দুতে, তার অভিমুখে চলমান তলে আঘাত করে; প্রতিক্ষেপ ঘূর্ণন-অক্ষ থেকে একটি ভারবাহুতে ক্রিয়া করে ঘূর্ণনের বিপরীতে টর্ক সৃষ্টি করে; দেহ ঘোরার সঙ্গে উপযুক্ত তল আসে-যায়, তাই লেজার-বিন্দু সরানো হয়" class="dia" role="img" viewbox="0 0 720 300">
+<svg aria-label="ঘুরন্ত rocket body-র top view: laser off-centre-এ, তার দিকে আসা face-এ আঘাত করে; recoil spin axis থেকে একটা lever arm-এ কাজ করে spin-এর বিরুদ্ধে torque তৈরি করে; body ঘোরার সাথে কাজের face আসে-যায়, তাই laser spot সরানো হয়" class="dia" role="img" viewbox="0 0 720 300">
 <defs><marker id="g-ah" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-fill" d="M0 0L10 5L0 10z"></path></marker><marker id="g-ac" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-acc" d="M0 0L10 5L0 10z"></path></marker></defs>
-<text class="T" x="24" y="30">কেন্দ্রচ্যুত বিন্দুতে, অভিমুখে ঘুরে আসা পাশে আঘাত</text>
-<rect class="surf" height="56" rx="20" width="260" x="200" y="134"></rect><circle class="ink" cx="330" cy="162" r="4"></circle><text class="q" text-anchor="middle" x="330" y="212">ঘূর্ণন-অক্ষ (পৃষ্ঠার বাইরে)</text>
-<path class="ln" d="M240 116 A110 50 0 0 1 420 116" marker-end="url(#g-ah)"></path><text class="s" text-anchor="middle" x="330" y="92">ঘূর্ণন, প্রতি 36 s-এ একবার</text>
-<path class="lnacc" d="M420 270 V196" marker-end="url(#g-ac)"></path><text class="a" x="428" y="262">লেজার</text>
-<path class="ln" d="M420 128 V96" marker-end="url(#g-ah)"></path><text class="s" x="428" y="110">প্রতিক্ষেপ</text>
-<line class="dash" x1="330" x2="420" y1="230" y2="230"></line><text class="q" text-anchor="middle" x="375" y="246">ভারবাহু</text>
-<text class="t" x="500" y="80">টর্ক = প্রতিক্ষেপ × ভারবাহু</text><text class="s" x="500" y="100">ঘূর্ণনের বিপরীতে: গতি কমে</text>
-<text class="t" x="500" y="148">সুযোগ আসে, সুযোগ যায়</text><text class="s" x="500" y="168">দেহ ঘোরার সঙ্গে উপযুক্ত তল</text><text class="s" x="500" y="186">সরে যায়। বিন্দু সরালে সেই</text><text class="s" x="500" y="204">সময়ের কিছুটা পুনরুদ্ধার হয়:</text><text class="s" x="500" y="222">সিমুলেশনে আবর্তনপ্রতি প্রায়</text><text class="s" x="500" y="240">25% অধিক মন্দন</text>
+<text class="T" x="24" y="30">Off-centre-এ, আপনার দিকে ঘুরে আসা পাশে আঘাত করুন</text>
+<rect class="surf" height="56" rx="20" width="260" x="200" y="134"></rect><circle class="ink" cx="330" cy="162" r="4"></circle><text class="q" text-anchor="middle" x="330" y="212">spin axis (page-এর বাইরে)</text>
+<path class="ln" d="M240 116 A110 50 0 0 1 420 116" marker-end="url(#g-ah)"></path><text class="s" text-anchor="middle" x="330" y="92">spin, প্রতি 36 s-এ এক পাক</text>
+<path class="lnacc" d="M420 270 V196" marker-end="url(#g-ac)"></path><text class="a" x="428" y="262">laser</text>
+<path class="ln" d="M420 128 V96" marker-end="url(#g-ah)"></path><text class="s" x="428" y="110">recoil</text>
+<line class="dash" x1="330" x2="420" y1="230" y2="230"></line><text class="q" text-anchor="middle" x="375" y="246">lever arm</text>
+<text class="t" x="500" y="80">Torque = recoil × lever arm</text><text class="s" x="500" y="100">Spin-এর উল্টো: ধীর হয়</text>
+<text class="t" x="500" y="148">Window খোলে আর বন্ধ হয়</text><text class="s" x="500" y="168">Body ঘোরার সাথে ভালো face-গুলো</text><text class="s" x="500" y="186">সরে যায়। Spot সরালে সেই</text><text class="s" x="500" y="204">সময়ের কিছুটা ফেরত আসে:</text><text class="s" x="500" y="222">Simulation-এ প্রতি পাকে প্রায়</text><text class="s" x="500" y="240">25% বেশি slowing</text>
 </svg>
-<figcaption><b>চিত্র 4.</b> সরলীকৃত, ঊর্ধ্ব থেকে দেখা। যে ঘাত ঘূর্ণন কমায়, সেটিই পুরো বস্তুকে পার্শ্বে সামান্য সরিয়ে দেয় (নিচে “পার্শ্বপ্রতিক্রিয়া” দ্রষ্টব্য)।</figcaption>
+<figcaption><b>চিত্র 4.</b> Simplified, উপর থেকে দেখা। যে push spin কমায়, সেটাই পুরো object-কে একটু পাশে সরায় (নিচে “side effects” দেখুন)।</figcaption>
 </figure>
-<h2>একটি পালসের ভেতরে</h2>
-<p>একটি একক নিক্ষেপের মাত্রায় সংখ্যাগুলো দেখা উপকারী। অভিসন্দর্ভের লেজার-বিন্যাস ও পরীক্ষাগারে মাপা কাপলিং-মান ধরে (আমার হিসাব):</p>
+<h2>একটা pulse-এ কী হয়</h2>
+<p>একটা single shot-এর scale-এ সংখ্যাগুলো দেখলে সুবিধা হয়। Thesis-এর laser setting আর lab-এ মাপা coupling value দিয়ে (আমার হিসাব):</p>
 <div class="wide"><table>
-<thead><tr><th>ধাপ</th><th>মান</th><th>তাৎপর্য</th></tr></thead>
+<thead><tr><th>Step</th><th>Value</th><th>কেন গুরুত্বপূর্ণ</th></tr></thead>
 <tbody>
-<tr><td>পালসের শক্তি</td><td>10 ns-এ 0.5 J</td><td>সাধারণ গড় থেকে মুহূর্তের জন্য 50 MW শীর্ষ ক্ষমতা</td></tr>
-<tr><td>ফোকাসে বিন্দু</td><td>~1.6 mm ব্যাসার্ধ, প্রায় 0.08 cm²</td><td>শক্তিকে কেন্দ্রীভূত করে</td></tr>
-<tr><td>লক্ষ্যে ফ্লুয়েন্স</td><td>~6 J/cm²</td><td>ওয়াদার দল অ্যালুমিনিয়াম সংকরে যে ~3 J/cm²-এ ঘাতের সূচনা দেখেছে তার ঊর্ধ্বে, আর 5–50 J/cm² পরিসরের মধ্যে, যেখানে কাপলিং প্রায় 20 µN·s/J-এ স্থিত</td></tr>
-<tr><td>পালসপ্রতি ঘাত</td><td>~10 µN·s</td><td>20 µN·s/J × 0.5 J</td></tr>
-<tr><td>দৈনিক পালস</td><td>~20 লক্ষ</td><td>সেকেন্ডে 50টি, প্রায় 45% সময় সক্রিয়</td></tr>
-<tr><td>দৈনিক ঘাত</td><td>~20 N·s</td><td>প্রতি নিক্ষেপে ক্ষুদ্র, সমষ্টিতে বৃহৎ</td></tr>
+<tr><td>Pulse energy</td><td>10 ns-এ 0.5 J</td><td>মাঝারি average থেকে এক মুহূর্তের জন্য 50 MW peak power</td></tr>
+<tr><td>Focus-এ spot</td><td>~1.6 mm radius, প্রায় 0.08 cm²</td><td>Energy concentrate করে</td></tr>
+<tr><td>Target-এ fluence</td><td>~6 J/cm²</td><td>Wada-র group aluminium alloy-তে যে ~3 J/cm²-এ impulse শুরু হতে দেখেছে তার উপরে, আর 5–50 J/cm² band-এর ভেতরে, যেখানে coupling প্রায় 20 µN·s/J-এ flat হয়ে যায়</td></tr>
+<tr><td>প্রতি pulse-এ push</td><td>~10 µN·s</td><td>20 µN·s/J × 0.5 J</td></tr>
+<tr><td>দিনে pulse</td><td>~20 লাখ</td><td>সেকেন্ডে 50টা, প্রায় 45% সময় firing</td></tr>
+<tr><td>দিনে push</td><td>~20 N·s</td><td>প্রতি shot-এ খুব ছোট, মোট মিলিয়ে বড়</td></tr>
 </tbody>
 </table></div>
-<p>যাচাই হিসেবে এটিকে ঘূর্ণন-নিরোধে অপসারণীয় ভরবেগের সঙ্গে তুলনা করা যাক। স্টেজটির প্রারম্ভিক কৌণিক ভরবেগ প্রায় 4,900 kg·m²/s, আর অভিসন্দর্ভে বিন্দুটি ভরকেন্দ্র থেকে প্রায় 3.5 m দূরে লক্ষ্য করা হয়েছে। এই ভারবাহুতে সম্পূর্ণ ভরবেগ অপসারণে প্রয়োজন মোটামুটি <strong>1,400 N·s</strong> নিখুঁতভাবে নির্দেশিত ঘাত; দৈনিক 20 N·s-এ তা প্রায় 70 দিনের আদর্শ নিক্ষেপ। সিমুলেশনে লেগেছে 171 দিন। পার্থক্যটি প্রত্যাশিতই: দেহ ঘোরার সঙ্গে তল রশ্মি থেকে হেলে যায়, কার্যকর ফ্লুয়েন্স কমে, আর প্রতিটি ঘাতের কিছু অংশ ঘূর্ণনের বিপরীতে না গিয়ে পার্শ্বে যায়। আমার স্থূল হিসাব ও অভিসন্দর্ভ মাত্রার ক্রমে একমত, আর অভিসন্দর্ভই পার্থক্যের ব্যাখ্যা দেয়।</p>
-<h2>প্রকৃত রকেট-স্টেজে কি এটি কার্যকর?</h2>
-<p>আমার পাওয়া সবচেয়ে জোরালো প্রমাণ হখশুলে ডার্মস্টাটে <strong>ডেনিস বারাল</strong>-এর 2025 সালের একটি স্নাতকোত্তর অভিসন্দর্ভ, যার তত্ত্বাবধান জার্মান মহাকাশ কেন্দ্রের (DLR) সঙ্গে যৌথভাবে। তিনি DLR-এর লেজার–পদার্থ মিথস্ক্রিয়ার কোডটি GPU রে-ট্রেসিংকে কেন্দ্র করে নতুনভাবে গড়ে তুলেছেন: প্রতিটি বিন্দু কতটা গভীরে অ্যাবলেট হয়েছে তার হিসাব রাখে, রশ্মির প্রকৃত আকৃতি মডেল করে, বহু-উপাদানের লক্ষ্য সামলায়, আর একটি প্রতিপুষ্টি-চক্রে লেজারের বিন্যাস সমন্বয় করে। বিশ্লেষণী সমাধান ও পূর্ববর্তী সিমুলেশনের সঙ্গে যাচাই করে তিনি এটি একটি বাস্তবসম্মত লক্ষ্যে প্রয়োগ করেছেন। <strong>নিচের সব ফলাফল তাঁর, আমাদের নয়।</strong></p>
-<h3>পরীক্ষার বিন্যাস</h3>
+<p>Sanity check হিসেবে এটাকে despin-এ যা সরাতে হবে তার সাথে মেলানো যাক। Stage-টার শুরুতে প্রায় 4,900 kg·m²/s angular momentum, আর thesis spot-টা centre of mass থেকে প্রায় 3.5 m দূরে aim করে। সেই lever arm-এ পুরোটা সরাতে লাগে মোটামুটি <strong>1,400 N·s</strong> perfectly aimed push; দিনে 20 N·s-এ সেটা প্রায় 70 দিনের ideal firing। Simulation-এ লেগেছে 171 দিন। Gap-টা ঠিক যেমন আশা করা যায়: body ঘোরার সাথে surface beam থেকে হেলে যায়, effective fluence কমে, আর প্রতিটা push-এর কিছু অংশ spin-এর উল্টো না গিয়ে পাশে যায়। আমার rough হিসাব আর thesis order of magnitude-এ একমত, আর thesis পার্থক্যটা ব্যাখ্যা করে।</p>
+<h2>আসল rocket stage-এ কি এটা কাজ করে?</h2>
+<p>আমার পাওয়া সবচেয়ে ভালো evidence Hochschule Darmstadt-এ <strong>Dennis Baral</strong>-এর 2025 সালের একটা Master's thesis, German Aerospace Center (DLR)-এর সাথে যৌথ supervision-এ। তিনি DLR-এর laser–matter interaction code-টা GPU ray tracing ঘিরে নতুন করে বানিয়েছেন: প্রতিটা spot কতটা গভীরে ablate হয়েছে track করে, beam-এর আসল shape model করে, একাধিক material-এর target সামলায়, আর একটা feedback loop-এ laser setting adjust করে। Analytical solution আর আগের simulation-এর সাথে validate করে তিনি এটা একটা realistic target-এ চালিয়েছেন। <strong>নিচের সব result তাঁর, আমাদের না।</strong></p>
+<h3>Setup</h3>
 <div class="wide"><table>
-<thead><tr><th>মাপকাঠি</th><th>মান</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Value</th></tr></thead>
 <tbody>
-<tr><td>লক্ষ্য</td><td>সরলীকৃত Ariane 42P H10 ঊর্ধ্ব-স্টেজ, শূন্য অবস্থায় 1,200 kg, মূলত অ্যালুমিনিয়ামের পাত</td></tr>
-<tr><td>প্রারম্ভিক ঘূর্ণন</td><td>একটি অক্ষে প্রতি 36 s-এ একবার (সেকেন্ডে 10°)</td></tr>
-<tr><td>ঘূর্ণন-অক্ষে জড়তার ভ্রামক</td><td>28,000 kg·m²</td></tr>
-<tr><td>লেজার</td><td>1064 nm, 0.5 J-এর 10 ns পালস, সেকেন্ডে 50টি (সক্রিয় অবস্থায় 25 W)</td></tr>
-<tr><td>আলোকবিন্যাস</td><td>80 m-এ ফোকাসকৃত 25 mm অ্যাপারচার, ফোকাসে 1.6 mm কটিদেশ (waist)</td></tr>
+<tr><td>Target</td><td>Simplified Ariane 42P H10 upper stage, খালি অবস্থায় 1,200 kg, মূলত aluminium sheet</td></tr>
+<tr><td>Initial spin</td><td>এক axis-এ প্রতি 36 s-এ এক পাক (সেকেন্ডে 10°)</td></tr>
+<tr><td>Spin axis-এ moment of inertia</td><td>28,000 kg·m²</td></tr>
+<tr><td>Laser</td><td>1064 nm, 0.5 J-এর 10 ns pulse, সেকেন্ডে 50টা (firing-এর সময় 25 W)</td></tr>
+<tr><td>Optics</td><td>80 m-এ focus করা 25 mm aperture, focus-এ 1.6 mm waist</td></tr>
 </tbody>
 </table></div>
-<h3>ফলাফল</h3>
+<h3>Result</h3>
 <div class="stat">
-<div><b>~171 দিন</b><span>ঘূর্ণন সম্পূর্ণ থামাতে, প্রমিত উপাদান-মডেলে</span></div>
-<div><b>~57 W</b><span>লেজারের গড় বৈদ্যুতিক ক্ষমতা, 20% দক্ষতায়</span></div>
-<div><b>~168 MJ</b><span>মোট প্রদত্ত লেজার-আলো; ~29 MJ তাপ হিসেবে থেকে যায়</span></div>
-<div><b>1.5 cm</b><span>সর্বোচ্চ অ্যাবলেশন-গভীরতা, বিন্দু নিয়ন্ত্রণ না করলে</span></div>
+<div><b>~171 দিন</b><span>spin পুরো থামাতে, default material model-এ</span></div>
+<div><b>~57 W</b><span>laser-এর mean electrical power, 20% efficiency-তে</span></div>
+<div><b>~168 MJ</b><span>মোট delivered laser light; ~29 MJ heat হিসেবে থাকে</span></div>
+<div><b>1.5 cm</b><span>সবচেয়ে গভীর ablation, spot manage না করলে</span></div>
 </div>
-<p>57 W সংখ্যাটি পুরো 171 দিনের গড়: গড়ে প্রায় 11 W লেজার-আলো, কারণ উপযুক্ত তল দৃষ্টিসীমায় থাকলেই কেবল নিক্ষেপ সম্ভব, তাকে 20% লেজার-দক্ষতা দিয়ে ভাগ করে। বারাল উল্লেখ করেছেন, হিসাবটি কেবল লেজারের, সেবাযানের বাকি অংশের নয়।</p>
+<p>57 W সংখ্যাটা পুরো 171 দিনের average: গড়ে প্রায় 11 W laser light, কারণ কাজের face view-তে থাকলেই শুধু fire করা যায়, তাকে 20% laser efficiency দিয়ে ভাগ করে। Baral বলেছেন, এটা শুধু laser-এর, servicer-এর বাকি অংশের না।</p>
 <figure>
-<svg aria-label="ঘূর্ণন-হার সেকেন্ডে 10 ডিগ্রি থেকে শূন্যে নামছে; প্রমিত ক্ষেত্রে প্রায় 171 দিনে শূন্য; উপাদান-মডেলের অনিশ্চয়তায় তা 121 থেকে 238 দিনে বিস্তৃত" class="dia" role="img" viewbox="0 0 720 290">
-<text class="T" x="24" y="30">মিনিট নয়, মাস; কত মাস, তা ঠিক করে উপাদানের পদার্থবিজ্ঞান</text>
-<text class="q" x="24" y="50">সময়ের সঙ্গে ঘূর্ণন-হার, রেখাচিত্র: কৌণিক ভরবেগ প্রায় সমহারে কমে (বারাল 2025)</text>
+<svg aria-label="Spin rate সেকেন্ডে 10 ডিগ্রি থেকে শূন্যে নামছে; default case-এ প্রায় 171 দিনে শূন্য; material model-এর uncertainty-তে তা 121 থেকে 238 দিনে ছড়ায়" class="dia" role="img" viewbox="0 0 720 290">
+<text class="T" x="24" y="30">মিনিট না, মাস; কত মাস, তা ঠিক করে material physics</text>
+<text class="q" x="24" y="50">সময়ের সাথে spin rate, schematic: angular momentum মোটামুটি steady-ভাবে কমে (Baral 2025)</text>
 <line class="axis" x1="80" x2="680" y1="230" y2="230"></line><line class="axis" x1="80" x2="80" y1="70" y2="230"></line>
 <text class="q" text-anchor="end" x="72" y="74">10°/s</text><text class="q" text-anchor="end" x="72" y="154">5°/s</text><text class="q" text-anchor="end" x="72" y="234">0</text>
 <text class="q" text-anchor="middle" x="80" y="250">0</text><text class="q" text-anchor="middle" x="205" y="250">50</text><text class="q" text-anchor="middle" x="330" y="250">100</text><text class="q" text-anchor="middle" x="455" y="250">150</text><text class="q" text-anchor="middle" x="580" y="250">200</text><text class="q" text-anchor="middle" x="680" y="250">240 দিন</text>
 <path class="fillsoft" d="M80 70 L382 230 L675 230 Z"></path>
 <path class="dash" d="M80 70 L382 230"></path><path class="dash" d="M80 70 L675 230"></path>
 <path class="lnacc" d="M80 70 L507 230"></path>
-<text class="s" text-anchor="middle" x="382" y="272">121 d</text><text class="a" text-anchor="middle" x="507" y="272">171 দিন প্রমিত</text><text class="s" text-anchor="middle" x="660" y="272">238 d</text>
+<text class="s" text-anchor="middle" x="382" y="272">121 d</text><text class="a" text-anchor="middle" x="507" y="272">171 দিন default</text><text class="s" text-anchor="middle" x="660" y="272">238 d</text>
 <line class="grid" x1="382" x2="382" y1="230" y2="258"></line><line class="grid" x1="507" x2="507" y1="230" y2="258"></line><line class="grid" x1="675" x2="675" y1="230" y2="258"></line>
 </svg>
-<figcaption><b>চিত্র 5.</b> ঘূর্ণন-নিরোধের রূপরেখা, অভিসন্দর্ভের প্রান্তবিন্দু থেকে আঁকা, প্লট-করা উপাত্ত থেকে নয়। ছায়াবৃত বলয়টি দেখায় অ্যালুমিনিয়াম লেজারের সঙ্গে কতটা দৃঢ়ভাবে যুক্ত হয়, তার বিভিন্ন মডেলের বিস্তার।</figcaption>
+<figcaption><b>চিত্র 5.</b> Despin-এর shape, thesis-এর endpoint থেকে আঁকা, plotted data থেকে না। Shaded band-টা দেখায় aluminium laser-এর সাথে কতটা strongly couple করে, তার আলাদা model-এর spread।</figcaption>
 </figure>
-<h3>কতটা সংবেদনশীল?</h3>
-<p>কাপলিং সহগ নিয়ে পরীক্ষাগারগুলো একমত নয় বলে বারাল মাপা উপাত্তের পাঁচটি ভিন্ন ফিট নিয়ে সম্পূর্ণ ঘূর্ণন-নিরোধ পুনরায় চালিয়েছেন:</p>
+<h3>এটা কতটা sensitive?</h3>
+<p>Coupling coefficient নিয়ে lab-গুলো একমত না বলে Baral measured data-র পাঁচটা আলাদা fit দিয়ে পুরো despin আবার চালিয়েছেন:</p>
 <figure>
-<svg aria-label="পাঁচটি কাপলিং-মডেলে সম্পূর্ণ ঘূর্ণন-নিরোধের দিন: নিম্নতর সীমা 121, প্রমিত ফিট গুণ 0.8 137, প্রমিত 171, প্রমিত ফিট গুণ 1.2 205, মসৃণ অ্যালুমিনিয়াম 238" class="dia" role="img" viewbox="0 0 720 290">
-<text class="T" x="24" y="30">সবচেয়ে বড় অজানা উপাদান, লেজার নয়</text>
-<text class="q" x="24" y="50">10°/s ঘূর্ণন থামাতে দিন, কাপলিং-মডেলভেদে (বারাল 2025, সারণি 6.2)</text>
+<svg aria-label="পাঁচটা coupling model-এ পুরো despin-এর দিন: lower threshold 121, default fit গুণ 0.8 137, default 171, default fit গুণ 1.2 205, polished aluminium 238" class="dia" role="img" viewbox="0 0 720 290">
+<text class="T" x="24" y="30">সবচেয়ে বড় unknown material, laser না</text>
+<text class="q" x="24" y="50">10°/s spin থামাতে দিন, coupling model অনুযায়ী (Baral 2025, Table 6.2)</text>
 <line class="grid" x1="240" x2="240" y1="64" y2="250"></line><line class="grid" x1="400" x2="400" y1="64" y2="250"></line><line class="grid" x1="560" x2="560" y1="64" y2="250"></line>
 <text class="q" text-anchor="middle" x="240" y="268">0</text><text class="q" text-anchor="middle" x="400" y="268">100</text><text class="q" text-anchor="middle" x="560" y="268">200 দিন</text>
-<text class="t" x="24" y="88">নিম্নতর অ্যাবলেশন-সীমা</text><rect class="bar2" height="22" rx="4" width="194" x="240" y="74"></rect><text class="s" x="442" y="90">121</text>
-<text class="t" x="24" y="124">প্রমিত ফিট × 0.8</text><rect class="bar2" height="22" rx="4" width="219" x="240" y="110"></rect><text class="s" x="467" y="126">137</text>
-<text class="t" x="24" y="160">প্রমিত ফিট</text><rect class="bar" height="22" rx="4" width="274" x="240" y="146"></rect><text class="s" x="522" y="162">171</text>
-<text class="t" x="24" y="196">প্রমিত ফিট × 1.2</text><rect class="bar2" height="22" rx="4" width="328" x="240" y="182"></rect><text class="s" x="576" y="198">205</text>
-<text class="t" x="24" y="232">মসৃণ অ্যালুমিনিয়াম</text><rect class="bar2" height="22" rx="4" width="381" x="240" y="218"></rect><text class="s" x="629" y="234">238</text>
+<text class="t" x="24" y="88">Lower ablation threshold</text><rect class="bar2" height="22" rx="4" width="194" x="240" y="74"></rect><text class="s" x="442" y="90">121</text>
+<text class="t" x="24" y="124">Default fit × 0.8</text><rect class="bar2" height="22" rx="4" width="219" x="240" y="110"></rect><text class="s" x="467" y="126">137</text>
+<text class="t" x="24" y="160">Default fit</text><rect class="bar" height="22" rx="4" width="274" x="240" y="146"></rect><text class="s" x="522" y="162">171</text>
+<text class="t" x="24" y="196">Default fit × 1.2</text><rect class="bar2" height="22" rx="4" width="328" x="240" y="182"></rect><text class="s" x="576" y="198">205</text>
+<text class="t" x="24" y="232">Polished aluminium</text><rect class="bar2" height="22" rx="4" width="381" x="240" y="218"></rect><text class="s" x="629" y="234">238</text>
 </svg>
-<figcaption><b>চিত্র 6.</b> শ্রেষ্ঠ ও নিকৃষ্টতম ক্ষেত্রের মধ্যে দ্বিগুণ পার্থক্য। মাপানো দুটি ফিটের নাম অভিসন্দর্ভের সারণি অনুযায়ী; মাপানোটি ঘূর্ণন-নিরোধের সময়ে কোন দিকে কাজ করে তা সেখানে স্পষ্ট নয়, তাই এর বেশি ব্যাখ্যা করিনি।</figcaption>
+<figcaption><b>চিত্র 6.</b> Best আর worst case-এর মধ্যে দুই গুণ পার্থক্য। দুটো scaled fit-এর নাম thesis-এর table অনুযায়ী; scaling-টা despin time-এ কোন দিকে কাজ করে তা সেখানে স্পষ্ট না, তাই এর বেশি কিছু ধরে নিইনি।</figcaption>
 </figure>
-<h3>বিপদ: যাকে বাঁচাতে চাওয়া, তাকেই বিদ্ধ করা</h3>
-<p>সবচেয়ে গুরুত্বপূর্ণ ফলাফল সময় নয়, গভীরতা। একই তলে স্থির রাখলে সিমুলেশনের লেজার বিন্দুগুলোকে <strong>1.5 cm</strong> পর্যন্ত ক্ষয় করেছে। প্রকৃত স্টেজটি প্রায় 3 mm থেকে 1 mm-এরও কম পুরু অ্যালুমিনিয়ামের পাতে নির্মিত।</p>
+<h3>বিপদ: যাকে বাঁচাতে চাইছেন তাকেই ফুটো করা</h3>
+<p>সবচেয়ে গুরুত্বপূর্ণ result সময় না, depth। একই face-এ রেখে দিলে simulated laser spot-গুলোকে <strong>1.5 cm</strong> পর্যন্ত ক্ষয় করেছে। আসল stage-টা প্রায় 3 mm থেকে 1 mm-এরও কম পুরু aluminium sheet দিয়ে বানানো।</p>
 <figure>
-<svg aria-label="সিমুলেশনের সর্বোচ্চ অ্যাবলেশন-গভীরতা 15 mm, তুলনায় দেয়ালের পুরুত্ব 3 mm ও 1 mm-এর কম" class="dia" role="img" viewbox="0 0 720 200">
-<text class="T" x="24" y="30">অনিয়ন্ত্রিত লেজার ট্যাংকের দেয়াল ভেদ করত</text>
-<text class="q" x="24" y="50">মিলিমিটার</text>
+<svg aria-label="Simulation-এর সবচেয়ে গভীর ablation 15 mm, তুলনায় wall thickness 3 mm আর 1 mm-এর কম" class="dia" role="img" viewbox="0 0 720 200">
+<text class="T" x="24" y="30">Manage না করলে laser tank-এর wall কেটে ফেলত</text>
+<text class="q" x="24" y="50">Millimetre</text>
 <line class="grid" x1="240" x2="240" y1="62" y2="170"></line><line class="grid" x1="365" x2="365" y1="62" y2="170"></line><line class="grid" x1="490" x2="490" y1="62" y2="170"></line><line class="grid" x1="615" x2="615" y1="62" y2="170"></line>
 <text class="q" text-anchor="middle" x="240" y="188">0</text><text class="q" text-anchor="middle" x="365" y="188">5</text><text class="q" text-anchor="middle" x="490" y="188">10</text><text class="q" text-anchor="middle" x="615" y="188">15 mm</text>
-<text class="t" x="24" y="88">সর্বোচ্চ অ্যাবলেশন</text><rect class="bar" height="24" rx="4" width="375" x="240" y="74"></rect><text class="s" x="623" y="91">15</text>
-<text class="t" x="24" y="124">পুরুতম দেয়াল</text><rect class="bar2" height="24" rx="4" width="75" x="240" y="110"></rect><text class="s" x="323" y="127">3</text>
-<text class="t" x="24" y="160">পাতলাতম দেয়াল</text><rect class="bar2" height="24" rx="4" width="25" x="240" y="146"></rect><text class="s" x="273" y="163">&lt; 1</text>
+<text class="t" x="24" y="88">সবচেয়ে গভীর ablation</text><rect class="bar" height="24" rx="4" width="375" x="240" y="74"></rect><text class="s" x="623" y="91">15</text>
+<text class="t" x="24" y="124">সবচেয়ে পুরু wall</text><rect class="bar2" height="24" rx="4" width="75" x="240" y="110"></rect><text class="s" x="323" y="127">3</text>
+<text class="t" x="24" y="160">সবচেয়ে পাতলা wall</text><rect class="bar2" height="24" rx="4" width="25" x="240" y="146"></rect><text class="s" x="273" y="163">&lt; 1</text>
 </svg>
-<figcaption><b>চিত্র 7.</b> ট্যাংকে ছিদ্র মানে ঠিক সেই খণ্ডগুলোরই সৃষ্টি, যা প্রতিরোধ করাই মিশনের উদ্দেশ্য। সমাধান: যে তলগুলো ইতিমধ্যে পাতলা হয়েছে, সেখান থেকে বিন্দুটি ক্রমাগত সরিয়ে নেওয়া।</figcaption>
+<figcaption><b>চিত্র 7.</b> Tank-এ ফুটো করলে ঠিক সেই fragment-গুলোই তৈরি হবে, যা ঠেকানোর জন্যই mission। Fix হলো যে face-গুলো আগেই পাতলা হয়ে গেছে, সেখান থেকে spot সরাতে থাকা।</figcaption>
 </figure>
-<h3>পার্শ্বপ্রতিক্রিয়া</h3>
+<h3>Side effects</h3>
 <ul>
-<li><strong>সরণ (drift)।</strong> একই ঘাতগুলো একটি সম্মিলিত পার্শ্বিক বেগ যোগ করে, সিমুলেশনে সম্পূর্ণ ঘূর্ণন-নিরোধে প্রায় <strong>0.83 m/s</strong>। সঠিক দিকে নির্দেশিত হলে এটি কক্ষপথ নামাতে সহায়ক। যেকোনো ক্ষেত্রে লেজার-প্ল্যাটফর্মকে অবস্থান রক্ষা করতে হবে, নইলে লক্ষ্য নাগালের বাইরে চলে যায়।</li>
-<li><strong>তাপ।</strong> প্রদত্ত ~168 MJ-এর প্রায় 29 MJ লক্ষ্যে তাপ হিসেবে থেকে যায়। এটি সমস্যা কি না, তা নির্ভর করে তাপপ্রবাহ ও বিকিরণজনিত শীতলীকরণের ওপর, যা অভিসন্দর্ভ ভবিষ্যৎ গবেষণার জন্য রেখে দিয়েছে।</li>
+<li><strong>Drift।</strong> একই push-গুলো একটা net sideways velocity যোগ করে, simulation-এ পুরো despin-এ প্রায় <strong>0.83 m/s</strong>। ঠিক দিকে point করলে এটা orbit নামাতে সাহায্য করে। যেভাবেই হোক, laser platform-কে station ধরে রাখতে হবে, নইলে target range-এর বাইরে চলে যায়।</li>
+<li><strong>Heat।</strong> Delivered ~168 MJ-এর প্রায় 29 MJ target-এ heat হিসেবে থেকে যায়। এটা সমস্যা কি না নির্ভর করে heat flow আর radiative cooling-এর উপর, যা thesis future work-এর জন্য রেখে দিয়েছে।</li>
 </ul>
-<h3>লেজার-সেবাযানের মাপ নির্ধারণ</h3>
-<p>বারালের ফলাফল লেজারকেন্দ্রিক; আমার দায়িত্ব ছিল লেজারবাহী মহাকাশযানটি। তাই তাঁর সংখ্যা থেকে পশ্চাৎমুখী হিসাব করে একটি প্রাথমিক সেবাযান দাঁড় করিয়েছি (আমার হিসাব, যেখানে তাঁর মান আছে সেখানে সেটিই):</p>
+<h3>Laser servicer-এর size</h3>
+<p>Baral-এর result laser নিয়ে; আমার কাজ ছিল laser বহন করা spacecraft-টা। তাই তাঁর সংখ্যা থেকে উল্টো দিকে হিসাব করে একটা rough servicer দাঁড় করিয়েছি (আমার হিসাব, যেখানে তাঁর figure আছে সেটাই নিয়ে):</p>
 <div class="wide"><table>
-<thead><tr><th>রাশি</th><th>মান</th><th>উৎস</th></tr></thead>
+<thead><tr><th>Quantity</th><th>Value</th><th>কোথা থেকে</th></tr></thead>
 <tbody>
-<tr><td>সক্রিয় অবস্থায় লেজার-আলো</td><td>25 W</td><td>0.5 J পালস × সেকেন্ডে 50টি (অভিসন্দর্ভ)</td></tr>
-<tr><td>ঘূর্ণন-নিরোধজুড়ে গড় লেজার-আলো</td><td>~11 W</td><td>168 MJ ÷ 171 দিন (অভিসন্দর্ভ)</td></tr>
-<tr><td>লেজার-নিক্ষেপযোগ্য সময়ের অনুপাত</td><td>~45%</td><td>11 ÷ 25: উপযুক্ত তল প্রতি আবর্তনের একাংশেই দৃষ্টিসীমায়</td></tr>
-<tr><td>লেজারের গড় বৈদ্যুতিক ক্ষমতা</td><td>~57 W</td><td>20% লেজার-দক্ষতায় (অভিসন্দর্ভ)</td></tr>
-<tr><td>সূর্যালোকে প্রয়োজনীয় সৌর প্যানেল</td><td>~0.14 m²</td><td>57 W ÷ (30% সেল × 1,361 W/m²)</td></tr>
-<tr><td>গ্রহণকালসহ গড়ে প্রয়োজনীয় প্যানেল</td><td>~0.22 m²</td><td>500 km-এ প্রতি আবর্তনের 38% পর্যন্ত ছায়ায় (পর্ব 1)</td></tr>
-<tr><td>অবস্থান রক্ষার দূরত্ব</td><td>~80 m</td><td>সিমুলেশনের ফোকাস-দৈর্ঘ্য</td></tr>
+<tr><td>Firing-এর সময় laser light</td><td>25 W</td><td>0.5 J pulse × সেকেন্ডে 50টা (thesis)</td></tr>
+<tr><td>Despin জুড়ে average laser light</td><td>~11 W</td><td>168 MJ ÷ 171 দিন (thesis)</td></tr>
+<tr><td>Laser কত শতাংশ সময় fire করতে পারে</td><td>~45%</td><td>11 ÷ 25: কাজের face প্রতি পাকের একটা অংশেই view-তে থাকে</td></tr>
+<tr><td>Laser-এর average electrical power</td><td>~57 W</td><td>20% laser efficiency-তে (thesis)</td></tr>
+<tr><td>Sunlight-এ দরকারি solar panel</td><td>~0.14 m²</td><td>57 W ÷ (30% cell × 1,361 W/m²)</td></tr>
+<tr><td>Eclipse মিলিয়ে average-এ দরকারি panel</td><td>~0.22 m²</td><td>500 km-এ প্রতিটা orbit-এর 38% পর্যন্ত ছায়ায় (Part 1)</td></tr>
+<tr><td>Station-keeping distance</td><td>~80 m</td><td>Simulated focus length</td></tr>
 </tbody>
 </table></div>
-<p>লেজারের জন্য প্রায় এক-পঞ্চমাংশ বর্গমিটার সৌর প্যানেল, গ্রহণকাল পার করার মতো ব্যাটারি, আর মহাকাশযানের বাকি অংশ: এটি ক্ষুদ্র-উপগ্রহের পরিসর। এজন্যই লেজারটি মাদারশিপে না বসিয়ে, শক্তি ও রসদ মাদারশিপ থেকে শক্তিপ্রাপ্ত একটি নিবেদিত ড্রোনে স্থাপনে আমি স্বচ্ছন্দ। বর্জ্য তাপই সেই অংশ, যার মাপ অভিসন্দর্ভ থেকে নির্ণয় করা যায় না: 20% দক্ষ একটি লেজার তার 57 W-এর অধিকাংশই তাপে রূপান্তরিত করে, যা ড্রোনকে বিকিরণের মাধ্যমে বর্জন করতে হয়।</p>
-<h3>যে তাপের কথা স্লাইডে থাকে না</h3>
-<p>57 W গ্রহণকারী একটি 20% দক্ষ লেজার ড্রোনের ভেতরে প্রায় <strong>46 W তাপ</strong> উৎপন্ন করে। শূন্যস্থানে তাপ বর্জনের একমাত্র উপায় বিকিরণ, যার হার রেডিয়েটরের তাপমাত্রার চতুর্থ ঘাতের সমানুপাতিক (স্টেফান–বোলৎজম্যান সূত্র)। 0.85 নিঃসরণ-ক্ষমতার একটি রেডিয়েটর 300 K-এ চালাতে প্রায় <strong>0.12 m²</strong> বিকিরক তল প্রয়োজন (আমার হিসাব); 320 K-এ তা নামে প্রায় 0.09 m²-এ। এটি নিয়ন্ত্রণযোগ্য, তবে লেজারকে শক্তি জোগানো সৌর প্যানেলের সমমাপের, আর একে সূর্য বা লক্ষ্যের দিকে নয়, শীতল মহাশূন্যের দিকে মুখ করে থাকতে হবে।</p>
-<p>লক্ষ্যও উত্তপ্ত হয়। ঘূর্ণন-নিরোধজুড়ে প্রদত্ত 168 MJ-এর প্রায় 29 MJ স্টেজে থেকে যায়, 171 দিনে গড়ে মাত্র প্রায় 2 W। 1,200 kg-এর সমগ্র দেহের জন্য তা নগণ্য, কিন্তু সেই তাপ কেন্দ্রীভূত থাকে পাতলা পাতের ক্ষুদ্র বিন্দুতে। সেই বিন্দুগুলো অ্যালুমিনিয়াম দুর্বল হওয়ার তাপমাত্রার নিচে থাকে কি না, তা অভিসন্দর্ভে চিহ্নিত ভবিষ্যৎ গবেষণার একটি অমীমাংসিত প্রশ্ন।</p>
-<h2>CASCADE-এ এর স্থান</h2>
-<p>অভিসন্দর্ভ একটি নীতি প্রমাণ করে। আমার কাজ ছিল নির্ধারণ করা, আমাদের বহরে লেজার প্রকৃতপক্ষে কোথায় বসবে এবং কখন ব্যবহৃত হবে।</p>
+<p>Laser-এর জন্য প্রায় এক-পঞ্চমাংশ বর্গমিটার solar panel, eclipse পার করার মতো battery, আর spacecraft-এর বাকি অংশ: এটা small-satellite territory। এজন্যই laser-টা mothership-এ না বসিয়ে Power and Supply mothership থেকে power পাওয়া একটা dedicated drone-এ রাখতে আমি comfortable। Waste heat-ই সেই অংশ যা thesis থেকে size করা যায় না: 20% efficient একটা laser তার 57 W-এর বেশিরভাগই heat বানায়, যা drone-কে radiate করে বের করতে হয়।</p>
+<h3>যে heat-এর কথা কেউ slide-এ রাখে না</h3>
+<p>57 W টানা একটা 20% efficient laser drone-এর ভেতরে প্রায় <strong>46 W heat</strong> বানায়। Vacuum-এ heat হারানোর একমাত্র উপায় radiate করা, যার rate radiator-এর temperature-এর fourth power-এ নির্ভর করে (Stefan–Boltzmann law)। 0.85 emissivity-র একটা radiator 300 K-এ চালাতে প্রায় <strong>0.12 m²</strong> radiating surface লাগে (আমার হিসাব); 320 K-এ সেটা নামে প্রায় 0.09 m²-এ। এটা manageable, কিন্তু laser-কে power দেওয়া solar panel-এর সমান size, আর একে Sun বা target-এর দিকে না, ঠান্ডা space-এর দিকে মুখ করে থাকতে হবে।</p>
+<p>Target-ও গরম হয়। Despin জুড়ে delivered 168 MJ-এর প্রায় 29 MJ stage-এ থেকে যায়, 171 দিনে গড়ে মাত্র প্রায় 2 W। পুরো 1,200 kg body-র জন্য এটা কিছুই না, কিন্তু সেটা concentrated থাকে পাতলা sheet-এর ছোট ছোট spot-এ। সেই spot-গুলো aluminium দুর্বল হওয়ার temperature-এর নিচে থাকে কি না, সেটা thesis-এর flag করা future work-এর একটা open question।</p>
+<h2>CASCADE-এ এটা কীভাবে বসিয়েছি</h2>
+<p>Thesis একটা principle prove করে। আমার কাজ ছিল বের করা, আমাদের fleet-এ laser আসলে কোথায় বসবে আর কখন ব্যবহার হবে।</p>
 <figure>
-<svg aria-label="লেজারসহ বাছাই: ক্ষুদ্র খণ্ড যায় লেজারে অবতরণে; বৃহৎ, ধীর, ধাতব লক্ষ্য সরাসরি ধাওয়াকারী যানে; দ্রুত বা অধাতব ঘূর্ণমান বস্তুর ঘূর্ণন আগে লেজারে থামানো হয়, তারপর ধাওয়াকারী যানে হস্তান্তর" class="dia" role="img" viewbox="0 0 720 330">
+<svg aria-label="Laser-সহ triage: ছোট fragment যায় laser lowering-এ; বড়, ধীর metal target সরাসরি chaser-এ; দ্রুত বা non-metal tumbler আগে laser despin হয়, তারপর chaser-এর হাতে" class="dia" role="img" viewbox="0 0 720 330">
 <defs><marker id="r-ah" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="head-fill" d="M0 0L10 5L0 10z"></path></marker></defs>
-<text class="T" x="24" y="30">ঘূর্ণন-হার ও উপাদানই পথ নির্ধারণ করে</text>
-<rect class="box" height="56" rx="8" width="220" x="250" y="50"></rect><text class="t" x="264" y="74">স্ক্যানার-ড্রোনের প্রতিবেদন</text><text class="s" x="264" y="94">আকার, উপাদান, ঘূর্ণন-হার</text>
-<rect class="box" height="72" rx="8" width="200" x="24" y="160"></rect><text class="t" x="38" y="186">ক্ষুদ্র খণ্ড</text><text class="s" x="38" y="206">লেজার নামাতে থাকে, যতক্ষণ</text><text class="s" x="38" y="222">না বায়ুমণ্ডল দায়িত্ব নেয়</text>
-<rect class="box" height="72" rx="8" width="200" x="260" y="160"></rect><text class="t" x="274" y="186">বৃহৎ, ধীর, ধাতব</text><text class="s" x="274" y="206">সরাসরি ধাওয়াকারী যানে;</text><text class="s" x="274" y="222">তাল মিলিয়ে বেষ্টন (পর্ব 2)</text>
-<rect class="hot" height="72" rx="8" width="200" x="496" y="160"></rect><text class="t" x="510" y="186">দ্রুত বা অধাতব</text><text class="s" x="510" y="206">আগে লেজারে ঘূর্ণন-নিরোধ,</text><text class="s" x="510" y="222">কয়েক সপ্তাহ থেকে মাস</text>
-<rect class="box" height="52" rx="8" width="200" x="496" y="262"></rect><text class="t" x="510" y="286">ধাওয়াকারী যানে হস্তান্তর</text><text class="s" x="510" y="304">তাল মেলানো সম্ভব হলে</text>
+<text class="T" x="24" y="30">Spin rate আর material route ঠিক করে</text>
+<rect class="box" height="56" rx="8" width="220" x="250" y="50"></rect><text class="t" x="264" y="74">Scanner drone profile</text><text class="s" x="264" y="94">size, material, spin rate</text>
+<rect class="box" height="72" rx="8" width="200" x="24" y="160"></rect><text class="t" x="38" y="186">ছোট fragment</text><text class="s" x="38" y="206">Laser নামাতে থাকে, যতক্ষণ</text><text class="s" x="38" y="222">না drag দায়িত্ব নেয়</text>
+<rect class="box" height="72" rx="8" width="200" x="260" y="160"></rect><text class="t" x="274" y="186">বড়, ধীর, metal</text><text class="s" x="274" y="206">সরাসরি chaser-এ;</text><text class="s" x="274" y="222">match আর wrap (Part 2)</text>
+<rect class="hot" height="72" rx="8" width="200" x="496" y="160"></rect><text class="t" x="510" y="186">দ্রুত বা non-metal</text><text class="s" x="510" y="206">আগে laser despin,</text><text class="s" x="510" y="222">কয়েক সপ্তাহ থেকে মাস</text>
+<rect class="box" height="52" rx="8" width="200" x="496" y="262"></rect><text class="t" x="510" y="286">Chaser-এর হাতে দাও</text><text class="s" x="510" y="304">spin match করা গেলে</text>
 <path class="ln" d="M360 106V134H124V160" marker-end="url(#r-ah)"></path><path class="ln" d="M360 106V160" marker-end="url(#r-ah)"></path><path class="ln" d="M360 106V134H596V160" marker-end="url(#r-ah)"></path><path class="ln" d="M596 232V262" marker-end="url(#r-ah)"></path>
 </svg>
-<figcaption><b>চিত্র 8.</b> বাছাইয়ে লেজারের প্রবেশ। স্ক্যানার-ড্রোনের ঘূর্ণন ও উপাদানের পরিমাপ নির্ধারণ করে সরাসরি ধরা হবে, না আগে লেজারে ঘূর্ণন-নিরোধ।</figcaption>
+<figcaption><b>চিত্র 8.</b> Triage-এ laser কোথায় ঢোকে। Scanner drone-এর spin আর material reading ঠিক করে direct capture হবে, নাকি আগে laser despin।</figcaption>
 </figure>
 <ul>
-<li><strong>লেজারের অবস্থান।</strong> শক্তি ও রসদ মাদারশিপে, অথবা সেখান থেকে শক্তিপ্রাপ্ত একটি নিবেদিত লেজার-ড্রোনে। নিরবচ্ছিন্ন বিদ্যুৎ সেখানেই, আর এতে লেজারটি পর্ব 1-এ আমার নকশা করা মাদারশিপ-স্তরের সঙ্গে যুক্ত হয়। মহাকাশযানের মানদণ্ডে বিদ্যুতের চাহিদা সামান্য: একটি ঘূর্ণন-নিরোধে গড়ে কয়েক দশ ওয়াট। রেনডেজভু লেজার বিষয়ক স্বতন্ত্র গবেষণা প্রায় 100 kg-এর একটি আবর্জনা-উপগ্রহ নামাতে মোটামুটি 100 W গড় লেজার-ক্ষমতা নির্ধারণ করে।</li>
-<li><strong>ব্যবহারের ক্ষেত্র।</strong> ধরার মাপের চেয়ে ক্ষুদ্র খণ্ড নামানো হয়; দ্রুত বা অপরিবাহী ঘূর্ণমান বস্তুর ঘূর্ণন আগে থামানো হয়, তারপর তাল মেলানোর মতো ধীর হলে ধাওয়াকারী যানের কাছে হস্তান্তর।</li>
-<li><strong>মাসের পর মাস কেন গ্রহণযোগ্য।</strong> একক-লক্ষ্যের মিশন একটি ঘূর্ণন-নিরোধের জন্য ছয় মাস অপেক্ষা করতে পারে না; কক্ষপথে বসবাসকারী একটি বহর পারে। একটি লেজার একটি স্টেজে কাজ করে, আর ধাওয়াকারী যানগুলো অন্যত্র সহজতর লক্ষ্য সামলায়। পর্ব 1-এর সহনশক্তির যুক্তিই ধীর হাতিয়ারগুলোকে অর্থবহ করে।</li>
+<li><strong>Laser কোথায় থাকে।</strong> Power and Supply mothership-এ, অথবা সেখান থেকে power পাওয়া একটা dedicated laser drone-এ। Continuous power সেখানেই, আর এতে laser Part 1-এ আমার design করা mothership layer-এর সাথে যুক্ত হয়। Spacecraft-এর হিসাবে power bill ছোট: একটা despin-এ গড়ে কয়েক দশ watt। Rendezvous laser নিয়ে আলাদা research প্রায় 100 kg-এর একটা debris satellite নামাতে মোটামুটি 100 W average laser power ধরে।</li>
+<li><strong>কখন ব্যবহার হয়।</strong> Capture size-এর চেয়ে ছোট fragment নামানো হয়। দ্রুত বা non-conductive tumbler আগে despin হয়, তারপর match করার মতো ধীর হলে chaser-এর হাতে দেওয়া হয়।</li>
+<li><strong>কয়েক মাস কেন acceptable।</strong> Single-target mission একটা despin-এর জন্য ছয় মাস অপেক্ষা করতে পারে না। Orbit-এ থাকা একটা fleet পারে। একটা laser একটা stage-এ কাজ করে, আর chaser-রা অন্য জায়গায় সহজ target সামলায়। Part 1-এর endurance argument-ই ধীর tool-গুলোকে useful করে।</li>
 </ul>
-<h2>স্পর্শহীন বিকল্পগুলোর তুলনা</h2>
-<p>স্পর্শ ছাড়া আবর্জনা সরানো বা ধীর করার তিনটি পথের একটি লেজার। প্রত্যেকেরই নিজস্ব ক্ষেত্র আছে:</p>
+<h2>Contactless option-গুলোর তুলনা</h2>
+<p>Debris-কে touch না করে push বা ধীর করার তিনটা উপায়ের একটা laser। প্রতিটার নিজের niche আছে:</p>
 <div class="wide"><table>
-<thead><tr><th>পদ্ধতি</th><th>ঘাতের উৎস</th><th>প্রযোজ্য</th><th>পাল্লা</th><th>প্রধান সীমাবদ্ধতা</th></tr></thead>
+<thead><tr><th>Method</th><th>কীভাবে push করে</th><th>কিসে কাজ করে</th><th>Range</th><th>Main catch</th></tr></thead>
 <tbody>
-<tr><td>ঘূর্ণি-প্রবাহ ব্রেক (পর্ব 2)</td><td>আবিষ্ট প্রবাহ ঘূর্ণনের বিরোধী</td><td>কেবল পরিবাহী ধাতু</td><td>কয়েক মিটার</td><td>কেবল ঘূর্ণন কমায়; কম্পোজিটে অকার্যকর</td></tr>
-<tr><td>লেজার অ্যাবলেশন</td><td>বাষ্পীভূত তলের প্রতিক্ষেপ</td><td>অ্যাবলেশনযোগ্য যেকোনো তল</td><td>কক্ষপথে কয়েক দশ মিটার; ভূমি থেকে কয়েকশো km</td><td>ধীর; পাতলা দেয়াল বিদ্ধ হওয়ার ঝুঁকি</td></tr>
-<tr><td>আয়ন বিম শেফার্ড</td><td>নির্দেশিত আয়ন-রশ্মির ভরবেগ</td><td>যেকোনো তল</td><td>প্রায় 10–20 m</td><td>রাখাল-যানকে সর্বক্ষণ বিপরীত দিকে ঘাত দিতে হয়</td></tr>
+<tr><td>Eddy-current braking (Part 2)</td><td>Induced current spin-কে oppose করে</td><td>শুধু conductive metal</td><td>কয়েক মিটার</td><td>শুধু spin কমায়; composite-এ অকেজো</td></tr>
+<tr><td>Laser ablation</td><td>Vaporised surface-এর recoil</td><td>Ablate হয় এমন যেকোনো surface</td><td>Orbit-এ কয়েক দশ মিটার; ground থেকে কয়েকশো km</td><td>ধীর; পাতলা wall পুড়ে ফুটো হওয়ার risk</td></tr>
+<tr><td>Ion beam shepherd</td><td>Directed ion beam-এর momentum</td><td>যেকোনো surface</td><td>প্রায় 10–20 m</td><td>Shepherd-কে পুরো সময় উল্টো দিকে thrust দিতে হয়</td></tr>
 </tbody>
 </table></div>
-<p>CASCADE তিনটির দুটি ব্যবহার করে। ঘূর্ণি-প্রবাহ ব্রেক গ্র্যাপল-ব্যান্ডের সঙ্গেই আসে, কারণ কুণ্ডলী থাকলে এটি প্রায় বিনামূল্যে; ব্যান্ড যা পারে না, তার সবই লেজারের দায়িত্ব। আয়ন বিম শেফার্ড আমাদের বাদ দেওয়া সবচেয়ে শক্তিশালী বিকল্প, এবং যে লক্ষ্যগুলো কেবল নামাতে হবে, পুনর্ব্যবহার নয়, সেগুলোর জন্য আমি এটি পুনর্বিবেচনা করব।</p>
-<h2>প্রথম যে পরীক্ষাগুলো করতাম</h2>
-<p>একটি পরীক্ষাগার ও এক বছর পেলে এই ক্রমে এগোতাম; প্রতিটি ধাপ সবচেয়ে কম ব্যয়ে সবচেয়ে বড় অবশিষ্ট অনিশ্চয়তাটি দূর করে:</p>
+<p>CASCADE তিনটার মধ্যে দুটো ব্যবহার করে। Eddy braking grapple band-এর সাথেই আসে, কারণ coil থাকলে এটা প্রায় free। Band যা পারে না, তার সবটা laser cover করে। Ion beam shepherd আমাদের বাদ দেওয়া সবচেয়ে strong option, আর যে target-গুলো শুধু নামাতে হবে, recycle না, সেগুলোর জন্য আমি এটা আবার দেখব।</p>
+<h2>প্রথমে কী test করতাম</h2>
+<p>একটা lab আর এক বছর পেলে এই order-এ এগোতাম। প্রতিটা step সবচেয়ে কম খরচে সবচেয়ে বড় বাকি uncertainty-টা দূর করে:</p>
 <ol>
-<li><strong>প্রকৃত আবর্জনা-উপাদানে কাপলিং।</strong> কেবল পরিষ্কার ধাতু নয়, জরাজীর্ণ, প্রলিপ্ত ও অ্যানোডাইজড অ্যালুমিনিয়ামের নমুনায় জুলপ্রতি ঘাত পরিমাপ। ঘূর্ণন-নিরোধের সময় সরাসরি এই সংখ্যার অনুপাতে বদলায়, আর অভিসন্দর্ভের ফলাফলে এটিই সবচেয়ে বড় বিস্তার।</li>
-<li><strong>গভীরতা-নিয়ন্ত্রণ।</strong> পাতলা পাতে চলমান-বিন্দুর একটি বিন্যাস চালিয়ে দেয়ালের অক্ষততা নিশ্চিত করা। পুরো ধারণাটির নিরাপত্তার ভিত্তি এটিই।</li>
-<li><strong>টর্শন-দোলকে ঘূর্ণন-নিরোধ।</strong> একটি শূন্য-কক্ষে সূক্ষ্ম তারে পাতলা ধাতুর একটি মডেল ঝুলিয়ে ঘুরিয়ে দেওয়া, তারপর পালসে ধীর করা। এটি অভিসন্দর্ভের সিমুলেশনের পরীক্ষাগার-সংস্করণ, যা আদ্যোপান্ত যাচাই করে।</li>
-<li><strong>সিমুলেশনে বহু-অক্ষ ঘূর্ণন।</strong> প্রকৃত আবর্জনায় আস্থা রাখার আগে মডেলটিকে এনভিস্যাটের মতো একাধিক অক্ষে দোদুল্যমান লক্ষ্য পর্যন্ত সম্প্রসারণ।</li>
+<li><strong>আসল debris material-এ coupling।</strong> শুধু পরিষ্কার metal না, পুরোনো, coated আর anodised aluminium sample-এ impulse per joule মাপা। Despin time সরাসরি এই সংখ্যার সাথে scale করে, আর thesis-এর result-এ এটাই সবচেয়ে বড় spread।</li>
+<li><strong>Depth control।</strong> পাতলা sheet-এ একটা steered-spot pattern চালিয়ে নিশ্চিত করা যে wall টিকে থাকে। পুরো idea-র safety case এটাই।</li>
+<li><strong>Torsion-pendulum despin।</strong> একটা vacuum chamber-এ পাতলা তারে একটা sheet-metal model ঝুলিয়ে ঘুরিয়ে দেওয়া, তারপর pulse দিয়ে ধীর করা। এটা thesis-এর simulation-এর tabletop version, আর শুরু থেকে শেষ পর্যন্ত check করে।</li>
+<li><strong>Simulation-এ multi-axis tumbling।</strong> আসল debris-এ ভরসা করার আগে model-টাকে Envisat-এর মতো একাধিক axis-এ দোলা target পর্যন্ত বাড়ানো।</li>
 </ol>
-<h2>যা এখনো অজানা</h2>
-<p>বারাল নিজের কাজের সীমা সম্পর্কে স্পষ্ট, আমিও আমার কাজের বিষয়ে:</p>
+<h2>যা এখনো unknown</h2>
+<p>Baral নিজের কাজের limit নিয়ে পরিষ্কার, আমিও আমার কাজ নিয়ে:</p>
 <div class="wide"><table>
-<thead><tr><th>অমীমাংসিত প্রশ্ন</th><th>গুরুত্ব</th></tr></thead>
+<thead><tr><th>Open question</th><th>কেন গুরুত্বপূর্ণ</th></tr></thead>
 <tbody>
-<tr><td>প্রকৃত আবর্জনা-তলে প্রকৃত কাপলিং সহগ</td><td>বর্তমান অনুমানগুলোর মধ্যে ঘূর্ণন-নিরোধের সময় দ্বিগুণ পর্যন্ত বদলায়</td></tr>
-<tr><td>একাধিক অক্ষে ঘূর্ণন</td><td>সিমুলেশন এক অক্ষে; প্রকৃত আবর্জনা প্রায়ই তা নয়</td></tr>
-<tr><td>রশ্মির কম্পন, অ্যাবলেটেড উপাদানের পুনঃপতন, বাহ্যিক বল</td><td>মডেলে অনুপস্থিত; প্রত্যেকটিই দক্ষতা কমায়</td></tr>
-<tr><td>পাতলা দেয়ালে তাপ সঞ্চয়</td><td>ছিদ্র ছাড়াই কাঠামো দুর্বল করতে পারে</td></tr>
-<tr><td>কক্ষপথে যেকোনো প্রদর্শনী</td><td>মহাকাশে লেজারে আবর্জনার ঘূর্ণন-নিরোধ এখনো কেউ করেনি</td></tr>
+<tr><td>আসল debris surface-এ আসল coupling coefficient</td><td>আজকের estimate-গুলোর মধ্যে despin time দুই গুণ বদলায়</td></tr>
+<tr><td>একাধিক axis-এ tumbling</td><td>Simulation এক axis-এ ঘোরে; আসল debris প্রায়ই তা না</td></tr>
+<tr><td>Beam jitter, ablate হওয়া material target-এ ফিরে পড়া, বাইরের force</td><td>Model করা হয়নি; প্রতিটাই কাজ কম efficient করে</td></tr>
+<tr><td>পাতলা wall-এ heat জমা</td><td>ফুটো ছাড়াই structure দুর্বল করতে পারে</td></tr>
+<tr><td>Orbit-এ যেকোনো demonstration</td><td>Space-এ এখনো কেউ laser দিয়ে debris detumble করেনি</td></tr>
 </tbody>
 </table></div>
-<p>পরবর্তী পদক্ষেপ এখান থেকেই আসে: পরীক্ষাগারে প্রকৃত মহাকাশযান-উপাদানে কাপলিং পরিমাপ, সিমুলেশনে বহু-অক্ষ ঘূর্ণনের পরীক্ষা, তারপর কক্ষপথে একটি ক্ষুদ্র প্রদর্শনী।</p>
-<p>এই অংশ থেকে আমার উপলব্ধি: পদার্থবিজ্ঞানটাই ছিল সহজ। এটি মিশন হিসেবে সফল হবে কি না, তা নির্ভর করে সময়, বিদ্যুৎ, আর সর্বোপরি সমস্যাকে আরও জটিল না করার ওপর। 1.5 cm-এর ফলাফলটি প্রতিটি “স্পর্শহীন” পদ্ধতি নিয়ে আমার ভাবনা বদলে দিয়েছে। স্পর্শহীন মানেই নিরাপদ নয়।</p>
+<p>Next step-গুলো এখান থেকেই আসে: lab-এ আসল spacecraft material-এ coupling মাপা, simulation-এ multi-axis tumbling test করা, তারপর orbit-এ একটা ছোট demonstration চালানো।</p>
+<p>এই অংশ থেকে আমি যা নিয়েছি: physics-টাই ছিল সহজ অংশ। Mission হিসেবে এটা কাজ করবে কি না, তা নির্ভর করে time, power, আর সবার উপরে problem-টাকে আরও খারাপ না করার উপর। 1.5 cm-এর result প্রতিটা “contactless” method নিয়ে আমার ভাবনা বদলে দিয়েছে। Contactless মানেই harmless না।</p>
 
   </div>
-  <aside class="team"><b>CASCADE</b> ছিল টিম এক্সপেক্ট্রো পেট্রোলিয়ামের <b>BUET ME MechaThon 2026</b>-এর জমা, যেখানে আমরা গ্র্যান্ড ফাইনালে পৌঁছেছিলাম (25টি দলের মধ্যে সেরা 8)। দলের সদস্য: <b>মো. রুহুল আমিন</b> (দলনেতা), <b>আবরার সরোয়ার আলভী</b>, <b>দীপ্র সরকার অর্ণব</b> ও <b>রায়ান রশিদ মায়েল</b>। আমার দায়িত্বে ছিল মাদারশিপের কাঠামো, কক্ষপথে পুনর্ব্যবহার, এবং লেজার অ্যাবলেশন ও ঘূর্ণন-নিরোধ।</aside>
-  <section class="sources"><h2>সূত্র</h2><ol><li lang="en">D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li><li lang="en"><a href="https://mdpi.com/2226-4310/10/11/947">D. Keil, S. Scharring et al., Modification of space debris trajectories through lasers, Aerospace 10, 947 (2023)</a></li><li lang="en"><a href="https://link.springer.com/article/10.1007/s00339-022-05983-2">S. Wada et al., Laser ablation induced impulse study for removal of space debris mission using small satellite, Applied Physics A 128, 932 (2022)</a></li><li lang="en"><a href="https://space.nss.org/wp-content/uploads/1996-ORION-Clearing-Near-Earth-Space-Debris-Using-Pulsed-Laser-Phipps.pdf">C. R. Phipps et al., ORION: clearing near-Earth space debris using a 20-kW, 530-nm, Earth-based, repetitively pulsed laser, Laser and Particle Beams 14(1), 1996</a></li><li lang="en"><a href="https://arxiv.org/abs/1102.1289">C. Bombardelli and J. Peláez, Ion Beam Shepherd for contactless space debris removal, Journal of Guidance, Control, and Dynamics 34(3), 2011</a></li><li lang="en"><a href="https://boris-portal.unibe.ch/handle/20.500.12422/154494">D. Kucharski, G. Kirchner et al., Attitude and spin period of space debris Envisat measured by satellite laser ranging, IEEE TGRS (2014)</a></li></ol></section>
-  <nav class="pager" aria-label="ধারাবাহিক"><a href="../debris-as-fuel/"><span>পূর্ববর্তী পর্ব</span><b>আবর্জনাই জ্বালানি: রজ্জু, নিউম্যান ড্রাইভ ও শক্তির হিসাব</b></a><a class="next" href="../what-six-hours-got-wrong/"><span>পরবর্তী পর্ব</span><b>ছয় ঘণ্টার নকশার ভুলভ্রান্তি</b></a></nav>
+  <aside class="team"><b>CASCADE</b> ছিল Team Expectro Petroleum-এর <b>BUET ME MechaThon 2026</b> submission, যেখানে আমরা grand final-এ উঠেছিলাম (25টা team-এর মধ্যে top 8)। Team: <b>Md. Ruhul Amin</b> (lead), <b>Abrar Sarowar Alve</b>, <b>Dipro Sarker Arnob</b> আর <b>Raian Rashid Mayel</b>। আমার part ছিল mothership-এর design, orbit-এ recycling, আর laser ablation ও detumbling।</aside>
+  <section class="sources"><h2>Sources</h2><ol><li lang="en">D. Baral, Laser-Ablative De-Tumbling of Space Debris Objects, Master&#x27;s thesis, Hochschule Darmstadt with DLR (2025)</li><li lang="en"><a href="https://mdpi.com/2226-4310/10/11/947">D. Keil, S. Scharring et al., Modification of space debris trajectories through lasers, Aerospace 10, 947 (2023)</a></li><li lang="en"><a href="https://link.springer.com/article/10.1007/s00339-022-05983-2">S. Wada et al., Laser ablation induced impulse study for removal of space debris mission using small satellite, Applied Physics A 128, 932 (2022)</a></li><li lang="en"><a href="https://space.nss.org/wp-content/uploads/1996-ORION-Clearing-Near-Earth-Space-Debris-Using-Pulsed-Laser-Phipps.pdf">C. R. Phipps et al., ORION: clearing near-Earth space debris using a 20-kW, 530-nm, Earth-based, repetitively pulsed laser, Laser and Particle Beams 14(1), 1996</a></li><li lang="en"><a href="https://arxiv.org/abs/1102.1289">C. Bombardelli and J. Peláez, Ion Beam Shepherd for contactless space debris removal, Journal of Guidance, Control, and Dynamics 34(3), 2011</a></li><li lang="en"><a href="https://boris-portal.unibe.ch/handle/20.500.12422/154494">D. Kucharski, G. Kirchner et al., Attitude and spin period of space debris Envisat measured by satellite laser ranging, IEEE TGRS (2014)</a></li></ol></section>
+  <nav class="pager" aria-label="Series"><a href="../debris-as-fuel/"><span>আগের part</span><b>Debris-ই fuel: tether, Neumann Drive আর energy-র হিসাব</b></a><a class="next" href="../what-six-hours-got-wrong/"><span>পরের part</span><b>ছয় ঘণ্টার design-এ আমরা কী ভুল করেছিলাম</b></a></nav>
 </article>
 </main>
 
-<footer><div class="col"><span>© 2026 রায়ান রশিদ মায়েল</span><span>ঢাকা, বাংলাদেশ</span></div></footer>
+<footer><div class="col"><span>© 2026 Raian Rashid Mayel</span><span>Dhaka, Bangladesh</span></div></footer>
 <script src="../../../blog/blog.js"></script>
 </body>
 </html>
