@@ -159,6 +159,10 @@ body { font-size: 16px; line-height: 1.65; }
 .cv-head { display: flex; align-items: center; gap: 16px; }
 .cv-logo { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); }
 .cv-logo img { width: 34px; height: 34px; display: block; }
+.cv-logo.wide { width: auto; height: 46px; border: 0; border-radius: 0; background: none; }
+.cv-logo.wide img { width: auto; height: 21px; }
+.cv-logo .on-light, :root[data-theme="light"] .cv-logo .on-dark { display: none; }
+:root[data-theme="light"] .cv-logo .on-light { display: block; }
 .cv-body > p:last-child { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.75; }
 
 /* featured recognition */
@@ -506,8 +510,8 @@ html.locked { overflow: hidden; }
       <li>
         <p class="cv-when">Aug 2026 – now<span class="cur"><i></i>Current</span></p>
         <div class="cv-body">
-          <h3>Online instructor and question setter</h3>
-          <p class="cv-org">Achieve EdTech</p>
+          <div class="cv-head"><span class="cv-logo wide"><img class="on-dark" src="assets/logos/achieve-on-dark.webp" alt="" width="78" height="21" loading="lazy"><img class="on-light" src="assets/logos/achieve-on-light.webp" alt="" width="78" height="21" loading="lazy"></span><div><h3>Online instructor and question setter</h3>
+          <p class="cv-org">Achieve EdTech</p></div></div>
           <p>I record <span class="hl">problem-solving masterclasses</span> and YouTube lessons for engineering admission candidates, breaking hard problems into conceptual steps, and set the <span class="hl">Mathematics and Physics</span> questions for the preparation batch.</p>
         </div>
       </li>
