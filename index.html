@@ -156,6 +156,9 @@ body { font-size: 16px; line-height: 1.65; }
 .cur i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-soft); }
 .cv h3 { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.2; color: var(--ink); font-optical-sizing: none; font-variation-settings: "opsz" 18; }
 .cv-org { margin-top: 4px; font-size: 14.5px; color: var(--accent); }
+.cv-head { display: flex; align-items: center; gap: 16px; }
+.cv-logo { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); }
+.cv-logo img { width: 34px; height: 34px; display: block; }
 .cv-body > p:last-child { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.75; }
 
 /* featured recognition */
@@ -541,24 +544,24 @@ html.locked { overflow: hidden; }
       <li>
         <p class="cv-when">2025 – 2029</p>
         <div class="cv-body">
-          <h3>BSc in Computer Science and Engineering</h3>
-          <p class="cv-org">Bangladesh University of Engineering and Technology (BUET)</p>
+          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/buet.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>BSc in Computer Science and Engineering</h3>
+          <p class="cv-org">Bangladesh University of Engineering and Technology (BUET)</p></div></div>
           <p>Grand Finalist at the <span class="hl">BUET CSE Hackathon</span> and the <span class="hl">BUET ME Mechathon</span>.</p>
         </div>
       </li>
       <li>
         <p class="cv-when">2022 – 2024</p>
         <div class="cv-body">
-          <h3>Higher Secondary Certificate, Science</h3>
-          <p class="cv-org">Barishal Cadet College</p>
+          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>Higher Secondary Certificate, Science</h3>
+          <p class="cv-org">Barishal Cadet College</p></div></div>
           <p><span class="hl">GPA 5.00</span> and <span class="hl">1st place in the Barishal Board</span>. House Cultural Prefect, peer tutor, and on the champion team in the inter-house volleyball competition.</p>
         </div>
       </li>
       <li>
         <p class="cv-when">2020 – 2022</p>
         <div class="cv-body">
-          <h3>Secondary School Certificate, Science</h3>
-          <p class="cv-org">Barishal Cadet College</p>
+          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>Secondary School Certificate, Science</h3>
+          <p class="cv-org">Barishal Cadet College</p></div></div>
           <p><span class="hl">GPA 5.00</span> and <span class="hl">4th place in the Barishal Board</span>.</p>
         </div>
       </li>
