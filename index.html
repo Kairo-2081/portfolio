@@ -159,6 +159,12 @@ body { font-size: 16px; line-height: 1.65; }
 .cv-head { display: flex; align-items: center; gap: 16px; }
 .cv-logo { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); }
 .cv-logo img { width: 34px; height: 34px; display: block; }
+a.cv-logo { transition: border-color .2s, transform .2s; }
+a.cv-logo:hover { border-color: var(--accent); transform: translateY(-1px); }
+a.cv-logo.wide:hover { border-color: transparent; }
+.cv-org a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+.cv-org a:hover { background-size: 100% 1px; }
+.cv-org a:focus-visible, a.cv-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .cv-logo.wide { width: auto; height: 46px; border: 0; border-radius: 0; background: none; }
 .cv-logo.wide img { width: auto; height: 21px; }
 .cv-logo .on-light, :root[data-theme="light"] .cv-logo .on-dark { display: none; }
@@ -510,8 +516,8 @@ html.locked { overflow: hidden; }
       <li>
         <p class="cv-when">Aug 2026 – now<span class="cur"><i></i>Current</span></p>
         <div class="cv-body">
-          <div class="cv-head"><span class="cv-logo wide"><img class="on-dark" src="assets/logos/achieve-on-dark.webp" alt="" width="78" height="21" loading="lazy"><img class="on-light" src="assets/logos/achieve-on-light.webp" alt="" width="78" height="21" loading="lazy"></span><div><h3>Online instructor and question setter</h3>
-          <p class="cv-org">Achieve EdTech</p></div></div>
+          <div class="cv-head"><a class="cv-logo wide" href="https://www.achieveacs.com" target="_blank" rel="noopener" aria-label="Achieve website"><img class="on-dark" src="assets/logos/achieve-on-dark.webp" alt="" width="78" height="21" loading="lazy"><img class="on-light" src="assets/logos/achieve-on-light.webp" alt="" width="78" height="21" loading="lazy"></a><div><h3>Online instructor and question setter</h3>
+          <p class="cv-org"><a href="https://www.achieveacs.com" target="_blank" rel="noopener">Achieve EdTech</a></p></div></div>
           <p>I record <span class="hl">problem-solving masterclasses</span> and YouTube lessons for engineering admission candidates, breaking hard problems into conceptual steps, and set the <span class="hl">Mathematics and Physics</span> questions for the preparation batch.</p>
         </div>
       </li>
@@ -535,7 +541,7 @@ html.locked { overflow: hidden; }
         <p class="cv-when">2022 – 2024</p>
         <div class="cv-body">
           <h3>Peer tutor</h3>
-          <p class="cv-org">Barishal Cadet College</p>
+          <p class="cv-org"><a href="https://bcc.army.mil.bd" target="_blank" rel="noopener">Barishal Cadet College</a></p>
           <p>Where my teaching started: mentoring juniors at the college.</p>
         </div>
       </li>
@@ -548,24 +554,24 @@ html.locked { overflow: hidden; }
       <li>
         <p class="cv-when">2025 – 2029</p>
         <div class="cv-body">
-          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/buet.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>BSc in Computer Science and Engineering</h3>
-          <p class="cv-org">Bangladesh University of Engineering and Technology (BUET)</p></div></div>
+          <div class="cv-head"><a class="cv-logo" href="https://www.buet.ac.bd" target="_blank" rel="noopener" aria-label="BUET website"><img src="assets/logos/buet.webp" alt="" width="34" height="34" loading="lazy"></a><div><h3>BSc in Computer Science and Engineering</h3>
+          <p class="cv-org"><a href="https://www.buet.ac.bd" target="_blank" rel="noopener">Bangladesh University of Engineering and Technology (BUET)</a></p></div></div>
           <p>Grand Finalist at the <span class="hl">BUET CSE Hackathon</span> and the <span class="hl">BUET ME Mechathon</span>.</p>
         </div>
       </li>
       <li>
         <p class="cv-when">2022 – 2024</p>
         <div class="cv-body">
-          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>Higher Secondary Certificate, Science</h3>
-          <p class="cv-org">Barishal Cadet College</p></div></div>
+          <div class="cv-head"><a class="cv-logo" href="https://bcc.army.mil.bd" target="_blank" rel="noopener" aria-label="Barishal Cadet College website"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></a><div><h3>Higher Secondary Certificate, Science</h3>
+          <p class="cv-org"><a href="https://bcc.army.mil.bd" target="_blank" rel="noopener">Barishal Cadet College</a></p></div></div>
           <p><span class="hl">GPA 5.00</span> and <span class="hl">1st place in the Barishal Board</span>. House Cultural Prefect, peer tutor, and on the champion team in the inter-house volleyball competition.</p>
         </div>
       </li>
       <li>
         <p class="cv-when">2020 – 2022</p>
         <div class="cv-body">
-          <div class="cv-head"><span class="cv-logo"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></span><div><h3>Secondary School Certificate, Science</h3>
-          <p class="cv-org">Barishal Cadet College</p></div></div>
+          <div class="cv-head"><a class="cv-logo" href="https://bcc.army.mil.bd" target="_blank" rel="noopener" aria-label="Barishal Cadet College website"><img src="assets/logos/barishal-cadet-college.webp" alt="" width="34" height="34" loading="lazy"></a><div><h3>Secondary School Certificate, Science</h3>
+          <p class="cv-org"><a href="https://bcc.army.mil.bd" target="_blank" rel="noopener">Barishal Cadet College</a></p></div></div>
           <p><span class="hl">GPA 5.00</span> and <span class="hl">4th place in the Barishal Board</span>.</p>
         </div>
       </li>
